@@ -70,7 +70,7 @@ namespace MonsterTCG.UnityUI
         private Image mark;
 
         private static readonly Regex KeywordRx = new Regex(
-            @"\b(Guard|Haste|Rush|Ward|Frenzy|Venom|Drain|Stealth|Elusive|Tough|First Strike|Flank|Pierce|Freeze|Silence|Pick|Arrival:|Last Breath:|Turn Start:|Turn End:)",
+            @"(수호|신속|기습|결계|연격|맹독|흡혈|잠복|회피|강인|선제공격|우회|관통|빙결|침묵|탐색|등장:|유언:|턴 시작:|턴 종료:)",
             RegexOptions.Compiled);
 
         public static string FormatText(string text) =>
@@ -144,8 +144,7 @@ namespace MonsterTCG.UnityUI
             body = UiKit.AutoTxt("Text", box.transform, new Vector2(W - 36, 66), Vector2.zero, FormatText(Def.Text), 9, 15.5f, Palette.TextDark);
 
             // Type line
-            string type = Def.IsMonster ? (Def.Tribe == Tribe.None ? "Monster" : Def.Tribe.ToString())
-                : Def.IsSpell ? "Spell" : Def.Slot.ToString();
+            string type = KeywordInfo.TypeLine(Def);
             Image pill = UiKit.Img("Type", Rt, new Vector2(84, 20), new Vector2(0, -108), SpriteFactory.RoundedSmall,
                 new Color(0.1f, 0.08f, 0.07f, 0.9f));
             UiKit.Txt("Label", pill.transform, new Vector2(84, 20), new Vector2(0, 1), type, 13, Palette.TextLight);
@@ -175,7 +174,7 @@ namespace MonsterTCG.UnityUI
                     durability = UiKit.Badge("Durability", Rt, 42, new Vector2(W / 2 - 16, H / 2 - 16), SpriteFactory.Shield,
                         Palette.DurabilityBadge, Def.Durability.ToString(), 24);
                     UiKit.Txt("Caption", durability.transform.parent, new Vector2(60, 14), new Vector2(0, -27),
-                        Def.Slot == EquipSlot.Armor ? "PLATING" : "USES", 10, Palette.TextLight, TextAlignmentOptions.Center, true);
+                        Def.Slot == EquipSlot.Armor ? "방호" : "사용", 10, Palette.TextLight, TextAlignmentOptions.Center, true);
                 }
             }
         }

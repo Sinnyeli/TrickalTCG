@@ -4,17 +4,28 @@ using System.Linq;
 
 namespace MonsterTCG.Core
 {
-    // Display names and reminder text. Rename keywords here; card logic uses the enum.
+    // Display names and reminder text, in Korean to match the card CSV. Card logic uses the enums;
+    // the card face highlights these names, so keep them in step with the CSV descriptions.
     public static class KeywordInfo
     {
         public static string Name(Keyword k)
         {
             switch (k)
             {
-                case Keyword.FirstStrike:
-                    return "First Strike";
-                default:
-                    return k.ToString();
+                case Keyword.Guard: return "수호";
+                case Keyword.Haste: return "신속";
+                case Keyword.Rush: return "기습";
+                case Keyword.Ward: return "결계";
+                case Keyword.Frenzy: return "연격";
+                case Keyword.Venom: return "맹독";
+                case Keyword.Drain: return "흡혈";
+                case Keyword.Stealth: return "잠복";
+                case Keyword.Elusive: return "회피";
+                case Keyword.Tough: return "강인";
+                case Keyword.FirstStrike: return "선제공격";
+                case Keyword.Flank: return "우회";
+                case Keyword.Pierce: return "관통";
+                default: return k.ToString();
             }
         }
 
@@ -22,55 +33,74 @@ namespace MonsterTCG.Core
         {
             switch (k)
             {
-                case Keyword.Guard:
-                    return "Enemies must attack this monster first.";
-                case Keyword.Haste:
-                    return "Can attack the turn it is played.";
-                case Keyword.Rush:
-                    return "Can attack monsters the turn it is played.";
-                case Keyword.Ward:
-                    return "The first time this would take damage, prevent it.";
-                case Keyword.Frenzy:
-                    return "Can attack twice each turn.";
-                case Keyword.Venom:
-                    return "Destroys any monster it damages.";
-                case Keyword.Drain:
-                    return "Damage this deals also heals your hero.";
-                case Keyword.Stealth:
-                    return "Can't be attacked or targeted by enemies until it attacks.";
-                case Keyword.Elusive:
-                    return "Can't be targeted by spells, Tamer skills or Arrival effects.";
-                case Keyword.Tough:
-                    return "Takes 1 less damage from every source.";
-                case Keyword.FirstStrike:
-                    return "When attacking, deals its damage first. No retaliation if the defender dies.";
-                case Keyword.Flank:
-                    return "Can ignore Guard.";
-                case Keyword.Pierce:
-                    return "Excess damage from its attacks hits the enemy hero.";
-                default:
-                    return "";
+                case Keyword.Guard: return "적은 이 몬스터를 먼저 공격해야 합니다.";
+                case Keyword.Haste: return "낸 턴에 바로 공격할 수 있습니다.";
+                case Keyword.Rush: return "낸 턴에 바로 몬스터를 공격할 수 있습니다.";
+                case Keyword.Ward: return "처음으로 받는 피해를 막습니다.";
+                case Keyword.Frenzy: return "매 턴 두 번 공격할 수 있습니다.";
+                case Keyword.Venom: return "이 몬스터에게 피해를 받은 몬스터는 파괴됩니다.";
+                case Keyword.Drain: return "이 몬스터가 주는 피해만큼 자신의 영웅이 체력을 회복합니다.";
+                case Keyword.Stealth: return "공격하기 전까지 적이 공격하거나 대상으로 지정할 수 없습니다.";
+                case Keyword.Elusive: return "주문, 테이머 기술, 등장 효과의 대상이 되지 않습니다.";
+                case Keyword.Tough: return "모든 피해를 1 덜 받습니다.";
+                case Keyword.FirstStrike: return "공격할 때 먼저 피해를 줍니다. 방어자가 죽으면 반격을 받지 않습니다.";
+                case Keyword.Flank: return "수호를 무시하고 공격할 수 있습니다.";
+                case Keyword.Pierce: return "공격으로 남은 피해가 적 영웅에게 들어갑니다.";
+                default: return "";
             }
         }
 
-        // Glossary entries for triggered abilities, shown in tooltips.
+        // Glossary entries for terms found in card descriptions, shown in tooltips.
         public static readonly (string name, string text)[] Triggers =
         {
-            ("Arrival", "Does something when you play it from your hand."),
-            ("Last Breath", "Does something when it dies."),
-            ("Weapon", "Adds Attack. Loses 1 Durability each time the wearer attacks."),
-            ("Armor", "Its Durability is Plating: it soaks damage before the wearer's Health."),
-            ("Trinket", "Never wears out."),
-            ("Pick", "Choose one of three cards to add to your hand."),
+            ("등장", "손에서 낼 때 효과가 발동합니다."),
+            ("유언", "죽을 때 효과가 발동합니다."),
+            ("턴 시작", "자신의 턴이 시작될 때 효과가 발동합니다."),
+            ("턴 종료", "자신의 턴이 끝날 때 효과가 발동합니다."),
+            ("탐색", "카드 3장 중 1장을 골라 손으로 가져옵니다."),
+            ("빙결", "빙결된 몬스터는 주인의 다음 턴에 공격할 수 없습니다."),
+            ("침묵", "몬스터의 카드 효과, 키워드, 강화 효과를 없앱니다. 장비는 남습니다."),
         };
+
+        public static string SlotName(EquipSlot slot)
+        {
+            switch (slot)
+            {
+                case EquipSlot.Weapon: return "무기";
+                case EquipSlot.Armor: return "방어구";
+                default: return "장신구";
+            }
+        }
 
         public static string SlotText(EquipSlot slot)
         {
-            foreach (var t in Triggers)
-                if (t.name == slot.ToString())
-                    return t.text;
-            return "";
+            switch (slot)
+            {
+                case EquipSlot.Weapon: return "공격력을 올려 줍니다. 착용자가 공격할 때마다 내구도가 1 줄어듭니다.";
+                case EquipSlot.Armor: return "내구도만큼 착용자의 체력보다 먼저 피해를 막아 줍니다.";
+                default: return "닳지 않습니다.";
+            }
         }
+
+        public static string TribeName(Tribe tribe)
+        {
+            switch (tribe)
+            {
+                case Tribe.Beast: return "야수";
+                case Tribe.Dragon: return "용";
+                case Tribe.Elemental: return "정령";
+                case Tribe.Construct: return "기계";
+                case Tribe.Undead: return "언데드";
+                case Tribe.Plant: return "식물";
+                case Tribe.Fae: return "요정";
+                case Tribe.Aquatic: return "수생";
+                default: return "몬스터";
+            }
+        }
+
+        // The type line on a card: tribe for monsters, "주문" for spells, the slot for equipment.
+        public static string TypeLine(CardDef d) =>
+            d.IsMonster ? TribeName(d.Tribe) : d.IsSpell ? "주문" : SlotName(d.Slot);
     }
 
     // Registry of every card definition. Sample cards register themselves on first use.

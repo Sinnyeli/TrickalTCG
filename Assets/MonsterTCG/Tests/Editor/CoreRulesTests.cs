@@ -377,4 +377,74 @@ namespace MonsterTCG.Tests
             }
         }
     }
+
+    public class CardTableTests
+    {
+        // Finds a file under the project by walking up from the working directory (the project root
+        // in Unity) and from the test assembly's folder.
+        private static string FindProjectFile(string relative)
+        {
+            foreach (string start in new[] { System.IO.Directory.GetCurrentDirectory(), AppContext.BaseDirectory })
+            {
+                var dir = new System.IO.DirectoryInfo(start);
+                while (dir != null)
+                {
+                    string path = System.IO.Path.Combine(dir.FullName, relative);
+                    if (System.IO.File.Exists(path))
+                        return path;
+                    dir = dir.Parent;
+                }
+            }
+            return null;
+        }
+
+        private static string ReadCsv(string name)
+        {
+            string path = FindProjectFile(System.IO.Path.Combine("Assets", "MonsterTCG", "Resources", "MonsterTCG", name));
+            if (path == null)
+                Assert.Ignore(name + " not found from the working directory.");
+            return System.IO.File.ReadAllText(path, System.Text.Encoding.UTF8);
+        }
+
+        [Test]
+        public void ParserHandlesQuotesCommasAndNewlines()
+        {
+            var rows = CardTable.Parse("\uFEFFa,b,c\r\n1,\"x, \"\"y\"\"\",3\r\n\r\n\"multi\nline\",,\n");
+            Assert.AreEqual(3, rows.Count);
+            Assert.AreEqual("a", rows[0][0]);
+            Assert.AreEqual("x, \"y\"", rows[1][1]);
+            Assert.AreEqual("multi\nline", rows[2][0]);
+            Assert.AreEqual(3, rows[2].Count);
+        }
+
+        [Test]
+        public void ShippedCardCsvCoversEveryCardWithoutWarnings()
+        {
+            List<string> warnings = CardTable.ApplyCards(ReadCsv("MonsterTCG_Cards.csv"));
+            Assert.IsEmpty(warnings, string.Join("\n", warnings));
+            foreach (CardDef d in CardDb.All)
+                Assert.IsFalse(string.IsNullOrEmpty(d.Name), d.Id);
+            Assert.AreEqual("이끼 강아지", CardDb.Get("M_MOSS_PUP").Name);
+        }
+
+        [Test]
+        public void ShippedTamerCsvAppliesWithoutWarnings()
+        {
+            List<string> warnings = CardTable.ApplyTamers(ReadCsv("MonsterTCG_Tamers.csv"));
+            Assert.IsEmpty(warnings, string.Join("\n", warnings));
+            Assert.AreEqual("야수지기", CardDb.Tamer("T_BEASTKEEPER").Name);
+        }
+
+        [Test]
+        public void BadRowsAreReportedAndSkipped()
+        {
+            CardDef pup = CardDb.Get("M_MOSS_PUP");
+            int cost = pup.Cost;
+            string csv = "Type,ID,Name,Description,Cost\nMonster,NOT_A_CARD,X,,1\nSpell,M_MOSS_PUP,X,,9\n";
+            List<string> warnings = CardTable.ApplyCards(csv);
+            Assert.IsTrue(warnings.Any(w => w.Contains("NOT_A_CARD")));
+            Assert.IsTrue(warnings.Any(w => w.Contains("M_MOSS_PUP") && w.Contains("Type")));
+            Assert.AreEqual(cost, pup.Cost);
+        }
+    }
 }

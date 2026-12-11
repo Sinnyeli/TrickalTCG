@@ -549,24 +549,21 @@ namespace MonsterTCG.UnityUI
                 Add(KeywordInfo.Name(k), KeywordInfo.Reminder(k));
             string text = def.Text ?? "";
             foreach (var t in KeywordInfo.Triggers)
-                if (text.Contains(t.name) && t.name != "Weapon" && t.name != "Armor" && t.name != "Trinket")
+                if (text.Contains(t.name))
                     Add(t.name, t.text);
-            if (text.Contains("Freeze"))
-                Add("Freeze", "Frozen monsters can't attack during their owner's next turn.");
-            if (text.Contains("Silence"))
-                Add("Silence", "Removes a monster's text, keywords and buffs. Its gear stays.");
             if (def.IsEquipment)
-                Add(def.Slot.ToString(), KeywordInfo.SlotText(def.Slot) + " A monster holds one piece per slot; equipping another replaces it.");
+                Add(KeywordInfo.SlotName(def.Slot),
+                    KeywordInfo.SlotText(def.Slot) + " 몬스터는 슬롯마다 장비를 하나만 착용하며, 새로 장착하면 기존 장비는 파괴됩니다.");
             if (card != null && card.IsMonster && card.OnBoard)
             {
                 if (card.Frozen)
-                    Add("Frozen", "Can't attack this turn.");
+                    Add("빙결됨", "이번 턴에 공격할 수 없습니다.");
                 if (card.Silenced)
-                    Add("Silenced", "Its card text no longer works.");
+                    Add("침묵됨", "카드 효과가 더 이상 작동하지 않습니다.");
                 foreach (Enchantment e in card.Enchantments.Where(e => e.Attack != 0 || e.Health != 0))
-                    Add("Buff: " + (e.Source ?? "?") + (e.UntilEndOfTurn ? " (this turn)" : ""),
+                    Add("강화: " + (e.Source ?? "?") + (e.UntilEndOfTurn ? " (이번 턴)" : ""),
                         $"{(e.Attack >= 0 ? "+" : "")}{e.Attack}/{(e.Health >= 0 ? "+" : "")}{e.Health}");
-                Add("Gear slots", string.Join(", ", def.Slots) + ".");
+                Add("장비 슬롯", string.Join(", ", def.Slots.Select(KeywordInfo.SlotName)) + ".");
             }
             return list;
         }
@@ -604,7 +601,7 @@ namespace MonsterTCG.UnityUI
                 return;
             RectTransform root = UiKit.Rect("SkillTooltip", tooltipLayer, Vector2.zero);
             float y = v.Player == Me ? -200f : 250f;
-            BuildGlossary(root, new List<(string, string)> { ($"{s.Name} ({s.Cost} mana)", s.Text + " Once per turn.") },
+            BuildGlossary(root, new List<(string, string)> { ($"{s.Name} (마나 {s.Cost})", s.Text + " 턴당 1회.") },
                 new Vector2(v.Rt.anchoredPosition.x + 210f, y + 40f), true);
             tooltip = root.gameObject;
         }

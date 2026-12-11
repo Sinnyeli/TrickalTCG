@@ -53,7 +53,7 @@ not its gear. Losing a Health bonus (gear broken, aura gone) never kills a monst
 
 ### Keywords
 
-Display names and reminder text are in `Core/CardDb.cs` (`KeywordInfo`).
+The game shows them under their Korean names (see Card data below). Reminder text is in `KeywordInfo` in `Core/CardDb.cs`.
 
 | Keyword | Effect |
 |---|---|
@@ -114,32 +114,67 @@ The UI never changes game state directly. It calls `Game` actions (`Play`, `Atta
 `EndTurn`...), then animates the `GameEvent`s the game produced. A networked or different front
 end can reuse `Core` as is.
 
+## Card data (CSV)
+
+Names, descriptions and numbers live in two CSV files, in Korean only (no English text):
+
+- `Resources/MonsterTCG/MonsterTCG_Cards.csv`: every card, including tokens.
+- `Resources/MonsterTCG/MonsterTCG_Tamers.csv`: Tamers and their skills.
+
+When the battle scene starts, `CardData.LoadFromResources()` applies them over the definitions in
+code (`Core/CardTable.cs`). Problems such as an unknown ID, a type that doesn't match the code, or a
+bad number appear as warnings in the Console, and that value keeps its code default.
+
+| Column | Meaning |
+|---|---|
+| Type | `Monster`, `Spell` or `Equipment`. Must match the code. |
+| ID | Card id, matching the code. |
+| Name, Description | Shown on the card. Write the description to match the effect in code. |
+| Cost, Attack, Health | For Equipment, Attack/Health are the bonus given to the wearer. Spells leave them blank. |
+| Durability | Equipment only. 0 = never wears out. |
+| Tribe | Monsters: `Beast`, `Dragon`, `Elemental`, `Construct`, `Undead`, `Plant`, `Fae`, `Aquatic` or blank. |
+| Rarity | `Common`, `Rare`, `Epic`, `Legendary` (Legendary = 1 copy per deck). |
+| Slots | Monsters: their gear slots (`Weapon Armor Trinket`, space separated). Equipment: its one slot. |
+| Keywords | Enum names, space separated: `Guard Haste Rush Ward Frenzy Venom Drain Stealth Elusive Tough FirstStrike Flank Pierce`. |
+| Collectible | `true`/`false`. Tokens are `false`. |
+
+The files are UTF-8 with a byte order mark, so Excel opens the Korean correctly. Effects aren't in
+the CSV: what a card *does* is still code.
+
+Card text highlights these keyword names, and hovering shows their meaning:
+수호 신속 기습 결계 연격 맹독 흡혈 잠복 회피 강인 선제공격 우회 관통,
+plus 등장: 유언: 턴 시작: 턴 종료: 탐색 빙결 침묵. They are defined in `KeywordInfo` (`Core/CardDb.cs`).
+If you rename one there, rename it in the CSV descriptions too.
+
+The default TMP font (ONE Mobile POP) has a fixed set of 2,350 common Hangul syllables. Rare
+syllables outside that set won't display; use more common wording or add a fallback font such as
+Noto Sans KR.
+
 ## Adding cards
 
-Cards are defined in code. Add them in `Core/Cards/SampleCards.cs` (or a new file that calls
-`Cards.*(...).Add()` from `CardDb.EnsureLoaded`):
+1. Add the card in code (`Core/Cards/SampleCards.cs`, or a new file whose `Register` is called from
+   `CardDb.EnsureLoaded`). The name and text you give it there are only defaults:
 
 ```csharp
 Cards.Monster("M_EXAMPLE", "Example Drake", 4, 3, 4, Tribe.Dragon)
-    .Text("Guard. Arrival: Deal 2 damage to an enemy monster.")
     .Kw(Keyword.Guard)
     .Arrival(E.Damage(2, S.Target), TargetRule.EnemyMonster)
     .Add();
 
 Cards.Gear("G_EXAMPLE", "Example Spear", 2, EquipSlot.Weapon, attack: 2, health: 0, durability: 3)
-    .Text("Whenever the wearer kills a monster, draw a card.")
     .On(When.Kills, E.Draw(1))
     .Add();
 
 Cards.Spell("S_EXAMPLE", "Example Bolt", 2)
-    .Text("Deal 3 damage. Draw a card.")
     .Cast(E.Seq(E.Damage(3, S.Target), E.Draw(1)), TargetRule.AnyCharacter)
     .Hint(AiHint.Harmful)
     .Add();
 ```
 
-The rules text is written by hand: keep it in sync with the effects. Anything the building blocks
-don't cover can be a lambda: `.On(When.TurnEnd, c => { /* use c.Game, c.Host, c.Controller */ })`.
+2. Add a row with the same ID to `MonsterTCG_Cards.csv`, e.g.
+   `Monster,M_EXAMPLE,예시 드레이크,"수호. 등장: 적 몬스터 하나에게 피해를 2 줍니다.",4,3,4,,Dragon,Common,Weapon Armor Trinket,Guard,true`
+
+Anything the building blocks don't cover can be a lambda: `.On(When.TurnEnd, c => { /* use c.Game, c.Host, c.Controller */ })`.
 Aura `Applies` functions must only look at owner/tribe/identity, not at Attack/Health/keywords.
 
 Tamers and starter deck lists are in `SampleTamers` in the same file.
@@ -152,7 +187,8 @@ portraits use the Tamer id. Colours are all in `Palette` in `Unity/UiKit.cs`.
 
 ## Status
 
-- The rules engine is covered by `Tests/Editor/CoreRulesTests.cs` (29 tests, including 150 full
-  AI-vs-AI games).
+- The rules engine is covered by `Tests/Editor/CoreRulesTests.cs` (33 tests, including 150 full
+  AI-vs-AI games and a check that both CSVs apply without warnings).
+- Card text, card names and tooltips are Korean. Menus, buttons and the battle log are still English.
 - The UI code was compiled against Unity 2022.3 reference assemblies. It has not been run in the
   Unity editor yet, so expect some layout tuning on first play.

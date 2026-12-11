@@ -24,6 +24,7 @@ namespace MonsterTCG.UnityUI
 
         private void Start()
         {
+            CardData.LoadFromResources();
             if (Camera.main == null)
             {
                 var camGo = new GameObject("Main Camera", typeof(Camera));
