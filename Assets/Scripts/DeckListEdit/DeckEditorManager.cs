@@ -48,9 +48,9 @@ public class DeckEditorManager : MonoBehaviour
 
     private DeckListCardView commanderView;
 
-    private ApostleData commander;
+    private UnitData commander;
 
-    public ApostleData Commander => commander;
+    public UnitData Commander => commander;
 
     // =========================================================
     // DECK DATA
@@ -192,7 +192,7 @@ public class DeckEditorManager : MonoBehaviour
 
         if (selectingCommander)
         {
-            if (!(card is ApostleData apostle))
+            if (!(card is UnitData apostle))
             {
                 Debug.Log(
                     $"{card.cardName} cannot be Commander. " + "Commander must be an Apostle."
@@ -228,7 +228,7 @@ public class DeckEditorManager : MonoBehaviour
     // =========================================================
     // SET COMMANDER
     // =========================================================
-    public void SetCommander(ApostleData apostle)
+    public void SetCommander(UnitData apostle)
     {
         if (apostle == null)
             return;
@@ -659,7 +659,7 @@ public class DeckEditorManager : MonoBehaviour
 
         CardData commanderData = cardDatabase.GetCardByID(saveData.commanderID);
 
-        if (!(commanderData is ApostleData loadedCommander))
+        if (!(commanderData is UnitData loadedCommander))
         {
             Debug.LogError(
                 $"Commander ID " + $"{saveData.commanderID} " + $"does not point to an Apostle."
@@ -827,7 +827,7 @@ public class DeckEditorManager : MonoBehaviour
 
             if (dropZone.DropType == DeckEditorDropType.Commander)
             {
-                if (!(card is ApostleData apostle))
+                if (!(card is UnitData apostle))
                 {
                     Debug.Log(
                         $"{card.cardName} cannot be Commander. "

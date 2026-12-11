@@ -266,7 +266,7 @@ public static class BattleActions
             !InHand(artifact, seat)
             || !(artifact.Data is ArtifactData)
             || target == null
-            || !(target.Data is ApostleData)
+            || !(target.Data is UnitData)
             || target.Owner != seat
             || target.Zone != CardZone.Field
             || !game.GetBattlefield(seat).Minions.ContainsCard(target)

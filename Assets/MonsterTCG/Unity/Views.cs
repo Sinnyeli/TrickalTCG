@@ -57,7 +57,13 @@ namespace MonsterTCG.UnityUI
     public sealed class CardView : LayoutView, IPointerEnterHandler, IPointerExitHandler, IBeginDragHandler,
         IDragHandler, IEndDragHandler, IPointerClickHandler
     {
-        public const float W = 170f, H = 236f;
+        // 2:3, the proportions of the card frame image.
+        public const float W = 176f, H = 264f;
+
+        // Card text colours on the cream panels.
+        private static readonly Color Ink = new Color(0.29f, 0.2f, 0.12f);
+        private static readonly Color InkUp = new Color(0.08f, 0.45f, 0.12f);
+        private static readonly Color InkDown = new Color(0.72f, 0.1f, 0.08f);
 
         public CardDef Def;
         public Card Card; // null for previews (choices, tooltips)
@@ -66,11 +72,10 @@ namespace MonsterTCG.UnityUI
         public System.Action<CardView> Clicked;
 
         private TextMeshProUGUI cost, attack, health, durability, body;
-        private Image costFill;
         private Image mark;
 
         private static readonly Regex KeywordRx = new Regex(
-            @"(수호|신속|기습|결계|연격|맹독|흡혈|잠복|회피|강인|선제공격|우회|관통|빙결|침묵|탐색|등장:|유언:|턴 시작:|턴 종료:)",
+            @"(도발|신속|속공|결계|연격|감전|흡혈|은신|회피|참기|선빵|우회|관통|빙결|침묵|탐색|등장:|퇴장:|턴 시작:|턴 종료:)",
             RegexOptions.Compiled);
 
         public static string FormatText(string text) =>
@@ -102,17 +107,16 @@ namespace MonsterTCG.UnityUI
                 return;
             }
 
-            bool legendary = Def.Rarity == Rarity.Legendary;
-            Color tone = Palette.For(Def);
-            UiKit.Img("Border", Rt, new Vector2(W, H), Vector2.zero, SpriteFactory.Rounded, legendary ? Palette.Gold : Palette.Ink);
-            Image frame = UiKit.Img("Frame", Rt, new Vector2(W - 8, H - 8), Vector2.zero, SpriteFactory.Rounded, tone);
-            UiKit.Img("Shade", frame.transform, new Vector2(W - 8, H - 8), Vector2.zero, SpriteFactory.VerticalGradient,
-                new Color(1, 1, 1, 0.16f));
+            // Layout positions are in the frame image's 200x300 design space, scaled to the card.
+            Sprite frameSprite = SpriteFactory.CardPart("CardFrame");
+            if (frameSprite != null)
+                UiKit.Img("Frame", Rt, new Vector2(W, H), Vector2.zero, frameSprite, Color.white);
+            else
+                UiKit.Img("Frame", Rt, new Vector2(W, H), Vector2.zero, SpriteFactory.Rounded, Palette.For(Def));
 
             // Art window
-            Image artBg = UiKit.Img("ArtWindow", Rt, new Vector2(W - 26, 100), new Vector2(0, 46), SpriteFactory.RoundedSmall, Palette.Ink);
-            Image art = UiKit.Img("Art", artBg.transform, new Vector2(W - 32, 94), Vector2.zero, SpriteFactory.RoundedSmall,
-                Palette.Mul(tone, 0.72f));
+            Color tone = Palette.For(Def);
+            Image art = UiKit.Img("Art", Rt, D(135.4f, 125.8f), P(-0.7f, 41.4f), null, Palette.Mul(tone, 0.85f));
             Sprite sprite = SpriteFactory.Art(Def.ArtKey ?? Def.Id);
             if (sprite != null)
             {
@@ -123,60 +127,57 @@ namespace MonsterTCG.UnityUI
             }
             else
             {
-                UiKit.Img("Light", art.transform, new Vector2(W - 32, 94), Vector2.zero, SpriteFactory.VerticalGradient, new Color(1, 1, 1, 0.22f));
-                UiKit.Txt("Initials", art.transform, new Vector2(W - 32, 94), Vector2.zero, UiKit.Initials(Def.Name), 46,
-                    new Color(1, 1, 1, 0.35f));
+                UiKit.Img("Light", art.transform, D(135.4f, 125.8f), Vector2.zero, SpriteFactory.VerticalGradient, new Color(1, 1, 1, 0.25f));
+                UiKit.Txt("Initials", art.transform, D(135.4f, 125.8f), Vector2.zero, UiKit.Initials(Def.Name), 46,
+                    new Color(1, 1, 1, 0.5f));
             }
 
-            // Name banner
-            Image banner = UiKit.Img("Banner", Rt, new Vector2(W - 6, 30), new Vector2(0, -12), SpriteFactory.RoundedSmall,
-                new Color(0.1f, 0.08f, 0.07f, 0.92f));
-            UiKit.AutoTxt("Name", banner.transform, new Vector2(W - 22, 28), new Vector2(0, 1), Def.Name, 12, 19, Palette.TextLight);
-            if (Def.Collectible)
-            {
-                Image gem = UiKit.Img("Rarity", banner.transform, new Vector2(14, 14), new Vector2(0, 15), SpriteFactory.Diamond, Palette.Ink);
-                UiKit.Img("Fill", gem.transform, new Vector2(10, 10), Vector2.zero, SpriteFactory.Diamond, Palette.Rarity(Def.Rarity));
-            }
+            // Name bar
+            UiKit.AutoTxt("Name", Rt, D(128f, 16f), P(9f, 123.8f), Def.Name, 8, 14, Ink);
 
             // Rules text
-            Image box = UiKit.Img("TextBox", Rt, new Vector2(W - 26, 72), new Vector2(0, -66), SpriteFactory.RoundedSmall,
-                new Color(Palette.Parchment.r, Palette.Parchment.g, Palette.Parchment.b, 0.94f));
-            body = UiKit.AutoTxt("Text", box.transform, new Vector2(W - 36, 66), Vector2.zero, FormatText(Def.Text), 9, 15.5f, Palette.TextDark);
+            body = UiKit.AutoTxt("Text", Rt, D(160f, 50f), P(0f, -61.7f), FormatText(Def.Text), 7, 13, Ink);
 
-            // Type line
-            string type = KeywordInfo.TypeLine(Def);
-            Image pill = UiKit.Img("Type", Rt, new Vector2(84, 20), new Vector2(0, -108), SpriteFactory.RoundedSmall,
-                new Color(0.1f, 0.08f, 0.07f, 0.9f));
-            UiKit.Txt("Label", pill.transform, new Vector2(84, 20), new Vector2(0, 1), type, 13, Palette.TextLight);
+            // Type tag (the yellow note), with the rarity gem on its left.
+            UiKit.AutoTxt("Type", Rt, D(56f, 20f), P(4f, -119f), KeywordInfo.TypeLine(Def), 7, 12, Ink);
+            if (Def.Collectible)
+            {
+                Image gem = UiKit.Img("Rarity", Rt, D(11f, 11f), P(-28f, -119f), SpriteFactory.Diamond, Palette.Ink);
+                UiKit.Img("Fill", gem.transform, D(8f, 8f), Vector2.zero, SpriteFactory.Diamond, Palette.Rarity(Def.Rarity));
+            }
 
-            // Cost
-            cost = UiKit.Badge("Cost", Rt, 48, new Vector2(-W / 2 + 16, H / 2 - 16), SpriteFactory.Circle, Palette.Mana,
-                Def.Cost.ToString(), 30);
-            costFill = cost.transform.parent.Find("Fill").GetComponent<Image>();
+            // Cost, top left
+            cost = Stat("Cost", "StatMana", P(-84f, 134f), 40f, Def.Cost.ToString(), Palette.Mana);
 
             if (Def.IsMonster)
             {
-                attack = UiKit.Badge("Attack", Rt, 46, new Vector2(-W / 2 + 16, -H / 2 + 16), SpriteFactory.Circle,
-                    Palette.AttackBadge, Def.Attack.ToString(), 28);
-                health = UiKit.Badge("Health", Rt, 46, new Vector2(W / 2 - 16, -H / 2 + 16), SpriteFactory.Shield,
-                    Palette.HealthBadge, Def.Health.ToString(), 28);
+                attack = Stat("Attack", "StatAttack", P(-66.4f, -118.6f), 47f, Def.Attack.ToString(), Palette.AttackBadge);
+                health = Stat("Health", "StatHealth", P(64.6f, -118.6f), 47f, Def.Health.ToString(), Palette.HealthBadge);
             }
             else if (Def.IsEquipment)
             {
+                // Equipment shows the bonus it gives in the same places, and its durability top right.
                 if (Def.Attack != 0)
-                    attack = UiKit.Badge("Attack", Rt, 46, new Vector2(-W / 2 + 16, -H / 2 + 16), SpriteFactory.Circle,
-                        Palette.AttackBadge, Signed(Def.Attack), 22);
+                    attack = Stat("Attack", "StatAttack", P(-66.4f, -118.6f), 47f, Signed(Def.Attack), Palette.AttackBadge);
                 if (Def.Health != 0)
-                    health = UiKit.Badge("Health", Rt, 46, new Vector2(W / 2 - 16, -H / 2 + 16), SpriteFactory.Shield,
-                        Palette.HealthBadge, Signed(Def.Health), 22);
+                    health = Stat("Health", "StatHealth", P(64.6f, -118.6f), 47f, Signed(Def.Health), Palette.HealthBadge);
                 if (Def.Durability > 0)
-                {
-                    durability = UiKit.Badge("Durability", Rt, 42, new Vector2(W / 2 - 16, H / 2 - 16), SpriteFactory.Shield,
-                        Palette.DurabilityBadge, Def.Durability.ToString(), 24);
-                    UiKit.Txt("Caption", durability.transform.parent, new Vector2(60, 14), new Vector2(0, -27),
-                        Def.Slot == EquipSlot.Armor ? "방호" : "사용", 10, Palette.TextLight, TextAlignmentOptions.Center, true);
-                }
+                    durability = Stat("Durability", "StatDurability", P(84f, 134f), 40f, Def.Durability.ToString(),
+                        Palette.DurabilityBadge);
             }
+        }
+
+        // Design-space (200x300 frame) helpers.
+        private static Vector2 P(float x, float y) => new Vector2(x * W / 200f, y * H / 300f);
+        private static Vector2 D(float w, float h) => new Vector2(w * W / 200f, h * H / 300f);
+
+        // A crayon stat circle with its number. Falls back to a plain circle if the sprite is missing.
+        private TextMeshProUGUI Stat(string name, string part, Vector2 pos, float size, string value, Color fallback)
+        {
+            Sprite s = SpriteFactory.CardPart(part);
+            Vector2 d = D(size, size);
+            Image circle = UiKit.Img(name, Rt, d, pos, s ?? SpriteFactory.Circle, s != null ? Color.white : fallback);
+            return UiKit.Txt("Value", circle.transform, d, new Vector2(0, 1), value, 22, Ink, TextAlignmentOptions.Center);
         }
 
         private void BuildBack()
@@ -204,14 +205,14 @@ namespace MonsterTCG.UnityUI
             int baseCost = Def.Cost;
             int now = Card != null && game != null ? game.CostOf(Card) : baseCost;
             cost.text = now.ToString();
-            cost.color = now < baseCost ? Palette.Buffed : now > baseCost ? Palette.Damaged : Palette.TextLight;
+            cost.color = now < baseCost ? InkUp : now > baseCost ? InkDown : Ink;
             if (Card != null && Def.IsMonster && attack != null)
             {
                 attack.text = Card.Attack.ToString();
-                attack.color = Card.Attack > Def.Attack ? Palette.Buffed : Card.Attack < Def.Attack ? Palette.Damaged : Palette.TextLight;
+                attack.color = Card.Attack > Def.Attack ? InkUp : Card.Attack < Def.Attack ? InkDown : Ink;
                 health.text = Card.Health.ToString();
-                health.color = Card.Health < Card.MaxHealth ? Palette.Damaged
-                    : Card.MaxHealth > Def.Health ? Palette.Buffed : Palette.TextLight;
+                health.color = Card.Health < Card.MaxHealth ? InkDown
+                    : Card.MaxHealth > Def.Health ? InkUp : Ink;
             }
             if (Card != null && Def.IsEquipment && durability != null && Card.Zone == Zone.Equipped)
                 durability.text = Card.Durability.ToString();
@@ -222,7 +223,7 @@ namespace MonsterTCG.UnityUI
             if (mark == null)
             {
                 mark = UiKit.Img("Mark", Rt, new Vector2(W - 8, H - 8), Vector2.zero, SpriteFactory.Rounded, new Color(0.1f, 0, 0, 0.6f));
-                UiKit.Txt("X", mark.transform, new Vector2(W, 80), Vector2.zero, "REPLACE", 26, Palette.Damaged,
+                UiKit.Txt("X", mark.transform, new Vector2(W, 80), Vector2.zero, "교체", 30, Palette.Damaged,
                     TextAlignmentOptions.Center, true);
             }
             mark.gameObject.SetActive(marked);

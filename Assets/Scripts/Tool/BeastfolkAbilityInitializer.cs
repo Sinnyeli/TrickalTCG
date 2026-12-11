@@ -66,8 +66,8 @@ public static class BeastfolkAbilityInitializer
     private static CardData Require(List<CardData> cards, string id)
     {
         var matches = cards.Where(c => c.CardID == id).ToList();
-        if (matches.Count != 1 || !(matches[0] is ApostleData))
-            throw new InvalidOperationException("Import exactly one ApostleData " + id + " first.");
+        if (matches.Count != 1 || !(matches[0] is UnitData))
+            throw new InvalidOperationException("Import exactly one UnitData " + id + " first.");
         return matches[0];
     }
 

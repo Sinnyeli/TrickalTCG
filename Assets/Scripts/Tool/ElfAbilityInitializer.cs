@@ -35,9 +35,9 @@ public static class ElfAbilityInitializer
         };
         foreach (var id in ids)
             Require(cards, id);
-        var fridge = cards.SingleOrDefault(c => c.CardID == "M_FRIDGE") as MonsterData;
+        var fridge = cards.SingleOrDefault(c => c.CardID == "M_FRIDGE") as UnitData;
         if (fridge == null)
-            throw new InvalidOperationException("M_FRIDGE MonsterData is required.");
+            throw new InvalidOperationException("M_FRIDGE UnitData is required.");
         var database = AssetDatabase.LoadAssetAtPath<CardDatabase>(
             "Assets/Cards/Database/CardDatabase.asset"
         );
@@ -45,7 +45,7 @@ public static class ElfAbilityInitializer
             throw new InvalidOperationException("CardDatabase.asset is required.");
         var rows = CardDataCsv.ReadLocalizationRows();
         EnsureFolder(Folder);
-        var meow = Token<MonsterData>(cards, "M_MEOW", "M.E.O.W.", 0);
+        var meow = Token<UnitData>(cards, "M_MEOW", "M.E.O.W.", 0);
         Edit(
             meow,
             x =>
@@ -147,7 +147,7 @@ public static class ElfAbilityInitializer
                     x,
                     "cardPool",
                     cards
-                        .OfType<MonsterData>()
+                        .OfType<UnitData>()
                         .Where(m => m.HasRace(CardRace.Machine) && m.Collectible)
                         .Cast<UnityEngine.Object>()
                         .ToArray()
@@ -307,12 +307,12 @@ public static class ElfAbilityInitializer
             list.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
     }
 
-    private static ApostleData Require(List<CardData> cards, string id)
+    private static UnitData Require(List<CardData> cards, string id)
     {
         var matches = cards.Where(c => c.CardID == id).ToList();
-        if (matches.Count != 1 || !(matches[0] is ApostleData))
-            throw new InvalidOperationException("Import exactly one ApostleData " + id + ".");
-        return (ApostleData)matches[0];
+        if (matches.Count != 1 || !(matches[0] is UnitData))
+            throw new InvalidOperationException("Import exactly one UnitData " + id + ".");
+        return (UnitData)matches[0];
     }
 
     private static T Bind<T>(

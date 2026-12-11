@@ -82,22 +82,15 @@ public abstract class MinionViewBase : MonoBehaviour
         healthText.gameObject.SetActive(false);
         SetRaceVisible(false);
 
-        if (data is MonsterData monster)
+        if (data is UnitData unit)
         {
             attackText.gameObject.SetActive(true);
             healthText.gameObject.SetActive(true);
+            // Units without a type icon (the former Monsters) show no race badge.
+            SetRaceVisible(unit.TypeIcon != null);
 
             RefreshStats();
-        }
-
-        if (data is ApostleData apostle)
-        {
-            attackText.gameObject.SetActive(true);
-            healthText.gameObject.SetActive(true);
-            SetRaceVisible(true);
-
-            RefreshStats();
-            raceImage.sprite = apostle.TypeIcon;
+            raceImage.sprite = unit.TypeIcon;
         }
         artifactOne.gameObject.SetActive(false);
         artifactTwo.gameObject.SetActive(false);

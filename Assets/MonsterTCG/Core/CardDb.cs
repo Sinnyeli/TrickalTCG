@@ -4,25 +4,26 @@ using System.Linq;
 
 namespace MonsterTCG.Core
 {
-    // Display names and reminder text, in Korean to match the card CSV. Card logic uses the enums;
-    // the card face highlights these names, so keep them in step with the CSV descriptions.
+    // Display names and reminder text, in Korean to match the card CSV. Keywords that TrickalTCG also
+    // has use its terms (도발, 속공, 우회, 은신, 참기, 감전, 선빵, 등장, 퇴장, 빙결, 침묵). Card logic uses
+    // the enums; the card face highlights these names, so keep them in step with the CSV descriptions.
     public static class KeywordInfo
     {
         public static string Name(Keyword k)
         {
             switch (k)
             {
-                case Keyword.Guard: return "수호";
+                case Keyword.Guard: return "도발";
                 case Keyword.Haste: return "신속";
-                case Keyword.Rush: return "기습";
+                case Keyword.Rush: return "속공";
                 case Keyword.Ward: return "결계";
                 case Keyword.Frenzy: return "연격";
-                case Keyword.Venom: return "맹독";
+                case Keyword.Venom: return "감전";
                 case Keyword.Drain: return "흡혈";
-                case Keyword.Stealth: return "잠복";
+                case Keyword.Stealth: return "은신";
                 case Keyword.Elusive: return "회피";
-                case Keyword.Tough: return "강인";
-                case Keyword.FirstStrike: return "선제공격";
+                case Keyword.Tough: return "참기";
+                case Keyword.FirstStrike: return "선빵";
                 case Keyword.Flank: return "우회";
                 case Keyword.Pierce: return "관통";
                 default: return k.ToString();
@@ -44,7 +45,7 @@ namespace MonsterTCG.Core
                 case Keyword.Elusive: return "주문, 테이머 기술, 등장 효과의 대상이 되지 않습니다.";
                 case Keyword.Tough: return "모든 피해를 1 덜 받습니다.";
                 case Keyword.FirstStrike: return "공격할 때 먼저 피해를 줍니다. 방어자가 죽으면 반격을 받지 않습니다.";
-                case Keyword.Flank: return "수호를 무시하고 공격할 수 있습니다.";
+                case Keyword.Flank: return "도발을 무시하고 공격할 수 있습니다.";
                 case Keyword.Pierce: return "공격으로 남은 피해가 적 영웅에게 들어갑니다.";
                 default: return "";
             }
@@ -54,7 +55,7 @@ namespace MonsterTCG.Core
         public static readonly (string name, string text)[] Triggers =
         {
             ("등장", "손에서 낼 때 효과가 발동합니다."),
-            ("유언", "죽을 때 효과가 발동합니다."),
+            ("퇴장", "죽을 때 효과가 발동합니다."),
             ("턴 시작", "자신의 턴이 시작될 때 효과가 발동합니다."),
             ("턴 종료", "자신의 턴이 끝날 때 효과가 발동합니다."),
             ("탐색", "카드 3장 중 1장을 골라 손으로 가져옵니다."),

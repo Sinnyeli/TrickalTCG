@@ -133,7 +133,7 @@ public class DeckSelectManager : MonoBehaviour
 
             CardData commanderCard = cardDatabase.GetCardByID(deckData.commanderID);
 
-            if (!(commanderCard is ApostleData commander))
+            if (!(commanderCard is UnitData commander))
             {
                 Debug.LogWarning(
                     $"Deck {deckData.deckName} "
@@ -202,7 +202,7 @@ public class DeckSelectManager : MonoBehaviour
 
         CardData commanderCard = cardDatabase.GetCardByID(selectedDeck.commanderID);
 
-        if (commanderCard is ApostleData commander)
+        if (commanderCard is UnitData commander)
         {
             if (selectedCommanderArtwork != null)
             {

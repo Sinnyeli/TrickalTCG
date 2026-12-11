@@ -210,7 +210,7 @@ public class DeckManager : MonoBehaviour
     // INITIALIZE FROM CARD DATA
     // =========================================
 
-    public void InitializeDeck(ApostleData commanderData, IEnumerable<CardData> cards)
+    public void InitializeDeck(UnitData commanderData, IEnumerable<CardData> cards)
     {
         drawPile.Clear();
         discardPile.Clear();

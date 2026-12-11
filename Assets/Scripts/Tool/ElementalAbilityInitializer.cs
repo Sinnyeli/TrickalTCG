@@ -81,12 +81,12 @@ public static class ElementalAbilityInitializer
         Debug.Log("Aruko, Blanche, Inkle, Miro and Mute configured.");
     }
 
-    private static ApostleData Require(List<CardData> cards, string id)
+    private static UnitData Require(List<CardData> cards, string id)
     {
         var matches = cards.Where(c => c.CardID == id).ToList();
-        if (matches.Count != 1 || !(matches[0] is ApostleData))
-            throw new InvalidOperationException("Import exactly one ApostleData " + id + ".");
-        return (ApostleData)matches[0];
+        if (matches.Count != 1 || !(matches[0] is UnitData))
+            throw new InvalidOperationException("Import exactly one UnitData " + id + ".");
+        return (UnitData)matches[0];
     }
 
     private static void Bind<T>(CardData card, string name, EffectTargetType target)

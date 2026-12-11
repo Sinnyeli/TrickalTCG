@@ -160,7 +160,7 @@ public static class CardInitializationBuilder
             int undoGroup = Undo.GetCurrentGroup();
             Undo.SetCurrentGroupName("Initialize reference cards and effects");
 
-            var carrot = Token<MonsterData>("M_CARROT", "Carrot", 1);
+            var carrot = Token<UnitData>("M_CARROT", "Carrot", 1);
             ConfigureNewMinion(carrot, 1, 1, CardRace.Vegetable, CardKeyword.Bypass);
             var buffArtifact = Token<ArtifactData>("AR_TOKEN_BUFF11", "Small Charm", 1);
             if (IsNew(buffArtifact))
@@ -188,14 +188,14 @@ public static class CardInitializationBuilder
                 2,
                 2,
                 EffectTargetFilter.CardType,
-                CardType.Monster
+                CardType.Unit
             );
             var apostle12 = Buff(
                 "FX_BuffApostle12",
                 1,
                 2,
                 EffectTargetFilter.CardType,
-                CardType.Apostle
+                CardType.Unit
             );
             var breadBuff = Buff("FX_BuffAny11", 1, 1);
             Edit(breadBuff, x => Enum(x, "targetType", (int)EffectTargetType.AnyUnit));
@@ -248,11 +248,11 @@ public static class CardInitializationBuilder
             var pumpkin = Summon("FX_SummonPumpkin", "M_PUMPKIN", 1);
             var sebastian = Summon("FX_SummonSebastian", "M_SEBASTIAN", 1);
             var vegetables = cards
-                .Values.Where(c => c is MonsterData m && m.cardRace == CardRace.Vegetable)
+                .Values.Where(c => c is UnitData m && m.cardRace == CardRace.Vegetable)
                 .ToList();
             var machines = cards
                 .Values.Where(c =>
-                    c is MonsterData m && m.cardRace == CardRace.Machine && m.health > 0
+                    c is UnitData m && m.cardRace == CardRace.Machine && m.health > 0
                 )
                 .ToList();
             var artifacts = cards.Values.Where(c => c is ArtifactData && c.Collectible).ToList();
@@ -421,7 +421,7 @@ public static class CardInitializationBuilder
         int attack,
         int health,
         EffectTargetFilter filter = EffectTargetFilter.None,
-        CardType type = CardType.Monster
+        CardType type = CardType.Unit
     )
     {
         var effect = Effect<BuffEffect>(id, EffectTargetType.FriendlyUnit);

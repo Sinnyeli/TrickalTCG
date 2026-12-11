@@ -77,7 +77,7 @@ public static class AbilityBatchInitializer
         );
         var rows = CardDataCsv.ReadLocalizationRows();
         var fridge = cards.SingleOrDefault(c => c.CardID == "M_FRIDGE");
-        if (fridge is MonsterData)
+        if (fridge is UnitData)
         {
             Edit(
                 fridge,
@@ -94,13 +94,13 @@ public static class AbilityBatchInitializer
                 }
             );
             Text(fridge, rows, "Freeze units this damages.", "피해를 준 유닛을 얼립니다.");
-            if (((MonsterData)fridge).health <= 0)
+            if (((UnitData)fridge).health <= 0)
                 Debug.LogWarning(
                     "M_FRIDGE ability assigned, but positive health/stats must be supplied before testing."
                 );
         }
         else
-            Debug.LogWarning("M_FRIDGE not imported as MonsterData; freeze assignment skipped.");
+            Debug.LogWarning("M_FRIDGE not imported as UnitData; freeze assignment skipped.");
         var promotion = cards.SingleOrDefault(c => c.CardID == "S_GROUP_PROMOTION");
         if (promotion is SpellData)
         {

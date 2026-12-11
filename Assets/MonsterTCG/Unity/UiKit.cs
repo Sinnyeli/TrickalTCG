@@ -215,6 +215,18 @@ namespace MonsterTCG.UnityUI
             return tex;
         }
 
+        // Card frame pieces: Resources/MonsterTCG/CardFrame/<name> (CardFrame, StatAttack, StatHealth,
+        // StatMana, StatDurability). Null if missing.
+        public static Sprite CardPart(string name)
+        {
+            string k = "part:" + name;
+            if (cache.TryGetValue(k, out Sprite s))
+                return s;
+            s = Resources.Load<Sprite>("MonsterTCG/CardFrame/" + name);
+            cache[k] = s;
+            return s;
+        }
+
         // Optional card art: Resources/MonsterTCG/Art/<ArtKey or Id>.
         public static Sprite Art(string key)
         {

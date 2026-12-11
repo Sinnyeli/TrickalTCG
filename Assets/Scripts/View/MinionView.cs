@@ -161,7 +161,7 @@ public class MinionView
             return;
         }
 
-        if (!(runtimeCard.Data is ApostleData))
+        if (!(runtimeCard.Data is UnitData))
         {
             Debug.Log("Artifacts can only be equipped to Apostles.");
             return;
@@ -198,7 +198,7 @@ public class MinionView
             return false;
         }
 
-        if (!(runtimeCard.Data is ApostleData))
+        if (!(runtimeCard.Data is UnitData))
         {
             Debug.Log($"{runtimeCard.Data.cardName} cannot equip Artifacts.");
             return false;

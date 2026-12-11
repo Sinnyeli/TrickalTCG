@@ -48,11 +48,8 @@ public abstract class CardEffect : ScriptableObject
                 return target.Data == specificCard;
 
             case EffectTargetFilter.CardRace:
-                if (target.Data is MonsterData monster)
-                    return monster.HasRace(cardRace);
-
-                if (target.Data is ApostleData apostle)
-                    return apostle.HasRace(cardRace);
+                if (target.Data is UnitData unit)
+                    return unit.HasRace(cardRace);
 
                 return false;
 
@@ -71,11 +68,9 @@ public abstract class CardEffect : ScriptableObject
 
         switch (type)
         {
-            case CardType.Monster:
-                return data is MonsterData;
-
-            case CardType.Apostle:
-                return data is ApostleData;
+            case CardType.LegacyMonster:
+            case CardType.Unit:
+                return data is UnitData;
 
             case CardType.Spell:
                 return data is SpellData;

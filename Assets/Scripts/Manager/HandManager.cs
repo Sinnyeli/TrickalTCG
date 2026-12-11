@@ -311,7 +311,7 @@ public class HandManager : MonoBehaviour
         if (!battlefield.HasAvailableMinionSlot)
             return false;
         if (
-            card.Data is ApostleData playData
+            card.Data is UnitData playData
             && playData.PlayRule != null
             && !playData.PlayRule.ApplyBeforeHandPlay(card)
         )
@@ -374,7 +374,7 @@ public class HandManager : MonoBehaviour
         if (!battlefield.HasAvailableMinionSlot)
             return false;
         if (
-            card.Data is ApostleData playData
+            card.Data is UnitData playData
             && playData.PlayRule != null
             && !playData.PlayRule.ApplyBeforeHandPlay(card)
         )

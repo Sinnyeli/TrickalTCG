@@ -98,11 +98,8 @@ public sealed class BattleSandbox : IDisposable
     // CARD DATA
     // =========================================
 
-    public MonsterData UnitData(int attack, int health, params CardKeyword[] keywords) =>
-        MinionData<MonsterData>(attack, health, keywords);
-
-    public ApostleData ApostleData(int attack, int health, params CardKeyword[] keywords) =>
-        MinionData<ApostleData>(attack, health, keywords);
+    public UnitData UnitData(int attack, int health, params CardKeyword[] keywords) =>
+        MinionData<UnitData>(attack, health, keywords);
 
     public ArtifactData ArtifactData(
         int attackBonus = 0,
@@ -274,7 +271,7 @@ public sealed class BattleSandbox : IDisposable
     public static void SetField(object target, string field, object value) =>
         FindField(target.GetType(), field).SetValue(target, value);
 
-    // Private fields are declared per class, so walk up the hierarchy (MonsterData -> MinionData -> CardData).
+    // Private fields are declared per class, so walk up the hierarchy (UnitData -> MinionData -> CardData).
     private static FieldInfo FindField(Type type, string field)
     {
         for (Type current = type; current != null; current = current.BaseType)

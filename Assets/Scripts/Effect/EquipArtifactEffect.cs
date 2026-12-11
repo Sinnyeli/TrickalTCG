@@ -37,7 +37,7 @@ public class EquipArtifactEffect : CardEffect
                 continue;
 
             // Only Apostles can equip Artifacts.
-            if (!(card.Data is ApostleData))
+            if (!(card.Data is UnitData))
                 continue;
 
             // Maximum 3 Artifacts.

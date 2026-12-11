@@ -5,7 +5,7 @@ using UnityEngine;
 public class LeviTurnStudyEffect : CardEffect
 {
     [SerializeField]
-    private ApostleData graduate;
+    private UnitData graduate;
 
     public override void Resolve(RuntimeCard source, List<RuntimeCard> targets)
     {

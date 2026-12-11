@@ -157,7 +157,7 @@ public class RuntimeCard
             return 0;
 
         int baseCost = Data.manaCost;
-        if (Zone == CardZone.Hand && Data is ApostleData apostle && apostle.PlayRule != null)
+        if (Zone == CardZone.Hand && Data is UnitData apostle && apostle.PlayRule != null)
             baseCost = apostle.PlayRule.GetBaseCost(this);
         return Mathf.Max(
             0,
@@ -294,7 +294,7 @@ public class RuntimeCard
 
     public int GetMaxEquipment()
     {
-        if (Data is ApostleData apostleData)
+        if (Data is UnitData apostleData)
         {
             return apostleData.MaxEquipment;
         }
@@ -842,7 +842,7 @@ public class RuntimeCard
         if (artifact == null)
             return false;
 
-        if (!(Data is ApostleData))
+        if (!(Data is UnitData))
         {
             Debug.Log($"{Data.cardName} cannot equip artifacts.");
             return false;

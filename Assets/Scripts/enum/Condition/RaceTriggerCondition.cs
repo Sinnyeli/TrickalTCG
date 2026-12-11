@@ -20,14 +20,9 @@ public class RaceTriggerCondition : TriggerCondition
             return false;
         }
 
-        if (triggerCard.Data is ApostleData apostle)
+        if (triggerCard.Data is UnitData unit)
         {
-            return apostle.HasRace(requiredRace);
-        }
-
-        if (triggerCard.Data is MonsterData monster)
-        {
-            return monster.HasRace(requiredRace);
+            return unit.HasRace(requiredRace);
         }
 
         return false;

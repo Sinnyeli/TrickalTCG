@@ -23,7 +23,7 @@ public class SummonFromDeckEffect : CardEffect
             var card = deck.DrawRandomMatchingCard(c =>
                 c != null
                 && !c.IsCommander
-                && (c.Data is ApostleData || c.Data is MonsterData)
+                && c.Data is UnitData
                 && c.Data is MinionData minion
                 && minion.health > 0
                 && MatchesTargetFilter(c)

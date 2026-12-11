@@ -38,8 +38,7 @@ public class EventCardTriggerCondition : TriggerCondition
         if (specificCard != null && card.Data != specificCard)
             return false;
         return !filterType
-            || (cardType == CardType.Apostle && card.Data is ApostleData)
-            || (cardType == CardType.Monster && card.Data is MonsterData)
+            || ((cardType == CardType.Unit || cardType == CardType.LegacyMonster) && card.Data is UnitData)
             || (cardType == CardType.Spell && card.Data is SpellData)
             || (cardType == CardType.Artifact && card.Data is ArtifactData);
     }

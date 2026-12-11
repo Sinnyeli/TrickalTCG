@@ -13,8 +13,7 @@ public static class CardArtFallback
         string kind =
             data is ArtifactData ? "Artifact"
             : data is SpellData ? "Spell"
-            : data is ApostleData ? "Apostle"
-            : "Monster";
+            : "Apostle";
         if (cache.TryGetValue(kind, out Sprite sprite) && sprite != null)
             return sprite;
         sprite = Build(kind);

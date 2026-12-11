@@ -48,7 +48,7 @@ public class DescribedSpellEffect : CardEffect
         if (kind == DescribedSpellKind.SleeveIn)
             return hand.Exists(c => c.Data is ArtifactData && c.Zone == CardZone.Hand)
                 && new List<RuntimeCard>(game.GetBattlefield(source.Owner).Minions).Exists(c =>
-                    c.Data is ApostleData && c.EquippedArtifacts.Count < c.GetMaxEquipment()
+                    c.Data is UnitData && c.EquippedArtifacts.Count < c.GetMaxEquipment()
                 );
         return true;
     }
@@ -89,7 +89,7 @@ public class DescribedSpellEffect : CardEffect
                     artifact =>
                     {
                         var apostles = new List<RuntimeCard>(friendly.Minions).FindAll(c =>
-                            c.Data is ApostleData && c.EquippedArtifacts.Count < c.GetMaxEquipment()
+                            c.Data is UnitData && c.EquippedArtifacts.Count < c.GetMaxEquipment()
                         );
                         SpellChoiceUI.Choose(
                             source.Owner,

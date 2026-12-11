@@ -19,11 +19,11 @@ public class CommanderDeckView : MonoBehaviour
     [SerializeField]
     private GameObject commanderDisplay;
 
-    private ApostleData commander;
+    private UnitData commander;
 
-    public ApostleData Commander => commander;
+    public UnitData Commander => commander;
 
-    public void SetCommander(ApostleData data)
+    public void SetCommander(UnitData data)
     {
         commander = data;
 

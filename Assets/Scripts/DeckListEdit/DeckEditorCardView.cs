@@ -39,6 +39,10 @@ public class DeckEditorCardView
     [SerializeField]
     private Image raceImage;
 
+    // The yellow type tag: the race for units, otherwise the card type.
+    [SerializeField]
+    private TMP_Text typeText;
+
     private CardData cardData;
     private DeckEditorManager deckEditor;
 
@@ -242,34 +246,23 @@ public class DeckEditorCardView
         if (raceImage != null)
             raceImage.gameObject.SetActive(false);
 
-        // =========================================
-        // APOSTLE
-        // =========================================
-
-        if (cardData is ApostleData apostle)
+        if (typeText != null)
         {
-            SetStatsVisible(true);
-            attackText.text = apostle.attack.ToString();
-            healthText.text = apostle.health.ToString();
-
-            if (raceImage != null)
-            {
-                raceImage.gameObject.SetActive(true);
-                raceImage.sprite = apostle.TypeIcon;
-            }
-
-            return;
+            typeText.gameObject.SetActive(true);
+            typeText.text = CardTypeLabel.For(cardData);
         }
 
-        // =========================================
-        // MONSTER
-        // =========================================
-
-        if (cardData is MonsterData monster)
+        if (cardData is UnitData unit)
         {
             SetStatsVisible(true);
-            attackText.text = monster.attack.ToString();
-            healthText.text = monster.health.ToString();
+            attackText.text = unit.attack.ToString();
+            healthText.text = unit.health.ToString();
+
+            if (raceImage != null && unit.TypeIcon != null)
+            {
+                raceImage.gameObject.SetActive(true);
+                raceImage.sprite = unit.TypeIcon;
+            }
         }
     }
 

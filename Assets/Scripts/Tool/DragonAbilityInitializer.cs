@@ -83,16 +83,16 @@ public static class DragonAbilityInitializer
         );
     }
 
-    private static ApostleData Require(List<CardData> cards, string id)
+    private static UnitData Require(List<CardData> cards, string id)
     {
         var matches = cards.Where(c => c.CardID == id).ToList();
-        if (matches.Count != 1 || !(matches[0] is ApostleData))
-            throw new InvalidOperationException("Import exactly one ApostleData " + id + ".");
-        return (ApostleData)matches[0];
+        if (matches.Count != 1 || !(matches[0] is UnitData))
+            throw new InvalidOperationException("Import exactly one UnitData " + id + ".");
+        return (UnitData)matches[0];
     }
 
     private static void ConfigureDaya(
-        ApostleData card,
+        UnitData card,
         DayaPlayRuleEffect rule,
         int cost,
         bool collectible

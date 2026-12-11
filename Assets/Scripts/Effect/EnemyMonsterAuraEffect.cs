@@ -20,7 +20,7 @@ public class EnemyMonsterAuraEffect : CardEffect
         if (field == null)
             return;
         foreach (var unit in field.Minions)
-            if (unit.Data is MonsterData)
+            if (unit.Data is UnitData)
                 unit.AddModifier(
                     new RuntimeModifier(attackAmount, healthAmount, true, source, true)
                 );

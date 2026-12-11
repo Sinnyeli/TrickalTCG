@@ -7,67 +7,67 @@ Equipment,TOKEN_SCRAP_BLADE,고철 칼날,,1,1,0,2,,Common,Weapon,,false
 Monster,M_MOSS_PUP,이끼 강아지,,1,1,2,,Beast,Common,Weapon Armor Trinket,,true
 Monster,M_CINDER_IMP,잿불 임프,등장: 피해를 1 줍니다.,1,1,1,,Elemental,Common,Weapon Armor Trinket,,true
 Monster,M_SPARK_WISP,불꽃 도깨비불,신속,1,1,1,,Fae,Common,Weapon Armor Trinket,Haste,true
-Monster,M_BONE_RATTLER,덜걱 해골,유언: 1/1 해골을 소환합니다.,1,1,1,,Undead,Common,Weapon Armor Trinket,,true
+Monster,M_BONE_RATTLER,덜걱 해골,퇴장: 1/1 해골을 소환합니다.,1,1,1,,Undead,Common,Weapon Armor Trinket,,true
 Monster,M_CLOCKWORK_BEETLE,태엽 딱정벌레,결계,1,1,1,,Construct,Common,Weapon Armor Trinket,Ward,true
 Monster,M_TINKER_GREMLIN,땜장이 그렘린,등장: 아군 몬스터 하나의 장비에 내구도를 +1 부여합니다.,1,1,2,,Construct,Common,Weapon Armor Trinket,,true
 Monster,M_THORNBACK_BOAR,가시등 멧돼지,,2,2,3,,Beast,Common,Weapon Armor Trinket,,true
-Monster,M_VENOMFANG,독니 거미,맹독,2,1,2,,Beast,Common,Weapon Armor Trinket,Venom,true
-Monster,M_BLOOD_BAT,핏빛 박쥐,기습. 흡혈,2,2,1,,Beast,Common,Trinket,Rush Drain,true
+Monster,M_VENOMFANG,독니 거미,감전,2,1,2,,Beast,Common,Weapon Armor Trinket,Venom,true
+Monster,M_BLOOD_BAT,핏빛 박쥐,속공. 흡혈,2,2,1,,Beast,Common,Trinket,Rush Drain,true
 Monster,M_FROST_SPRITE,서리 요괴,등장: 적 몬스터 하나를 빙결시킵니다.,2,2,2,,Elemental,Common,Weapon Armor Trinket,,true
 Monster,M_SPROUTLING,새싹둥이,턴 종료: 이번 턴에 공격하지 않았다면 +1/+1을 얻습니다.,2,1,3,,Plant,Common,Weapon Armor Trinket,,true
 Monster,M_ARMORY_SQUIRE,무기고 종자,등장: 장비 카드를 1장 뽑습니다.,2,2,2,,None,Common,Weapon Armor Trinket,,true
 Monster,M_CARRION_GHOUL,썩은살 구울,다른 아군 몬스터가 죽을 때마다 공격력을 +1 얻습니다.,2,2,2,,Undead,Common,Weapon Armor Trinket,,true
-Monster,M_SHELLBACK,등껍질 거북,수호,2,1,4,,Aquatic,Common,Armor Trinket,Guard,true
+Monster,M_SHELLBACK,등껍질 거북,도발,2,1,4,,Aquatic,Common,Armor Trinket,Guard,true
 Monster,M_PACK_ALPHA,무리 우두머리,자신의 다른 야수는 공격력이 +1 증가합니다.,3,3,3,,Beast,Common,Weapon Armor Trinket,,true
-Monster,M_STONEHIDE_GOLEM,돌가죽 골렘,수호. 강인,3,2,5,,Construct,Common,Weapon Armor Trinket,Guard Tough,true
+Monster,M_STONEHIDE_GOLEM,돌가죽 골렘,도발. 참기,3,2,5,,Construct,Common,Weapon Armor Trinket,Guard Tough,true
 Monster,M_TWINBLADE_MANTIS,쌍날 사마귀,연격,3,2,3,,Beast,Common,Weapon Trinket,Frenzy,true
-Monster,M_SHADOW_LYNX,그림자 스라소니,잠복,3,3,2,,Beast,Common,Weapon Armor Trinket,Stealth,true
+Monster,M_SHADOW_LYNX,그림자 스라소니,은신,3,3,2,,Beast,Common,Weapon Armor Trinket,Stealth,true
 Monster,M_LUMEN_MOTH,빛가루 나방,등장: 아군 몬스터 하나에게 결계를 부여합니다.,3,2,3,,Fae,Common,Weapon Armor Trinket,,true
 Monster,M_FORGE_HOUND,대장간 사냥개,이 몬스터가 장비를 장착할 때마다 +1/+1을 얻습니다.,3,3,2,,Construct,Common,Weapon Armor Trinket,,true
-Monster,M_SPLITTING_OOZE,분열 점액,유언: 1/1 꼬마 점액을 2마리 소환합니다.,3,3,2,,Aquatic,Common,Weapon Armor Trinket,,true
+Monster,M_SPLITTING_OOZE,분열 점액,퇴장: 1/1 꼬마 점액을 2마리 소환합니다.,3,3,2,,Aquatic,Common,Weapon Armor Trinket,,true
 Monster,M_DRILL_INSTRUCTOR,훈련 교관,등장: 아군 몬스터 하나에게 +1/+1을 부여합니다.,3,2,3,,None,Common,Weapon Armor Trinket,,true
 Monster,M_MIRE_SERPENT,늪지 뱀,회피,3,3,3,,Aquatic,Common,Weapon Armor Trinket,Elusive,true
-Monster,M_BLAST_BEETLE,폭발 딱정벌레,유언: 모든 몬스터에게 피해를 1 줍니다.,3,2,2,,Construct,Common,Weapon Armor Trinket,,true
+Monster,M_BLAST_BEETLE,폭발 딱정벌레,퇴장: 모든 몬스터에게 피해를 1 줍니다.,3,2,2,,Construct,Common,Weapon Armor Trinket,,true
 Monster,M_ECHO_KIT,메아리 여우,등장: 이 몬스터의 복제를 소환합니다.,3,2,2,,Fae,Common,Weapon Armor Trinket,,true
-Monster,M_STAMPEDE_RHINO,돌격 코뿔소,기습. 관통,4,4,3,,Beast,Common,Weapon Armor Trinket,Rush Pierce,true
-Monster,M_BONE_KNIGHT,해골 기사,유언: 무작위 장비 카드를 1장 손으로 가져옵니다.,4,4,3,,Undead,Common,Weapon Armor Trinket,,true
+Monster,M_STAMPEDE_RHINO,돌격 코뿔소,속공. 관통,4,4,3,,Beast,Common,Weapon Armor Trinket,Rush Pierce,true
+Monster,M_BONE_KNIGHT,해골 기사,퇴장: 무작위 장비 카드를 1장 손으로 가져옵니다.,4,4,3,,Undead,Common,Weapon Armor Trinket,,true
 Monster,M_SQUALL_ELEMENTAL,돌풍 정령,턴 시작: 무작위 적에게 피해를 1 줍니다.,4,3,4,,Elemental,Common,Weapon Armor Trinket,,true
-Monster,M_BRAMBLE_GUARDIAN,가시덤불 파수병,수호. 이 몬스터가 몬스터에게 피해를 받을 때마다 그 몬스터에게 피해를 1 줍니다.,4,2,5,,Plant,Common,Weapon Armor Trinket,Guard,true
+Monster,M_BRAMBLE_GUARDIAN,가시덤불 파수병,도발. 이 몬스터가 몬스터에게 피해를 받을 때마다 그 몬스터에게 피해를 1 줍니다.,4,2,5,,Plant,Common,Weapon Armor Trinket,Guard,true
 Monster,M_QUARTERMASTER,병참 장교,자신의 장비 카드는 비용이 1 감소합니다.,4,3,4,,None,Common,Weapon Armor Trinket,,true
-Monster,M_IRONCLAD_BOAR,철갑 멧돼지,등장: 다른 아군 야수가 있으면 +1/+1과 수호를 얻습니다.,4,3,4,,Beast,Common,Weapon Armor Trinket,,true
+Monster,M_IRONCLAD_BOAR,철갑 멧돼지,등장: 다른 아군 야수가 있으면 +1/+1과 도발를 얻습니다.,4,3,4,,Beast,Common,Weapon Armor Trinket,,true
 Monster,M_EMBER_DRAKE,잿불 드레이크,등장: 모든 적 몬스터에게 피해를 2 줍니다.,5,4,4,,Dragon,Common,Weapon Armor Trinket,,true
-Monster,M_SIEGE_GOLEM,공성 골렘,수호,5,4,6,,Construct,Common,Weapon Armor Trinket,Guard,true
+Monster,M_SIEGE_GOLEM,공성 골렘,도발,5,4,6,,Construct,Common,Weapon Armor Trinket,Guard,true
 Monster,M_ELDER_TREANT,고대 나무거인,턴 종료: 모든 아군 몬스터의 체력을 2 회복합니다.,5,4,6,,Plant,Common,Weapon Armor Trinket,,true
 Monster,M_WEAPONMASTER,무기의 달인,등장: 자신의 덱에서 무작위 무기를 이 몬스터에게 장착합니다.,5,3,5,,None,Common,Weapon Armor Trinket,,true
-Monster,M_PACK_MATRIARCH,무리의 여왕,자신이 다른 야수를 소환할 때마다 그 야수에게 +1/+1과 기습을 부여합니다.,5,4,5,,Beast,Epic,Weapon Armor Trinket,,true
+Monster,M_PACK_MATRIARCH,무리의 여왕,자신이 다른 야수를 소환할 때마다 그 야수에게 +1/+1과 속공을 부여합니다.,5,4,5,,Beast,Epic,Weapon Armor Trinket,,true
 Monster,M_HOARD_TITAN,보물더미 거신,등장: 다른 아군 몬스터마다 자신의 덱에서 무작위 장비를 하나씩 장착합니다.,6,5,5,,Dragon,Legendary,Weapon Armor Trinket,,true
 Monster,M_GALE_ROC,폭풍 로크,신속. 우회,6,5,4,,Beast,Common,Weapon Armor Trinket,Haste Flank,true
-Monster,M_ELDER_WYRM,태고의 용,선제공격. 이 몬스터가 공격할 때마다 공격력을 +2 얻습니다.,7,6,7,,Dragon,Legendary,Weapon Armor Trinket,FirstStrike,true
-Monster,M_BONE_MONARCH,해골 군주,유언: 이번 게임에서 죽은 다른 아군 언데드를 모두 소환합니다.,8,5,5,,Undead,Legendary,Weapon Armor Trinket,,true
-Monster,M_ABYSS_LEVIATHAN,심연의 리바이어던,수호. 등장: 모든 적 장비를 파괴합니다.,8,8,8,,Aquatic,Epic,Weapon Armor Trinket,Guard,true
+Monster,M_ELDER_WYRM,태고의 용,선빵. 이 몬스터가 공격할 때마다 공격력을 +2 얻습니다.,7,6,7,,Dragon,Legendary,Weapon Armor Trinket,FirstStrike,true
+Monster,M_BONE_MONARCH,해골 군주,퇴장: 이번 게임에서 죽은 다른 아군 언데드를 모두 소환합니다.,8,5,5,,Undead,Legendary,Weapon Armor Trinket,,true
+Monster,M_ABYSS_LEVIATHAN,심연의 리바이어던,도발. 등장: 모든 적 장비를 파괴합니다.,8,8,8,,Aquatic,Epic,Weapon Armor Trinket,Guard,true
 Equipment,G_RUSTY_SWORD,녹슨 소검,,1,2,0,2,,Common,Weapon,,true
 Equipment,G_EMBER_BRAND,잿불 검,착용자가 공격할 때마다 먼저 공격 대상에게 피해를 1 줍니다.,3,2,0,2,,Common,Weapon,,true
 Equipment,G_FROSTBITE_AXE,동상 도끼,착용자가 몬스터에게 피해를 줄 때마다 그 몬스터를 빙결시킵니다.,3,2,0,3,,Common,Weapon,,true
 Equipment,G_LEECH_FANG,거머리 송곳니,흡혈,2,1,0,3,,Common,Weapon,Drain,true
 Equipment,G_TWIN_DAGGERS,쌍단검,연격,4,1,0,4,,Common,Weapon,Frenzy,true
-Equipment,G_VENOM_SPIKE,맹독 가시,맹독,3,1,0,2,,Common,Weapon,Venom,true
+Equipment,G_VENOM_SPIKE,맹독 가시,감전,3,1,0,2,,Common,Weapon,Venom,true
 Equipment,G_HUNTERS_BOW,사냥꾼의 활,착용자가 공격할 때마다 적 영웅에게 피해를 1 줍니다.,2,1,0,3,,Common,Weapon,,true
 Equipment,G_SOUL_SICKLE,영혼 낫,착용자가 몬스터를 처치할 때마다 그 몬스터의 1/1 복사본을 손으로 가져옵니다.,4,2,0,2,,Rare,Weapon,,true
 Equipment,G_SPIKED_FLAIL,가시 철퇴,관통,3,3,0,1,,Common,Weapon,Pierce,true
 Equipment,G_IRON_GREATAXE,강철 대도끼,,4,4,0,2,,Common,Weapon,,true
 Equipment,G_LEATHER_JERKIN,가죽 조끼,,1,0,0,3,,Common,Armor,,true
 Equipment,G_IRON_PLATE,강철 판금,,3,0,1,4,,Common,Armor,,true
-Equipment,G_BULWARK,방벽 방패,수호,3,0,0,3,,Common,Armor,Guard,true
+Equipment,G_BULWARK,방벽 방패,도발,3,0,0,3,,Common,Armor,Guard,true
 Equipment,G_THORN_MAIL,가시 갑옷,착용자가 몬스터에게 피해를 받을 때마다 그 몬스터에게 피해를 1 줍니다.,3,0,0,3,,Common,Armor,,true
-Equipment,G_JELLY_VEST,젤리 조끼,강인,2,0,0,1,,Common,Armor,Tough,true
-Equipment,G_EMBER_MANTLE,잿불 망토,유언: 착용자를 손으로 되돌립니다.,4,0,1,2,,Rare,Armor,,true
+Equipment,G_JELLY_VEST,젤리 조끼,참기,2,0,0,1,,Common,Armor,Tough,true
+Equipment,G_EMBER_MANTLE,잿불 망토,퇴장: 착용자를 손으로 되돌립니다.,4,0,1,2,,Rare,Armor,,true
 Equipment,G_LUCKY_CHARM,행운의 부적,턴 시작: 착용자에게 무작위로 공격력 +1 또는 체력 +1을 부여합니다.,2,1,1,0,,Common,Trinket,,true
 Equipment,G_LIFESTONE,생명석,,3,0,4,0,,Common,Trinket,,true
 Equipment,G_WAR_BANNER,전쟁 깃발,자신의 다른 몬스터는 공격력이 +1 증가합니다.,3,1,1,0,,Rare,Trinket,,true
 Equipment,G_LAST_STAND_TOTEM,최후의 토템,"착용자가 처음으로 죽게 될 때, 체력 1로 살아남고 이 장비가 파괴됩니다.",3,0,1,0,,Common,Trinket,,true
 Equipment,G_TRAINING_MANUAL,훈련 교본,턴 종료: 착용자에게 +1/+1을 부여합니다.,2,0,0,0,,Common,Trinket,,true
 Equipment,G_PLUNDER_RING,약탈의 반지,착용자가 몬스터를 처치할 때마다 카드를 1장 뽑습니다. (턴당 1회),3,1,0,0,,Common,Trinket,,true
-Equipment,G_SHADOW_CLOAK,그림자 망토,착용자가 잠복을 얻습니다.,1,0,0,0,,Common,Trinket,,true
+Equipment,G_SHADOW_CLOAK,그림자 망토,착용자가 은신을 얻습니다.,1,0,0,0,,Common,Trinket,,true
 Equipment,G_HEALING_LANTERN,치유의 등불,턴 종료: 착용자의 체력을 2 회복합니다.,2,0,2,0,,Common,Trinket,,true
 Spell,S_FIREBOLT,화염 화살,피해를 2 줍니다.,1,,,,,Common,,,true
 Spell,S_SEARING_LANCE,작열의 창,몬스터 하나에게 피해를 6 줍니다.,4,,,,,Common,,,true
@@ -84,10 +84,10 @@ Spell,S_GEAR_UP,장비 지급,장비 카드를 탐색합니다.,1,,,,,Common,,,t
 Spell,S_REPAIR_KIT,수리 도구,자신의 몬스터가 착용한 모든 장비에 내구도를 +1 부여합니다. 카드를 1장 뽑습니다.,1,,,,,Common,,,true
 Spell,S_SUPPLY_DROP,보급품 투하,자신의 덱에서 무작위 장비를 아군 몬스터 하나에게 장착합니다. 카드를 1장 뽑습니다.,3,,,,,Common,,,true
 Spell,S_DISARM,무장 해제,"적 몬스터 하나의 모든 장비를 파괴하고, 그 몬스터에게 피해를 1 줍니다.",2,,,,,Common,,,true
-Spell,S_FINAL_PUSH,최후의 돌격,아군 몬스터 하나에게 +4/+4와 기습을 부여합니다. 턴이 끝날 때 그 몬스터를 파괴합니다.,2,,,,,Common,,,true
+Spell,S_FINAL_PUSH,최후의 돌격,아군 몬스터 하나에게 +4/+4와 속공을 부여합니다. 턴이 끝날 때 그 몬스터를 파괴합니다.,2,,,,,Common,,,true
 Spell,S_TOPSY_TURVY,뒤죽박죽,몬스터 하나의 공격력과 체력을 맞바꿉니다.,1,,,,,Common,,,true
 Spell,S_BATTLE_ORDERS,전투 명령,각 아군 몬스터가 무작위 적 몬스터를 공격합니다.,5,,,,,Common,,,true
 Spell,S_WELLSPRING,마나의 샘,빈 마나 수정을 하나 얻습니다. 카드를 1장 뽑습니다.,2,,,,,Common,,,true
-Spell,S_BRACE,버티기,자신의 몬스터들에게 강인을 부여합니다.,3,,,,,Common,,,true
+Spell,S_BRACE,버티기,자신의 몬스터들에게 참기을 부여합니다.,3,,,,,Common,,,true
 Spell,S_QUICKFORGE,속성 단조,자신의 손에 있는 장비 카드의 비용이 1 감소합니다. 카드를 1장 뽑습니다.,1,,,,,Common,,,true
 Spell,S_SHARPEN,날 세우기,아군 몬스터 하나의 무기에 공격력 +2와 내구도 +1을 부여합니다.,1,,,,,Common,,,true

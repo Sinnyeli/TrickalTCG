@@ -134,7 +134,10 @@ public static class CardDataImporter
             if (!seen.Add(id))
                 throw new FormatException($"Row {line}: duplicate CardID '{id}'.");
             string type = cells[0].Trim();
-            if (type != "Apostle" && type != "Monster" && type != "Spell" && type != "Artifact")
+            // Apostle and Monster were merged into Unit; older sheets still say either.
+            if (type == "Apostle" || type == "Monster")
+                type = "Unit";
+            if (type != "Unit" && type != "Spell" && type != "Artifact")
                 throw new FormatException($"Row {line}: unknown Type '{type}'.");
             existing.TryGetValue(id, out CardData card);
             if (card != null && card.GetType().Name != type + "Data")
@@ -171,7 +174,7 @@ public static class CardDataImporter
             }
             if (row.Cost < 0)
                 throw new FormatException($"Row {line}: Cost cannot be negative.");
-            if (type == "Apostle" || type == "Monster")
+            if (type == "Unit")
             {
                 row.Attack = ParseInt(cells[5], line, "Attack");
                 row.Health = ParseInt(cells[6], line, "Health");
@@ -186,9 +189,10 @@ public static class CardDataImporter
                     ? CardRace.Unspecified
                     : ParseEnum<CardRace>(cells[7], line, "Race");
                 row.Keywords = ParseKeywords(cells[8], line, "Keywords");
-                if (type == "Apostle")
                 {
-                    row.MaxEquipment = ParseInt(cells[14], line, "MaxEquipment");
+                    row.MaxEquipment = string.IsNullOrWhiteSpace(cells[14])
+                        ? 3
+                        : ParseInt(cells[14], line, "MaxEquipment");
                     if (row.MaxEquipment < 0)
                         throw new FormatException($"Row {line}: MaxEquipment cannot be negative.");
                 }
@@ -305,11 +309,8 @@ public static class CardDataImporter
         {
             switch (row.Type)
             {
-                case "Apostle":
-                    card = ScriptableObject.CreateInstance<ApostleData>();
-                    break;
-                case "Monster":
-                    card = ScriptableObject.CreateInstance<MonsterData>();
+                case "Unit":
+                    card = ScriptableObject.CreateInstance<UnitData>();
                     break;
                 case "Spell":
                     card = ScriptableObject.CreateInstance<SpellData>();
@@ -337,14 +338,13 @@ public static class CardDataImporter
         serialized.FindProperty("manaCost").intValue = row.Cost;
         serialized.FindProperty("collectible").boolValue = row.Collectible;
         serialized.FindProperty("unlimitedCopies").boolValue = row.UnlimitedCopies;
-        if (row.Type == "Apostle" || row.Type == "Monster")
+        if (row.Type == "Unit")
         {
             serialized.FindProperty("attack").intValue = row.Attack;
             serialized.FindProperty("health").intValue = row.Health;
             serialized.FindProperty("cardRace").enumValueIndex = (int)row.Race;
             SetKeywords(serialized.FindProperty("keywords"), row.Keywords);
-            if (row.Type == "Apostle")
-                serialized.FindProperty("maxEquipment").intValue = row.MaxEquipment;
+            serialized.FindProperty("maxEquipment").intValue = row.MaxEquipment;
         }
         if (row.Type == "Artifact")
         {

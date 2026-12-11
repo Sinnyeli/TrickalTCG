@@ -44,29 +44,25 @@ public abstract class CardviewBase : MonoBehaviour
         attackText.gameObject.SetActive(false);
         healthText.gameObject.SetActive(false);
         raceImage.gameObject.SetActive(false);
-        typeText.gameObject.SetActive(false);
         SetBadgesVisible(false);
 
-        if (data is MonsterData monster)
+        // The yellow tag shows the race (units) or the card type.
+        typeText.gameObject.SetActive(true);
+        typeText.text = CardTypeLabel.For(data);
+
+        if (data is UnitData unit)
         {
             attackText.gameObject.SetActive(true);
             healthText.gameObject.SetActive(true);
             SetBadgesVisible(true);
 
-            attackText.text = monster.attack.ToString();
-            healthText.text = monster.health.ToString();
-        }
-
-        if (data is ApostleData apostle)
-        {
-            attackText.gameObject.SetActive(true);
-            healthText.gameObject.SetActive(true);
-            raceImage.gameObject.SetActive(true);
-            SetBadgesVisible(true);
-
-            attackText.text = apostle.attack.ToString();
-            healthText.text = apostle.health.ToString();
-            raceImage.sprite = apostle.TypeIcon;
+            attackText.text = unit.attack.ToString();
+            healthText.text = unit.health.ToString();
+            if (unit.TypeIcon != null)
+            {
+                raceImage.gameObject.SetActive(true);
+                raceImage.sprite = unit.TypeIcon;
+            }
         }
     }
 

@@ -11,7 +11,7 @@ public class SparrotDeckAbility : MonoBehaviour
     // Never call from BattlefieldManager.PlayCard (also used by generated summons).
     public static void NotifyApostlePlayed(RuntimeCard played)
     {
-        if (played != null && played.Data is ApostleData)
+        if (played != null && played.Data is UnitData)
             ApostlePlayed?.Invoke(played);
     }
 
@@ -41,7 +41,7 @@ public class SparrotDeckAbility : MonoBehaviour
                 if (
                     card == null
                     || card.IsCommander
-                    || !(card.Data is ApostleData)
+                    || !(card.Data is UnitData)
                     || card.Data.CardID != "A_SPARROT"
                 )
                     continue;

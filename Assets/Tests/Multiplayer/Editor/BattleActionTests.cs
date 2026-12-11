@@ -114,7 +114,7 @@ public class BattleActionTests
     [Test]
     public void RejectsCardOwnedByOtherSeat()
     {
-        var data = Card("MonsterData", "M_TEST", "Test unit");
+        var data = Card("UnitData", "M_TEST", "Test unit");
         var card = Activator.CreateInstance(T("RuntimeCard"), data, false);
         Call(card, "SetOwner", Side("Opponent"));
         Call(card, "ChangeZone", Enum.Parse(T("CardZone"), "Hand"));
@@ -167,10 +167,10 @@ public class BattleActionTests
     [Test]
     public void DeckValidationHonorsSpellLimitAndRejectsWrongSizeAndUnitOverLimit()
     {
-        var commander = Card("ApostleData", "A_TEST", "Commander");
-        var jubee = Card("MonsterData", "A_JUBEE", "Jubee");
+        var commander = Card("UnitData", "A_TEST", "Commander");
+        var jubee = Card("UnitData", "A_JUBEE", "Jubee");
         var spell = Card("SpellData", "S_TEST", "Spell");
-        var unit = Card("MonsterData", "M_TEST", "Unit");
+        var unit = Card("UnitData", "M_TEST", "Unit");
         var catalog = ScriptableObject.CreateInstance(T("CardDatabase"));
         created.Add(catalog);
         var cards = (IList)Get(catalog, "allCards");
@@ -200,7 +200,7 @@ public class BattleActionTests
     [Test]
     public void RemotePresentationUsesAuthoritativeStatsAndIdentity()
     {
-        var data = Card("MonsterData", "M_TEST", "Unit");
+        var data = Card("UnitData", "M_TEST", "Unit");
         var catalog = ScriptableObject.CreateInstance(T("CardDatabase"));
         created.Add(catalog);
         ((IList)Get(catalog, "allCards")).Add(data);

@@ -80,7 +80,7 @@ public class BattlefieldManager : MonoBehaviour
         }
 
         // Only Monsters and Apostles can become minions.
-        if (!(card.Data is MonsterData) && !(card.Data is ApostleData))
+        if (!(card.Data is UnitData))
         {
             Debug.LogWarning($"{card.Data.cardName} cannot be placed " + $"on the battlefield.");
 

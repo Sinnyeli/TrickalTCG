@@ -141,10 +141,23 @@ bad number appear as warnings in the Console, and that value keeps its code defa
 The files are UTF-8 with a byte order mark, so Excel opens the Korean correctly. Effects aren't in
 the CSV: what a card *does* is still code.
 
-Card text highlights these keyword names, and hovering shows their meaning:
-수호 신속 기습 결계 연격 맹독 흡혈 잠복 회피 강인 선제공격 우회 관통,
-plus 등장: 유언: 턴 시작: 턴 종료: 탐색 빙결 침묵. They are defined in `KeywordInfo` (`Core/CardDb.cs`).
-If you rename one there, rename it in the CSV descriptions too.
+Card text highlights these keyword names, and hovering shows their meaning. Keywords that TrickalTCG
+also has use its Korean terms:
+
+| Keyword | Term | | Keyword | Term |
+|---|---|---|---|---|
+| Guard | 도발 | | Haste | 신속 |
+| Rush | 속공 | | Ward | 결계 |
+| Flank | 우회 | | Frenzy | 연격 |
+| Stealth | 은신 | | Drain | 흡혈 |
+| Tough | 참기 | | Elusive | 회피 |
+| Venom | 감전 | | Pierce | 관통 |
+| First Strike | 선빵 | | Pick | 탐색 |
+| Arrival | 등장: | | Turn Start / End | 턴 시작: / 턴 종료: |
+| Last Breath | 퇴장: | | Freeze / Silence | 빙결 / 침묵 |
+
+The right-hand column has no TrickalTCG equivalent. The terms are defined in `KeywordInfo`
+(`Core/CardDb.cs`). If you rename one there, rename it in the CSV descriptions too.
 
 The default TMP font (ONE Mobile POP) has a fixed set of 2,350 common Hangul syllables. Rare
 syllables outside that set won't display; use more common wording or add a fallback font such as
@@ -181,7 +194,12 @@ Tamers and starter deck lists are in `SampleTamers` in the same file.
 
 ## Art
 
-There's no art yet. Cards show a tinted frame with initials. To add art, put a sprite or texture at
+Cards use the crayon frame in `Resources/MonsterTCG/CardFrame/`: `CardFrame.png` (name bar, art
+window, text box, type tag) and the stat circles `StatMana`, `StatAttack`, `StatHealth` and
+`StatDurability`. Replace those files to restyle every card. Layout positions are in `CardView.Build`
+(`Unity/Views.cs`), in the frame's 200x300 design space.
+
+There's no card art yet; the art window shows the card's initials. To add art, put a sprite or texture at
 `Assets/MonsterTCG/Resources/MonsterTCG/Art/<CardId>.png` (or set `.Art("key")` on the card); Tamer
 portraits use the Tamer id. Colours are all in `Palette` in `Unity/UiKit.cs`.
 

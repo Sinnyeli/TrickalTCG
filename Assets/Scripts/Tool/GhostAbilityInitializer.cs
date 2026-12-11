@@ -260,7 +260,7 @@ public static class GhostAbilityInitializer
         );
     }
 
-    private static void SpecificDraw(ApostleData card, CardData drawn, string name)
+    private static void SpecificDraw(UnitData card, CardData drawn, string name)
     {
         var effect = Bind<DrawCardEffect>(card, name, EffectTargetType.None);
         Edit(
@@ -367,12 +367,12 @@ public static class GhostAbilityInitializer
             list.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
     }
 
-    private static ApostleData Require(List<CardData> cards, string id)
+    private static UnitData Require(List<CardData> cards, string id)
     {
         var matches = cards.Where(c => c.CardID == id).ToList();
-        if (matches.Count != 1 || !(matches[0] is ApostleData))
-            throw new InvalidOperationException("Import exactly one ApostleData " + id + ".");
-        return (ApostleData)matches[0];
+        if (matches.Count != 1 || !(matches[0] is UnitData))
+            throw new InvalidOperationException("Import exactly one UnitData " + id + ".");
+        return (UnitData)matches[0];
     }
 
     private static T Bind<T>(

@@ -396,7 +396,7 @@ public static class WitchAbilityInitializer
             );
             return;
         }
-        var graduate = Token<ApostleData>(cards, "A_LEVI_2", "Graduate Levi", 3);
+        var graduate = Token<UnitData>(cards, "A_LEVI_2", "Graduate Levi", 3);
         Edit(
             graduate,
             x =>
@@ -520,12 +520,12 @@ public static class WitchAbilityInitializer
             list.GetArrayElementAtIndex(i).objectReferenceValue = values[i];
     }
 
-    private static ApostleData Require(List<CardData> cards, string id)
+    private static UnitData Require(List<CardData> cards, string id)
     {
         var matches = cards.Where(c => c.CardID == id).ToList();
-        if (matches.Count != 1 || !(matches[0] is ApostleData))
-            throw new InvalidOperationException("Import exactly one ApostleData " + id + ".");
-        return (ApostleData)matches[0];
+        if (matches.Count != 1 || !(matches[0] is UnitData))
+            throw new InvalidOperationException("Import exactly one UnitData " + id + ".");
+        return (UnitData)matches[0];
     }
 
     private static T Bind<T>(

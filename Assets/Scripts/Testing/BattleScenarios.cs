@@ -92,7 +92,7 @@ public static class BattleScenarios
         BattleSandbox.SetField(restore, "minimumAmount", 2);
         BattleSandbox.SetField(restore, "maximumAmount", 2);
 
-        MonsterData data = s.UnitData(2, 2);
+        UnitData data = s.UnitData(2, 2);
         data.manaCost = 3;
         BattleSandbox.SetField(data, "battlecry", restore);
 
@@ -116,7 +116,7 @@ public static class BattleScenarios
         for (int i = 0; i < 6; i++)
             s.Summon(1, 1, PlayerSide.Player);
 
-        MonsterData data = s.UnitData(1, 1);
+        UnitData data = s.UnitData(1, 1);
         data.manaCost = 2;
         s.SetMana(PlayerSide.Player, 5);
         RuntimeCard card = s.GiveToHand(data, PlayerSide.Player);
@@ -168,7 +168,7 @@ public static class BattleScenarios
     public static void ArtifactsGoToGraveyardWithTheirUnit(BattleSandbox s)
     {
         ScenarioProbeEffect deathrattle = s.Probe();
-        RuntimeCard carrier = s.Summon(s.ApostleData(1, 1), PlayerSide.Player);
+        RuntimeCard carrier = s.Summon(s.UnitData(1, 1), PlayerSide.Player);
         RuntimeCard artifact = s.Card(s.ArtifactData(deathrattle: deathrattle), PlayerSide.Player);
         BattleSandbox.Expect(carrier.EquipArtifact(artifact), "Artifact could not be equipped.");
 
@@ -197,7 +197,7 @@ public static class BattleScenarios
     {
         foreach (PlayerSide side in new[] { PlayerSide.Player, PlayerSide.Opponent })
         {
-            s.Game.GetDeck(side).InitializeDeck(s.ApostleData(2, 2), new List<CardData>());
+            s.Game.GetDeck(side).InitializeDeck(s.UnitData(2, 2), new List<CardData>());
             BattleSandbox.Invoke(s.Game, "SetUpCommander", side);
 
             RuntimeCard commander = s.Game.GetDeck(side).GetCommander();
@@ -218,7 +218,7 @@ public static class BattleScenarios
     public static void BurntCardStillFiresOnDraw(BattleSandbox s)
     {
         ScenarioProbeEffect onDraw = s.Probe();
-        MonsterData data = s.UnitData(1, 1);
+        UnitData data = s.UnitData(1, 1);
         BattleSandbox.SetField(data, "onDrawEffects", new List<CardEffect> { onDraw });
 
         s.FillHand(PlayerSide.Player);
@@ -244,11 +244,11 @@ public static class BattleScenarios
     )]
     public static void JubeeLimitUsesCardID(BattleSandbox s)
     {
-        ApostleData jubee = s.ApostleData(1, 1);
+        UnitData jubee = s.UnitData(1, 1);
         BattleSandbox.SetField(jubee, "cardID", DeckRules.JubeeCardID);
         jubee.cardName = "주비";
 
-        ApostleData impostor = s.ApostleData(1, 1);
+        UnitData impostor = s.UnitData(1, 1);
         impostor.cardName = "Jubee";
 
         BattleSandbox.ExpectEqual(-1, DeckRules.GetCopyLimit(jubee), "Copy limit for A_JUBEE");

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardID: A_ORE
   cardName: Ore
-  description: 'Battlecry: Create a random Machine Monster.'
+  description: 'Battlecry: Create a random Machine unit.'
   manaCost: 4
   artwork: {fileID: 21300000, guid: 6302345961f2e5334b8647ab04d4befe, type: 3}
   onDrawEffects: []
