@@ -16,8 +16,8 @@ public static class ChloeSebastianInitializer
         if (EditorApplication.isPlayingOrWillChangePlaymode)
             return;
         var cards = CardDataCsv.FindCards();
-        CardData chloe = Require(cards, "A_CHLOE", typeof(UnitData));
-        CardData sebastian = Require(cards, "M_SEBASTIAN", typeof(UnitData));
+        CardData chloe = Require(cards, "A_CHLOE", typeof(MonsterData));
+        CardData sebastian = Require(cards, "M_SEBASTIAN", typeof(MonsterData));
         var rows = CardDataCsv.ReadLocalizationRows();
         // Validate asset types before making changes.
         CheckType<SummonEffect>("FX_SummonSebastian");

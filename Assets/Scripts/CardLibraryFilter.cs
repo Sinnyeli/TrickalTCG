@@ -105,7 +105,7 @@ public class CardLibraryFilter : MonoBehaviour
         typeDropdown.ClearOptions();
 
         typeDropdown.AddOptions(
-            new List<string> { "All Types", "Unit", "Spell", "Artifact" }
+            new List<string> { "All Types", "Monster", "Spell", "Artifact" }
         );
 
         typeDropdown.value = 0;
@@ -296,9 +296,9 @@ public class CardLibraryFilter : MonoBehaviour
             case 0:
                 return true;
 
-            // Unit
+            // Monster
             case 1:
-                return card is UnitData;
+                return card is MonsterData;
 
             // Spell
             case 2:

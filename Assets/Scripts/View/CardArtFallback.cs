@@ -13,7 +13,7 @@ public static class CardArtFallback
         string kind =
             data is ArtifactData ? "Artifact"
             : data is SpellData ? "Spell"
-            : "Apostle";
+            : "Monster";
         if (cache.TryGetValue(kind, out Sprite sprite) && sprite != null)
             return sprite;
         sprite = Build(kind);
@@ -38,7 +38,7 @@ public static class CardArtFallback
                 bottom = new Color(.33f, .22f, .62f);
                 accent = new Color(.9f, .88f, 1f);
                 break;
-            case "Apostle":
+            case "Monster":
                 top = new Color(.99f, .72f, .78f);
                 bottom = new Color(.71f, .32f, .47f);
                 accent = new Color(1f, .92f, .94f);

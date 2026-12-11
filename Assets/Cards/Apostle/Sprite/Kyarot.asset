@@ -33,4 +33,4 @@ MonoBehaviour:
   onDamageTaken: {fileID: 0}
   onAttack: {fileID: 0}
   typeIcon: {fileID: 21300000, guid: d6df06d0ae230ffe59c81eb4fc9ef62a, type: 3}
-  maxEquipment: 4
+  maxEquipment: 3

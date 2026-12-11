@@ -876,7 +876,7 @@ public class UnityRemoteMatch : MonoBehaviour
         error = "Saved deck has no card list.";
         if (saved.cards == null)
             return false;
-        var commander = catalog.GetCardByID(saved.commanderID) as UnitData;
+        var commander = catalog.GetCardByID(saved.commanderID) as MonsterData;
         error = $"Commander could not be found: {saved.commanderID}.";
         if (commander == null)
             return false;

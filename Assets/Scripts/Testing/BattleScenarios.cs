@@ -92,7 +92,7 @@ public static class BattleScenarios
         BattleSandbox.SetField(restore, "minimumAmount", 2);
         BattleSandbox.SetField(restore, "maximumAmount", 2);
 
-        UnitData data = s.UnitData(2, 2);
+        MonsterData data = s.MonsterData(2, 2);
         data.manaCost = 3;
         BattleSandbox.SetField(data, "battlecry", restore);
 
@@ -116,7 +116,7 @@ public static class BattleScenarios
         for (int i = 0; i < 6; i++)
             s.Summon(1, 1, PlayerSide.Player);
 
-        UnitData data = s.UnitData(1, 1);
+        MonsterData data = s.MonsterData(1, 1);
         data.manaCost = 2;
         s.SetMana(PlayerSide.Player, 5);
         RuntimeCard card = s.GiveToHand(data, PlayerSide.Player);
@@ -136,12 +136,12 @@ public static class BattleScenarios
     )]
     public static void SummonedUnitAttackReadiness(BattleSandbox s)
     {
-        RuntimeCard rush = s.GiveToHand(s.UnitData(1, 1, CardKeyword.Rush), PlayerSide.Player);
+        RuntimeCard rush = s.GiveToHand(s.MonsterData(1, 1, CardKeyword.Rush), PlayerSide.Player);
         RuntimeCard stealth = s.GiveToHand(
-            s.UnitData(1, 1, CardKeyword.Stealth),
+            s.MonsterData(1, 1, CardKeyword.Stealth),
             PlayerSide.Player
         );
-        RuntimeCard plain = s.GiveToHand(s.UnitData(1, 1), PlayerSide.Player);
+        RuntimeCard plain = s.GiveToHand(s.MonsterData(1, 1), PlayerSide.Player);
 
         BattleSandbox.Expect(
             s.Play(rush) && s.Play(stealth) && s.Play(plain),
@@ -168,7 +168,7 @@ public static class BattleScenarios
     public static void ArtifactsGoToGraveyardWithTheirUnit(BattleSandbox s)
     {
         ScenarioProbeEffect deathrattle = s.Probe();
-        RuntimeCard carrier = s.Summon(s.UnitData(1, 1), PlayerSide.Player);
+        RuntimeCard carrier = s.Summon(s.MonsterData(1, 1), PlayerSide.Player);
         RuntimeCard artifact = s.Card(s.ArtifactData(deathrattle: deathrattle), PlayerSide.Player);
         BattleSandbox.Expect(carrier.EquipArtifact(artifact), "Artifact could not be equipped.");
 
@@ -197,7 +197,7 @@ public static class BattleScenarios
     {
         foreach (PlayerSide side in new[] { PlayerSide.Player, PlayerSide.Opponent })
         {
-            s.Game.GetDeck(side).InitializeDeck(s.UnitData(2, 2), new List<CardData>());
+            s.Game.GetDeck(side).InitializeDeck(s.MonsterData(2, 2), new List<CardData>());
             BattleSandbox.Invoke(s.Game, "SetUpCommander", side);
 
             RuntimeCard commander = s.Game.GetDeck(side).GetCommander();
@@ -218,7 +218,7 @@ public static class BattleScenarios
     public static void BurntCardStillFiresOnDraw(BattleSandbox s)
     {
         ScenarioProbeEffect onDraw = s.Probe();
-        UnitData data = s.UnitData(1, 1);
+        MonsterData data = s.MonsterData(1, 1);
         BattleSandbox.SetField(data, "onDrawEffects", new List<CardEffect> { onDraw });
 
         s.FillHand(PlayerSide.Player);
@@ -244,11 +244,11 @@ public static class BattleScenarios
     )]
     public static void JubeeLimitUsesCardID(BattleSandbox s)
     {
-        UnitData jubee = s.UnitData(1, 1);
+        MonsterData jubee = s.MonsterData(1, 1);
         BattleSandbox.SetField(jubee, "cardID", DeckRules.JubeeCardID);
         jubee.cardName = "주비";
 
-        UnitData impostor = s.UnitData(1, 1);
+        MonsterData impostor = s.MonsterData(1, 1);
         impostor.cardName = "Jubee";
 
         BattleSandbox.ExpectEqual(-1, DeckRules.GetCopyLimit(jubee), "Copy limit for A_JUBEE");
@@ -311,6 +311,46 @@ public static class BattleScenarios
             !s.Attack(attacker, defender),
             "Second attack in the same turn was allowed."
         );
+    }
+
+    [BattleScenario(
+        "RULE-05",
+        "A played commander is an ordinary monster: returned cards go to the normal hand"
+    )]
+    public static void PlayedCommanderReturnsToNormalHand(BattleSandbox s)
+    {
+        s.BeginTurn(PlayerSide.Opponent, 10);
+        s.Game.GetDeck(PlayerSide.Opponent).InitializeDeck(s.MonsterData(2, 2), new List<CardData>());
+        BattleSandbox.Invoke(s.Game, "SetUpCommander", PlayerSide.Opponent);
+        RuntimeCard commander = s.Game.GetDeck(PlayerSide.Opponent).GetCommander();
+
+        BattleSandbox.Expect(s.Play(commander), "Commander could not be played.");
+        BattleSandbox.Expect(!commander.IsCommander, "Commander kept its commander status on the field.");
+
+        BattleSandbox.Expect(
+            s.Game.GetBattlefield(PlayerSide.Opponent).BounceCard(commander),
+            "Commander could not be returned to hand."
+        );
+        BattleSandbox.Expect(s.IsInHand(commander), "Returned commander is not in hand.");
+        BattleSandbox.ExpectEqual(
+            1,
+            s.Game.GetHandManager(PlayerSide.Opponent).HandSize,
+            "normal cards in hand after the return"
+        );
+    }
+
+    [BattleScenario("RULE-06", "A played commander that dies stays dead")]
+    public static void PlayedCommanderDiesNormally(BattleSandbox s)
+    {
+        s.BeginTurn(PlayerSide.Opponent, 10);
+        s.Game.GetDeck(PlayerSide.Opponent).InitializeDeck(s.MonsterData(2, 2), new List<CardData>());
+        BattleSandbox.Invoke(s.Game, "SetUpCommander", PlayerSide.Opponent);
+        RuntimeCard commander = s.Game.GetDeck(PlayerSide.Opponent).GetCommander();
+        BattleSandbox.Expect(s.Play(commander), "Commander could not be played.");
+
+        s.Game.GetBattlefield(PlayerSide.Opponent).RemoveCard(commander);
+        BattleSandbox.ExpectEqual(CardZone.Graveyard, commander.Zone, "zone of the dead commander");
+        BattleSandbox.Expect(!s.IsInHand(commander), "Dead commander came back to hand.");
     }
 }
 #endif

@@ -252,7 +252,7 @@ public class DeckEditorCardView
             typeText.text = CardTypeLabel.For(cardData);
         }
 
-        if (cardData is UnitData unit)
+        if (cardData is MonsterData unit)
         {
             SetStatsVisible(true);
             attackText.text = unit.attack.ToString();

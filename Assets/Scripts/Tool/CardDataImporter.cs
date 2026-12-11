@@ -134,10 +134,10 @@ public static class CardDataImporter
             if (!seen.Add(id))
                 throw new FormatException($"Row {line}: duplicate CardID '{id}'.");
             string type = cells[0].Trim();
-            // Apostle and Monster were merged into Unit; older sheets still say either.
-            if (type == "Apostle" || type == "Monster")
-                type = "Unit";
-            if (type != "Unit" && type != "Spell" && type != "Artifact")
+            // Apostle was merged into Monster; older sheets may still say Apostle (or Unit).
+            if (type == "Apostle" || type == "Unit")
+                type = "Monster";
+            if (type != "Monster" && type != "Spell" && type != "Artifact")
                 throw new FormatException($"Row {line}: unknown Type '{type}'.");
             existing.TryGetValue(id, out CardData card);
             if (card != null && card.GetType().Name != type + "Data")
@@ -174,7 +174,7 @@ public static class CardDataImporter
             }
             if (row.Cost < 0)
                 throw new FormatException($"Row {line}: Cost cannot be negative.");
-            if (type == "Unit")
+            if (type == "Monster")
             {
                 row.Attack = ParseInt(cells[5], line, "Attack");
                 row.Health = ParseInt(cells[6], line, "Health");
@@ -309,8 +309,8 @@ public static class CardDataImporter
         {
             switch (row.Type)
             {
-                case "Unit":
-                    card = ScriptableObject.CreateInstance<UnitData>();
+                case "Monster":
+                    card = ScriptableObject.CreateInstance<MonsterData>();
                     break;
                 case "Spell":
                     card = ScriptableObject.CreateInstance<SpellData>();
@@ -338,7 +338,7 @@ public static class CardDataImporter
         serialized.FindProperty("manaCost").intValue = row.Cost;
         serialized.FindProperty("collectible").boolValue = row.Collectible;
         serialized.FindProperty("unlimitedCopies").boolValue = row.UnlimitedCopies;
-        if (row.Type == "Unit")
+        if (row.Type == "Monster")
         {
             serialized.FindProperty("attack").intValue = row.Attack;
             serialized.FindProperty("health").intValue = row.Health;

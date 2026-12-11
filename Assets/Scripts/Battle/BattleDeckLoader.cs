@@ -10,7 +10,7 @@ public class BattleDeckLoader : MonoBehaviour
 
     private DeckSaveData loadedDeck;
 
-    private UnitData commander;
+    private MonsterData commander;
 
     private readonly List<CardData> mainDeck = new List<CardData>();
 
@@ -19,7 +19,7 @@ public class BattleDeckLoader : MonoBehaviour
 
     public DeckSaveData LoadedDeck => loadedDeck;
 
-    public UnitData Commander => commander;
+    public MonsterData Commander => commander;
 
     public IReadOnlyList<CardData> MainDeck => mainDeck;
 
@@ -117,7 +117,7 @@ public class BattleDeckLoader : MonoBehaviour
 
         CardData commanderCard = cardDatabase.GetCardByID(loadedDeck.commanderID);
 
-        if (!(commanderCard is UnitData loadedCommander))
+        if (!(commanderCard is MonsterData loadedCommander))
         {
             Debug.LogError(
                 $"Commander ID " + $"{loadedDeck.commanderID} " + $"is not a valid Apostle."

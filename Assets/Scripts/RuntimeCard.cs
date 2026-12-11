@@ -157,7 +157,7 @@ public class RuntimeCard
             return 0;
 
         int baseCost = Data.manaCost;
-        if (Zone == CardZone.Hand && Data is UnitData apostle && apostle.PlayRule != null)
+        if (Zone == CardZone.Hand && Data is MonsterData apostle && apostle.PlayRule != null)
             baseCost = apostle.PlayRule.GetBaseCost(this);
         return Mathf.Max(
             0,
@@ -198,6 +198,14 @@ public class RuntimeCard
     public CardData Data { get; private set; }
 
     public bool IsCommander { get; private set; }
+
+    // A commander is only special while it waits in the commander hand. Once played it is an
+    // ordinary monster: it dies normally, and anything that returns it sends it to the normal hand.
+    public void ReleaseCommander() => IsCommander = false;
+
+    // A commander is only special while it waits in the commander hand. Once played it is an
+    // ordinary monster: it dies normally, and anything that returns it sends it to the normal hand.
+    public void ReleaseCommander() => IsCommander = false;
 
     public CardZone Zone { get; private set; }
 
@@ -294,7 +302,7 @@ public class RuntimeCard
 
     public int GetMaxEquipment()
     {
-        if (Data is UnitData apostleData)
+        if (Data is MonsterData apostleData)
         {
             return apostleData.MaxEquipment;
         }
@@ -842,7 +850,7 @@ public class RuntimeCard
         if (artifact == null)
             return false;
 
-        if (!(Data is UnitData))
+        if (!(Data is MonsterData))
         {
             Debug.Log($"{Data.cardName} cannot equip artifacts.");
             return false;

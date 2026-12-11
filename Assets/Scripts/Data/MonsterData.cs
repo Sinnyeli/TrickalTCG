@@ -1,14 +1,14 @@
 using UnityEngine;
 
-// One card type for every creature on the board (Apostles and Monsters were merged).
-[CreateAssetMenu(fileName = "NewUnit", menuName = "TCG/Cards/Unit")]
-public class UnitData : MinionData
+// Every creature card is a Monster (the old Apostle type was merged into it).
+[CreateAssetMenu(fileName = "NewMonster", menuName = "TCG/Cards/Monster")]
+public class MonsterData : MinionData
 {
     [SerializeField]
     private DayaPlayRuleEffect playRule;
     public DayaPlayRuleEffect PlayRule => playRule;
 
-    [Header("Unit Visual")]
+    [Header("Monster Visual")]
     [SerializeField]
     private Sprite typeIcon;
     public Sprite TypeIcon => typeIcon;

@@ -22,7 +22,7 @@ public static class FarmEffectInitializer
             throw new InvalidOperationException("Import exactly one S_FARM SpellData first.");
         // Includes token vegetables: this generates a unit, rather than drawing from a deck.
         var pool = cards
-            .OfType<UnitData>()
+            .OfType<MonsterData>()
             .Where(c => c.cardRace == CardRace.Vegetable && c.health > 0)
             .OrderBy(c => c.CardID, StringComparer.Ordinal)
             .ToList();
@@ -69,8 +69,8 @@ public static class FarmEffectInitializer
         list = serialized.FindProperty("spellEffects");
         list.arraySize = 1;
         list.GetArrayElementAtIndex(0).objectReferenceValue = effect;
-        const string english = "Summon a random Vegetable unit.";
-        const string korean = "무작위 채소 유닛 1개를 소환합니다.";
+        const string english = "Summon a random Vegetable Monster.";
+        const string korean = "무작위 채소 몬스터 1개를 소환합니다.";
         serialized.FindProperty("description").stringValue = english;
         serialized.ApplyModifiedProperties();
         EditorUtility.SetDirty(farm);

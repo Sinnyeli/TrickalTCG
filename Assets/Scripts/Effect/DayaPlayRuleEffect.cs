@@ -4,10 +4,10 @@ using UnityEngine;
 public class DayaPlayRuleEffect : ScriptableObject
 {
     [SerializeField]
-    private UnitData baseForm;
+    private MonsterData baseForm;
 
     [SerializeField]
-    private UnitData pureShine;
+    private MonsterData pureShine;
 
     public int GetBaseCost(RuntimeCard card)
     {
@@ -19,7 +19,7 @@ public class DayaPlayRuleEffect : ScriptableObject
     {
         if (card == null || card.Zone != CardZone.Hand || GameManager.Instance == null)
             return false;
-        UnitData form = GetBaseCost(card) == 9 ? pureShine : baseForm;
+        MonsterData form = GetBaseCost(card) == 9 ? pureShine : baseForm;
         return form != null && (card.Data == form || card.TransformInto(form));
     }
 }

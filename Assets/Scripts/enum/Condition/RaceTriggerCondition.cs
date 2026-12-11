@@ -20,7 +20,7 @@ public class RaceTriggerCondition : TriggerCondition
             return false;
         }
 
-        if (triggerCard.Data is UnitData unit)
+        if (triggerCard.Data is MonsterData unit)
         {
             return unit.HasRace(requiredRace);
         }

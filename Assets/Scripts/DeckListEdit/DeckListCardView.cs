@@ -75,7 +75,7 @@ public class DeckListCardView : MonoBehaviour
     // COMMANDER
     // =========================================================
 
-    public void InitializeCommander(UnitData data, DeckEditorManager editor)
+    public void InitializeCommander(MonsterData data, DeckEditorManager editor)
     {
         cardData = data;
         deckEditor = editor;

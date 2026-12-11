@@ -16,7 +16,7 @@ public static class DeckRules
         if (card is SpellData)
             return 3;
 
-        if (card is UnitData || card is ArtifactData)
+        if (card is MonsterData || card is ArtifactData)
             return 2;
 
         // Unknown card types cannot be added to a deck.

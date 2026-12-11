@@ -2,13 +2,14 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Monsters and Apostles are one type: Unit. Effects saved before the merge store 0 (was Monster)
-// or 1 (was Apostle); both mean "unit", so keep the numbers and pick Unit for new effects.
+// Every creature card is a Monster; the old Apostle type was merged into it. Effects saved before the
+// merge may store 1 (was Apostle), which also means Monster, so the numbers stay as they are.
 public enum CardType
 {
-    [InspectorName("Unit (legacy Monster)")]
-    LegacyMonster = 0,
-    Unit = 1,
+    Monster = 0,
+
+    [InspectorName("Monster (legacy Apostle)")]
+    LegacyApostle = 1,
     Spell = 2,
     Artifact = 3,
 }

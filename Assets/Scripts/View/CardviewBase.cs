@@ -50,7 +50,7 @@ public abstract class CardviewBase : MonoBehaviour
         typeText.gameObject.SetActive(true);
         typeText.text = CardTypeLabel.For(data);
 
-        if (data is UnitData unit)
+        if (data is MonsterData unit)
         {
             attackText.gameObject.SetActive(true);
             healthText.gameObject.SetActive(true);

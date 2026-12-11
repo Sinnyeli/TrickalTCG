@@ -1,13 +1,13 @@
-// The text on a card's type tag: the race for units ("Unit" when it has none), otherwise the card type.
+// The text on a card's type tag: the race for monsters ("Monster" when it has none), otherwise the card type.
 public static class CardTypeLabel
 {
     public static string For(CardData data)
     {
         string key;
-        if (data is UnitData unit)
-            key = unit.cardRace == CardRace.Unspecified
-                ? "CARD_TYPE_UNIT"
-                : "RACE_" + unit.cardRace.ToString().ToUpperInvariant();
+        if (data is MonsterData monster)
+            key = monster.cardRace == CardRace.Unspecified
+                ? "CARD_TYPE_MONSTER"
+                : "RACE_" + monster.cardRace.ToString().ToUpperInvariant();
         else if (data is SpellData)
             key = "CARD_TYPE_SPELL";
         else if (data is ArtifactData)

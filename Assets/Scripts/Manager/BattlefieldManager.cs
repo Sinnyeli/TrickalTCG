@@ -80,7 +80,7 @@ public class BattlefieldManager : MonoBehaviour
         }
 
         // Only Monsters and Apostles can become minions.
-        if (!(card.Data is UnitData))
+        if (!(card.Data is MonsterData))
         {
             Debug.LogWarning($"{card.Data.cardName} cannot be placed " + $"on the battlefield.");
 
@@ -100,6 +100,9 @@ public class BattlefieldManager : MonoBehaviour
         {
             hand.RemoveCardFromHand(card);
         }
+
+        // From here on a commander is an ordinary monster (see RuntimeCard.ReleaseCommander).
+        card.ReleaseCommander();
 
         // Add to battlefield.
         minions.Add(card);

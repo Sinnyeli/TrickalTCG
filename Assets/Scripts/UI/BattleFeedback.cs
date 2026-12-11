@@ -390,7 +390,7 @@ public class BattleFeedback : MonoBehaviour
         {
             foreach (RuntimeCard unit in field.Minions)
                 if (
-                    unit.Data is UnitData
+                    unit.Data is MonsterData
                     && unit.EquippedArtifacts.Count < unit.GetMaxEquipment()
                 )
                     return true;

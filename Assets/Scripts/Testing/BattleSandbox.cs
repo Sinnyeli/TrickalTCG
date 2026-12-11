@@ -98,8 +98,8 @@ public sealed class BattleSandbox : IDisposable
     // CARD DATA
     // =========================================
 
-    public UnitData UnitData(int attack, int health, params CardKeyword[] keywords) =>
-        MinionData<UnitData>(attack, health, keywords);
+    public MonsterData MonsterData(int attack, int health, params CardKeyword[] keywords) =>
+        MinionData<MonsterData>(attack, health, keywords);
 
     public ArtifactData ArtifactData(
         int attackBonus = 0,
@@ -176,7 +176,7 @@ public sealed class BattleSandbox : IDisposable
         int health,
         PlayerSide owner,
         params CardKeyword[] keywords
-    ) => Summon(UnitData(attack, health, keywords), owner);
+    ) => Summon(MonsterData(attack, health, keywords), owner);
 
     public RuntimeCard GiveToHand(CardData data, PlayerSide owner)
     {
@@ -271,7 +271,7 @@ public sealed class BattleSandbox : IDisposable
     public static void SetField(object target, string field, object value) =>
         FindField(target.GetType(), field).SetValue(target, value);
 
-    // Private fields are declared per class, so walk up the hierarchy (UnitData -> MinionData -> CardData).
+    // Private fields are declared per class, so walk up the hierarchy (MonsterData -> MinionData -> CardData).
     private static FieldInfo FindField(Type type, string field)
     {
         for (Type current = type; current != null; current = current.BaseType)

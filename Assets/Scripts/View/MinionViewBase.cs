@@ -82,7 +82,7 @@ public abstract class MinionViewBase : MonoBehaviour
         healthText.gameObject.SetActive(false);
         SetRaceVisible(false);
 
-        if (data is UnitData unit)
+        if (data is MonsterData unit)
         {
             attackText.gameObject.SetActive(true);
             healthText.gameObject.SetActive(true);

@@ -52,7 +52,7 @@ public class DianaStatGainEffect : CardEffect
 
         bool isBeastfolk = false;
 
-        if (buffedCard.Data is UnitData unit)
+        if (buffedCard.Data is MonsterData unit)
         {
             isBeastfolk = unit.HasRace(CardRace.Beastfolk);
         }

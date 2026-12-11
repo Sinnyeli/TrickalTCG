@@ -154,7 +154,7 @@ public static class TriggerEffectInitializer
         var levi = FindApostle(cards, "A_LEVI");
         if (levi == null)
         {
-            levi = Make<UnitData>("A_LEVI");
+            levi = Make<MonsterData>("A_LEVI");
             Configure(
                 levi,
                 s =>
@@ -172,7 +172,7 @@ public static class TriggerEffectInitializer
             upgraded = FindApostle(cards, "A_LEVI_UPGRADED");
         if (upgraded == null)
         {
-            upgraded = Make<UnitData>("A_LEVI_2");
+            upgraded = Make<MonsterData>("A_LEVI_2");
             Configure(
                 upgraded,
                 s =>
@@ -304,12 +304,12 @@ public static class TriggerEffectInitializer
         AssetDatabase.ImportAsset(CardDataCsv.LocalizationPath);
     }
 
-    private static UnitData FindApostle(List<CardData> cards, string id)
+    private static MonsterData FindApostle(List<CardData> cards, string id)
     {
         var card = cards.SingleOrDefault(c => c.CardID == id);
-        if (card != null && !(card is UnitData))
-            throw new InvalidOperationException(id + " must be UnitData.");
-        return card as UnitData;
+        if (card != null && !(card is MonsterData))
+            throw new InvalidOperationException(id + " must be MonsterData.");
+        return card as MonsterData;
     }
 
     private static void PutTranslation(

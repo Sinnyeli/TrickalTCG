@@ -51,7 +51,7 @@ public sealed class CardTestSandbox : MonoBehaviour
             if (game == null || database == null) throw new InvalidOperationException("Sandbox requires GameManager and CardDatabase.");
             game.PrepareRemotePresentation();
             game.SetGameState(GameState.Playing);
-            var defaultCommander = database.AllCards.OfType<UnitData>().FirstOrDefault(c => c.Collectible);
+            var defaultCommander = database.AllCards.OfType<MonsterData>().FirstOrDefault(c => c.Collectible);
             if (defaultCommander == null) throw new InvalidOperationException("No Apostle found in database.");
             foreach (PlayerSide seat in Enum.GetValues(typeof(PlayerSide)))
             {
@@ -112,14 +112,14 @@ public sealed class CardTestSandbox : MonoBehaviour
     private void AddHand()
     {
         if (catalogCard == null) return;
-        var card = new RuntimeCard(catalogCard, commander && catalogCard is UnitData);
+        var card = new RuntimeCard(catalogCard, commander && catalogCard is MonsterData);
         card.SetOwner(side); card.ChangeZone(CardZone.Hand);
         if (game.GetHandManager(side).AddCard(card)) handCard = card;
     }
     private void Summon()
     {
         if (!(catalogCard is MinionData)) { Debug.LogWarning("Select a minion to summon."); return; }
-        var card = new RuntimeCard(catalogCard, commander && catalogCard is UnitData);
+        var card = new RuntimeCard(catalogCard, commander && catalogCard is MonsterData);
         card.SetOwner(side); card.ChangeZone(CardZone.Hand);
         // Suppress only this source's battlecry. Other entry reactions still run normally.
         SetField(card, "<SuppressSummonBattlecry>k__BackingField", !battlecry);

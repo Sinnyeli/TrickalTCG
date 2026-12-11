@@ -57,7 +57,7 @@ public static class CardDataExporter
             {
                 MinionData minion = card as MinionData;
                 ArtifactData artifact = card as ArtifactData;
-                UnitData apostle = card as UnitData;
+                MonsterData apostle = card as MonsterData;
                 CardDataCsv.AppendRow(
                     csv,
                     new[]

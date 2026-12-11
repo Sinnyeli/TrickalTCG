@@ -18,7 +18,7 @@ public class DeckSelectView : MonoBehaviour
     private Button selectButton;
 
     private DeckSaveData deckData;
-    private UnitData commanderData;
+    private MonsterData commanderData;
     private DeckSelectManager manager;
 
     public DeckSaveData DeckData => deckData;
@@ -27,7 +27,7 @@ public class DeckSelectView : MonoBehaviour
     // SETUP
     // =========================================================
 
-    public void Setup(DeckSaveData data, UnitData commander, DeckSelectManager deckSelectManager)
+    public void Setup(DeckSaveData data, MonsterData commander, DeckSelectManager deckSelectManager)
     {
         deckData = data;
         commanderData = commander;

@@ -4,7 +4,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "NewDeck", menuName = "TCG/Deck")]
 public class DeckData : ScriptableObject
 {
-    public UnitData commander;
+    public MonsterData commander;
 
     public List<CardData> cards = new List<CardData>();
 }

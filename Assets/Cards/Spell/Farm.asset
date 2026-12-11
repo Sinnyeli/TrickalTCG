@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardID: S_FARM
   cardName: Farm
-  description: Summon a random Vegetable unit.
+  description: Summon a random Vegetable Monster.
   manaCost: 1
   artwork: {fileID: 0}
   onDrawEffects: []

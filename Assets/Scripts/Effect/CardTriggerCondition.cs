@@ -110,9 +110,9 @@ public class CardTriggerCondition : TriggerCondition
 
         switch (cardType)
         {
-            case CardType.LegacyMonster:
-            case CardType.Unit:
-                return data is UnitData;
+            case CardType.Monster:
+            case CardType.LegacyApostle:
+                return data is MonsterData;
 
             case CardType.Spell:
                 return data is SpellData;

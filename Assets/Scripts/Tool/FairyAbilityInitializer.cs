@@ -21,7 +21,7 @@ public static class FairyAbilityInitializer
         var shupang = Require(cards, "A_SHUPANG");
         var coolMayo = Require(cards, "A_CMAYO");
         var carrot = cards.SingleOrDefault(c => c.CardID == "M_CARROT");
-        if (!(carrot is UnitData))
+        if (!(carrot is MonsterData))
             throw new InvalidOperationException("Initialize M_CARROT first.");
         if (!(cards.SingleOrDefault(c => c.CardID == "S_BREAD") is SpellData))
             throw new InvalidOperationException("Import S_BREAD first.");
@@ -175,12 +175,12 @@ public static class FairyAbilityInitializer
         Debug.Log("Karen/Erpin/Mayo/Polang/Shupang configured, including all three merchandise references.");
     }
 
-    private static UnitData Require(List<CardData> cards, string id)
+    private static MonsterData Require(List<CardData> cards, string id)
     {
         var matches = cards.Where(c => c.CardID == id).ToList();
-        if (matches.Count != 1 || !(matches[0] is UnitData))
-            throw new InvalidOperationException("Import exactly one UnitData " + id + ".");
-        return (UnitData)matches[0];
+        if (matches.Count != 1 || !(matches[0] is MonsterData))
+            throw new InvalidOperationException("Import exactly one MonsterData " + id + ".");
+        return (MonsterData)matches[0];
     }
 
     private static ArtifactData Merchandise(
