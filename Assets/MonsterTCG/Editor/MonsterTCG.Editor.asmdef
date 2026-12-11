@@ -1,0 +1,19 @@
+{
+    "name": "MonsterTCG.Editor",
+    "rootNamespace": "MonsterTCG.EditorTools",
+    "references": [
+        "MonsterTCG.Core",
+        "MonsterTCG.Unity"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

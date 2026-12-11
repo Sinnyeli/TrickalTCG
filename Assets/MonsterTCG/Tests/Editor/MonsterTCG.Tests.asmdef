@@ -1,0 +1,12 @@
+{
+    "name": "MonsterTCG.Tests",
+    "references": [
+        "MonsterTCG.Core"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}
