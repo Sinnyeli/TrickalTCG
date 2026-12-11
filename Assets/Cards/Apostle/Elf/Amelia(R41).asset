@@ -25,7 +25,7 @@ MonoBehaviour:
   cardRace: 4
   additionalRaces: 
   keywords: 
-  battlecry: {fileID: 11400000, guid: 1676d5793c9a32934af4ba924707a15e, type: 2}
+  battlecry: {fileID: 11400000, guid: e085a534fce441ca85439ada7c1e7047, type: 2}
   deathrattle: {fileID: 0}
   passive: {fileID: 0}
   additionalPassives: []

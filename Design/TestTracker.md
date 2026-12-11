@@ -11,7 +11,7 @@ that run automatically as EditMode tests, so a fix can't quietly break again.
 3. Click **Run All**, or right-click one test to run it alone. A failure message says what was
    expected and what happened instead.
 
-The **Regression** and **Rules** categories in the Test Runner's category filter show one group at a time.
+The **Regression**, **Rules**, **Modules** and **Cards** categories in the Test Runner's category filter show one group at a time.
 
 ## How it fits together
 
@@ -68,6 +68,41 @@ on-screen notice, which needs the battle UI.
 | RULE-02 | First Strike kills the defender before it can hit back | `FirstStrikeAvoidsRetaliation` |
 | RULE-03 | Endure reduces each instance of damage by 1 | `EndureReducesDamage` |
 | RULE-04 | A unit attacks once per turn | `UnitAttacksOncePerTurn` |
+| RULE-05 | A played commander that is bounced goes to the normal hand | `PlayedCommanderReturnsToNormalHand` |
+| RULE-06 | A played commander that dies stays dead | `PlayedCommanderDiesNormally` |
+
+## Effect modules
+
+Generic effect building blocks (see `Design/MonsterEffects/README.md`). Scenarios are in
+`Assets/Scripts/Testing/EffectModuleScenarios.cs`.
+
+| ID | Module | Scenarios |
+| --- | --- | --- |
+| MOD-01 | `AuraEffect`: side, filter, "other", no stacking | `AuraModule` |
+| MOD-02 | `CounterEffect`: EveryN and OnceAtN | `CounterModule` |
+| MOD-03 | `DynamicDamageEffect`: target Attack, source damage taken | `DynamicDamageModule` |
+| MOD-04 | `TargetBranchEffect`: per-target branch | `TargetBranchModule` |
+| MOD-05 | `SourceStateCondition` inside `ConditionalEffect` | `SourceStateConditionModule` |
+| MOD-06 | "Other" (`excludeSource`) on group targets and target selection | `ExcludeSourceOption` |
+| MOD-07 | `TriggeredEffect` on StatsGained with event-card conditions | `StatsGainedTrigger` |
+
+## Monster cards
+
+Real card assets loaded from the project (by card ID).
+
+| ID | Card | Scenarios |
+| --- | --- | --- |
+| CARD-00 | Every monster asset and its effects reference only loadable assets and scripts | `MonsterEffectReferencesAreIntact` |
+| CARD-01 | 마고 `A_MARGO` | `MargoAura` |
+| CARD-02 | 우로스 `A_OUROS` | `OurosAuras` |
+| CARD-03 | 디아나 `A_DIANA` | `DianaReactsToBeastfolkBuffs` |
+| CARD-04 | 코미 `A_KOMI` | `KomiTurnEnd` |
+| CARD-05 | 아멜리아 `A_AMELIA` | `AmeliaBuffsElena` |
+| CARD-06 | 수인 광전사 `M_BEASTFOLK_BERSERKER` | `BerserkerWhileDamaged` |
+| CARD-07 | 아일라 `A_AYLA` | `AylaDeathrattle` |
+| CARD-08 | 이드 `A_ED` | `EdCreatesFarewellOnce` |
+| CARD-09 | 하이디 `A_HEIDI`, 블랑셰 `A_BLANCHE` | `HeidiAndBlanche` |
+| CARD-10 | 루포 `A_LUPO` | `LupoBranchesOnTig` |
 
 ## Open questions
 

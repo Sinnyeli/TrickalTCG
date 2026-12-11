@@ -287,7 +287,7 @@ public class BattlefieldManager : MonoBehaviour
                 if (effect is TriggeredEffect)
                     continue;
                 var targets = all.FindAll(unit =>
-                    unit.Owner == source.Owner && effect.MatchesTargetFilter(unit)
+                    unit.Owner == source.Owner && effect.IsValidTarget(source, unit)
                 );
                 source.SetResolvingPassive(true);
                 try

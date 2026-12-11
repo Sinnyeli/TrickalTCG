@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 0}
+  m_Script: {fileID: 11500000, guid: 186d05328c42a5a93a4bdf3ccb7d4877, type: 3}
   m_Name: FX_HealUnit3
   m_EditorClassIdentifier: Assembly-CSharp::HealEffect
   targetType: 3

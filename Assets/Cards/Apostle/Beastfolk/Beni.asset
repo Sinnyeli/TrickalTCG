@@ -24,7 +24,7 @@ MonoBehaviour:
   health: 5
   cardRace: 3
   keywords: 
-  battlecry: {fileID: 11400000, guid: 862b5fe5d482fb53a8c2be28b131437c, type: 2}
+  battlecry: {fileID: 11400000, guid: a6536905f6094db78d888b1cbc6cd5c7, type: 2}
   deathrattle: {fileID: 0}
   passive: {fileID: 0}
   resonance: {fileID: 0}

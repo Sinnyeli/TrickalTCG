@@ -230,7 +230,7 @@ public class EffectManager : MonoBehaviour
 
         foreach (RuntimeCard minion in battlefield.Minions)
         {
-            if (effect.MatchesTargetFilter(minion))
+            if (effect.IsValidTarget(source, minion))
             {
                 targets.Add(minion);
             }
@@ -259,7 +259,7 @@ public class EffectManager : MonoBehaviour
 
         foreach (RuntimeCard minion in battlefield.Minions)
         {
-            if (effect.MatchesTargetFilter(minion))
+            if (effect.IsValidTarget(source, minion))
             {
                 targets.Add(minion);
             }
@@ -290,7 +290,7 @@ public class EffectManager : MonoBehaviour
         {
             foreach (RuntimeCard minion in playerBattlefield.Minions)
             {
-                if (effect.MatchesTargetFilter(minion))
+                if (effect.IsValidTarget(source, minion))
                 {
                     targets.Add(minion);
                 }
@@ -301,7 +301,7 @@ public class EffectManager : MonoBehaviour
         {
             foreach (RuntimeCard minion in opponentBattlefield.Minions)
             {
-                if (effect.MatchesTargetFilter(minion))
+                if (effect.IsValidTarget(source, minion))
                 {
                     targets.Add(minion);
                 }
@@ -339,7 +339,7 @@ public class EffectManager : MonoBehaviour
 
         foreach (RuntimeCard minion in battlefield.Minions)
         {
-            if (effect.MatchesTargetFilter(minion))
+            if (effect.IsValidTarget(source, minion))
             {
                 validTargets.Add(minion);
             }
@@ -373,7 +373,7 @@ public class EffectManager : MonoBehaviour
 
         foreach (RuntimeCard minion in battlefield.Minions)
         {
-            if (effect.MatchesTargetFilter(minion))
+            if (effect.IsValidTarget(source, minion))
             {
                 validTargets.Add(minion);
             }
@@ -412,7 +412,7 @@ public class EffectManager : MonoBehaviour
         {
             foreach (RuntimeCard minion in playerBattlefield.Minions)
             {
-                if (effect.MatchesTargetFilter(minion))
+                if (effect.IsValidTarget(source, minion))
                 {
                     validTargets.Add(minion);
                 }
@@ -423,7 +423,7 @@ public class EffectManager : MonoBehaviour
         {
             foreach (RuntimeCard minion in opponentBattlefield.Minions)
             {
-                if (effect.MatchesTargetFilter(minion))
+                if (effect.IsValidTarget(source, minion))
                 {
                     validTargets.Add(minion);
                 }

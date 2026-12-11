@@ -1,0 +1,413 @@
+#if UNITY_EDITOR
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
+
+/// <summary>
+/// Scenarios for the effect modules (MOD-xx) and for real monster cards assembled from them (CARD-xx).
+/// See Design/MonsterEffects/README.md for the module catalog and the per-card breakdown.
+/// </summary>
+public static partial class BattleScenarios
+{
+    private const PlayerSide Me = PlayerSide.Player;
+    private const PlayerSide Foe = PlayerSide.Opponent;
+
+    private static void Set(object target, string field, object value) =>
+        BattleSandbox.SetField(target, field, value);
+
+    private static BuffEffect Buff(
+        BattleSandbox s,
+        EffectTargetType targetType,
+        int attack,
+        int health
+    )
+    {
+        var buff = s.Effect<BuffEffect>(targetType);
+        Set(buff, "attackAmount", attack);
+        Set(buff, "healthAmount", health);
+        return buff;
+    }
+
+    private static void ExpectStats(RuntimeCard unit, int attack, int health, string who)
+    {
+        BattleSandbox.ExpectEqual(attack, unit.GetAttack(), who + " Attack");
+        BattleSandbox.ExpectEqual(health, unit.CurrentHealth, who + " Health");
+    }
+
+    // =========================================
+    // MODULES
+    // =========================================
+
+    [BattleScenario("MOD-01", "Aura: buffs matching units on its side, skips itself, debuffs the enemy side")]
+    public static void AuraModule(BattleSandbox s)
+    {
+        var allyAura = s.Effect<AuraEffect>();
+        Set(allyAura, "targetFilter", EffectTargetFilter.CardRace);
+        Set(allyAura, "cardRace", CardRace.Beastfolk);
+        Set(allyAura, "excludeSource", true);
+        Set(allyAura, "attackAmount", 1);
+        Set(allyAura, "healthAmount", 0);
+
+        var enemyAura = s.Effect<AuraEffect>();
+        Set(enemyAura, "side", AuraEffect.Side.Enemy);
+        Set(enemyAura, "attackAmount", -1);
+        Set(enemyAura, "healthAmount", -1);
+
+        MonsterData sourceData = s.MonsterData(2, 2, CardRace.Beastfolk);
+        Set(sourceData, "passive", allyAura);
+        Set(sourceData, "additionalPassives", new List<CardEffect> { enemyAura });
+
+        RuntimeCard source = s.Summon(sourceData, Me);
+        RuntimeCard beast = s.Summon(s.MonsterData(1, 1, CardRace.Beastfolk), Me);
+        RuntimeCard sprite = s.Summon(s.MonsterData(1, 1, CardRace.Sprite), Me);
+        RuntimeCard enemy = s.Summon(3, 3, Foe);
+        s.RefreshPassives();
+
+        ExpectStats(source, 2, 2, "aura source (excluded)");
+        ExpectStats(beast, 2, 1, "allied Beastfolk");
+        ExpectStats(sprite, 1, 1, "allied Sprite");
+        ExpectStats(enemy, 2, 2, "enemy unit");
+
+        s.RefreshPassives();
+        ExpectStats(beast, 2, 1, "allied Beastfolk after a second refresh (no stacking)");
+    }
+
+    [BattleScenario("MOD-02", "Counter: EveryN fires on every Nth resolve, OnceAtN fires only once")]
+    public static void CounterModule(BattleSandbox s)
+    {
+        RuntimeCard source = s.Summon(1, 1, Me);
+
+        ScenarioProbeEffect everyProbe = s.Probe();
+        var every = s.Effect<CounterEffect>();
+        Set(every, "threshold", 3);
+        Set(every, "mode", CounterEffect.Mode.EveryN);
+        Set(every, "effects", new List<CardEffect> { everyProbe });
+
+        ScenarioProbeEffect onceProbe = s.Probe();
+        var once = s.Effect<CounterEffect>();
+        Set(once, "threshold", 3);
+        Set(once, "mode", CounterEffect.Mode.OnceAtN);
+        Set(once, "effects", new List<CardEffect> { onceProbe });
+
+        for (int i = 0; i < 7; i++)
+        {
+            every.Resolve(source, new List<RuntimeCard>());
+            once.Resolve(source, new List<RuntimeCard>());
+        }
+
+        BattleSandbox.ExpectEqual(2, everyProbe.TimesResolved, "EveryN(3) fires after 7 counts");
+        BattleSandbox.ExpectEqual(1, onceProbe.TimesResolved, "OnceAtN(3) fires after 7 counts");
+    }
+
+    [BattleScenario("MOD-03", "Dynamic Damage: amount comes from the target's Attack or the source's damage taken")]
+    public static void DynamicDamageModule(BattleSandbox s)
+    {
+        RuntimeCard source = s.Summon(1, 5, Me);
+        RuntimeCard strong = s.Summon(3, 5, Foe);
+        RuntimeCard harmless = s.Summon(0, 2, Foe);
+
+        var byTargetAttack = s.Effect<DynamicDamageEffect>(EffectTargetType.AllEnemyUnits);
+        Set(byTargetAttack, "amountSource", DynamicDamageEffect.AmountSource.TargetAttack);
+        s.Game.EffectManager.ResolveCardEffect(source, byTargetAttack);
+
+        ExpectStats(strong, 3, 2, "3/5 hit by its own Attack");
+        ExpectStats(harmless, 0, 2, "0-Attack unit (0 damage)");
+
+        source.TakeDamage(1);
+        var byDamageTaken = s.Effect<DynamicDamageEffect>(EffectTargetType.AllEnemyUnits);
+        Set(byDamageTaken, "amountSource", DynamicDamageEffect.AmountSource.SourceDamageTaken);
+        s.Game.EffectManager.ResolveCardEffect(source, byDamageTaken);
+
+        ExpectStats(strong, 3, 1, "3/5 hit by the source's damage taken (1)");
+        ExpectStats(harmless, 0, 1, "0/2 hit by the source's damage taken (1)");
+    }
+
+    [BattleScenario("MOD-04", "Target Branch: matching targets get one effect, the rest another")]
+    public static void TargetBranchModule(BattleSandbox s)
+    {
+        MonsterData specialData = s.MonsterData(1, 1);
+        var branch = s.Effect<TargetBranchEffect>(EffectTargetType.AllFriendlyUnits);
+        Set(branch, "excludeSource", true);
+        Set(branch, "branchFilter", EffectTargetFilter.SpecificCard);
+        Set(branch, "branchCard", specialData);
+        Set(branch, "ifMatch", new List<CardEffect> { Buff(s, EffectTargetType.None, 2, 2) });
+        Set(branch, "otherwise", new List<CardEffect> { Buff(s, EffectTargetType.None, 1, 1) });
+
+        RuntimeCard source = s.Summon(1, 1, Me);
+        RuntimeCard special = s.Summon(specialData, Me);
+        RuntimeCard other = s.Summon(1, 1, Me);
+        s.Game.EffectManager.ResolveCardEffect(source, branch);
+
+        ExpectStats(source, 1, 1, "source (excluded)");
+        ExpectStats(special, 3, 3, "matching target");
+        ExpectStats(other, 2, 2, "other target");
+    }
+
+    [BattleScenario("MOD-05", "Source State condition: Conditional only runs when every check passes")]
+    public static void SourceStateConditionModule(BattleSandbox s)
+    {
+        var condition = s.Asset<SourceStateCondition>();
+        Set(
+            condition,
+            "checks",
+            new List<SourceStateCondition.Check>
+            {
+                SourceStateCondition.Check.DidNotAttackThisTurn,
+                SourceStateCondition.Check.IsOwnersTurn,
+            }
+        );
+        var conditional = s.Effect<ConditionalEffect>();
+        Set(conditional, "condition", condition);
+        Set(conditional, "effects", new List<CardEffect> { Buff(s, EffectTargetType.Self, 1, 1) });
+
+        RuntimeCard unit = s.Summon(1, 1, Me);
+        s.Game.EffectManager.ResolveCardEffect(unit, conditional);
+        ExpectStats(unit, 2, 2, "unit on its own turn");
+
+        s.BeginTurn(Foe, 10);
+        s.Game.EffectManager.ResolveCardEffect(unit, conditional);
+        ExpectStats(unit, 2, 2, "unit on the opponent's turn (no buff)");
+    }
+
+    [BattleScenario("MOD-06", "\"Other\" option: an effect can exclude its own source from group targets")]
+    public static void ExcludeSourceOption(BattleSandbox s)
+    {
+        BuffEffect buff = Buff(s, EffectTargetType.AllFriendlyUnits, 1, 1);
+        Set(buff, "excludeSource", true);
+
+        RuntimeCard source = s.Summon(1, 1, Me);
+        RuntimeCard ally = s.Summon(1, 1, Me);
+        s.Game.EffectManager.ResolveCardEffect(source, buff);
+
+        ExpectStats(source, 1, 1, "source");
+        ExpectStats(ally, 2, 2, "ally");
+        BattleSandbox.Expect(!buff.CanTarget(source, source), "Source can still be targeted.");
+    }
+
+    [BattleScenario("MOD-07", "Triggered (StatsGained): reacts only to matching allies gaining stats")]
+    public static void StatsGainedTrigger(BattleSandbox s)
+    {
+        s.EnableTriggers();
+
+        var otherFriendly = s.Asset<EventCardTriggerCondition>();
+        Set(otherFriendly, "relation", EventCardTriggerCondition.Relation.OtherFriendly);
+        var beastfolk = s.Asset<RaceTriggerCondition>();
+        Set(beastfolk, "requiredRace", CardRace.Beastfolk);
+
+        var trigger = s.Effect<TriggeredEffect>(EffectTargetType.Self);
+        Set(trigger, "triggerType", CardTriggerType.StatsGained);
+        Set(trigger, "conditions", new List<TriggerCondition> { otherFriendly, beastfolk });
+        Set(trigger, "effects", new List<CardEffect> { Buff(s, EffectTargetType.Self, 1, 0) });
+
+        MonsterData watcherData = s.MonsterData(1, 3, CardRace.Beastfolk);
+        Set(watcherData, "passive", trigger);
+        RuntimeCard watcher = s.Summon(watcherData, Me);
+        RuntimeCard beast = s.Summon(s.MonsterData(1, 1, CardRace.Beastfolk), Me);
+        RuntimeCard sprite = s.Summon(1, 1, Me);
+        RuntimeCard enemyBeast = s.Summon(s.MonsterData(1, 1, CardRace.Beastfolk), Foe);
+
+        beast.AddModifier(new RuntimeModifier(1, 1, true, beast));
+        BattleSandbox.ExpectEqual(2, watcher.GetAttack(), "watcher Attack after an allied Beastfolk buff");
+
+        sprite.AddModifier(new RuntimeModifier(1, 1, true, sprite));
+        enemyBeast.AddModifier(new RuntimeModifier(1, 1, true, enemyBeast));
+        BattleSandbox.ExpectEqual(2, watcher.GetAttack(), "watcher Attack after non-matching buffs");
+    }
+
+    // =========================================
+    // REAL CARDS (assembled from modules)
+    // =========================================
+
+    [BattleScenario("CARD-00", "Every monster asset and its effects reference only loadable assets and scripts")]
+    public static void MonsterEffectReferencesAreIntact(BattleSandbox s)
+    {
+        var problems = new List<string>();
+        var visited = new HashSet<Object>();
+
+        foreach (string guid in AssetDatabase.FindAssets("t:MonsterData"))
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            var data = AssetDatabase.LoadAssetAtPath<MonsterData>(path);
+            if (data != null)
+                CheckReferences(data, data.CardID, visited, problems);
+        }
+
+        BattleSandbox.Expect(
+            problems.Count == 0,
+            "Broken effect references:\n" + string.Join("\n", problems)
+        );
+    }
+
+    private static void CheckReferences(
+        Object asset,
+        string owner,
+        HashSet<Object> visited,
+        List<string> problems
+    )
+    {
+        if (!visited.Add(asset))
+            return;
+
+        var serialized = new SerializedObject(asset);
+        SerializedProperty property = serialized.GetIterator();
+        while (property.Next(true))
+        {
+            if (property.propertyType != SerializedPropertyType.ObjectReference)
+                continue;
+
+            Object value = property.objectReferenceValue;
+            if (value == null)
+            {
+                if (property.objectReferenceInstanceIDValue != 0)
+                    problems.Add($"{owner}: {asset.name}.{property.propertyPath} points at a missing asset or script");
+                continue;
+            }
+
+            if (value is CardEffect || value is TriggerCondition || value is CardEffectCondition)
+                CheckReferences(value, owner, visited, problems);
+        }
+    }
+
+    [BattleScenario("CARD-01", "마고: other allied Beastfolk get +1 Attack")]
+    public static void MargoAura(BattleSandbox s)
+    {
+        MonsterData margoData = BattleSandbox.LoadMonster("A_MARGO");
+        RuntimeCard margo = s.Summon(margoData, Me);
+        RuntimeCard beast = s.Summon(s.MonsterData(1, 1, CardRace.Beastfolk), Me);
+        RuntimeCard sprite = s.Summon(s.MonsterData(1, 1, CardRace.Sprite), Me);
+        s.RefreshPassives();
+
+        BattleSandbox.ExpectEqual(margoData.attack, margo.GetAttack(), "Margo's own Attack");
+        BattleSandbox.ExpectEqual(2, beast.GetAttack(), "allied Beastfolk Attack");
+        BattleSandbox.ExpectEqual(1, sprite.GetAttack(), "allied Sprite Attack");
+    }
+
+    [BattleScenario("CARD-02", "우로스: enemy monsters get -1/-1, allied Beastfolk get +1/+1")]
+    public static void OurosAuras(BattleSandbox s)
+    {
+        s.Summon(BattleSandbox.LoadMonster("A_OUROS"), Me);
+        RuntimeCard beast = s.Summon(s.MonsterData(1, 1, CardRace.Beastfolk), Me);
+        RuntimeCard enemy = s.Summon(2, 2, Foe);
+        s.RefreshPassives();
+
+        ExpectStats(beast, 2, 2, "allied Beastfolk");
+        ExpectStats(enemy, 1, 1, "enemy monster");
+    }
+
+    [BattleScenario("CARD-03", "디아나: gains +1 Attack when another allied Beastfolk gains stats")]
+    public static void DianaReactsToBeastfolkBuffs(BattleSandbox s)
+    {
+        s.EnableTriggers();
+        MonsterData dianaData = BattleSandbox.LoadMonster("A_DIANA");
+        RuntimeCard diana = s.Summon(dianaData, Me);
+        RuntimeCard beast = s.Summon(s.MonsterData(1, 1, CardRace.Beastfolk), Me);
+
+        beast.AddModifier(new RuntimeModifier(1, 1, true, beast));
+        BattleSandbox.ExpectEqual(dianaData.attack + 1, diana.GetAttack(), "Diana's Attack");
+    }
+
+    [BattleScenario("CARD-04", "코미: +1/+1 at the end of your turn only if it did not attack")]
+    public static void KomiTurnEnd(BattleSandbox s)
+    {
+        MonsterData komiData = BattleSandbox.LoadMonster("A_KOMI");
+        RuntimeCard komi = s.Summon(komiData, Me);
+
+        s.Game.EffectManager.TriggerTurnEnd(Me);
+        ExpectStats(komi, komiData.attack + 1, komiData.health + 1, "Komi after an idle turn");
+
+        s.BeginTurn(Foe, 10);
+        s.Game.EffectManager.TriggerTurnEnd(Me);
+        ExpectStats(komi, komiData.attack + 1, komiData.health + 1, "Komi on the opponent's turn");
+    }
+
+    [BattleScenario("CARD-05", "아멜리아: with Elena on your field, Elena gets +2/+2 and Taunt")]
+    public static void AmeliaBuffsElena(BattleSandbox s)
+    {
+        MonsterData elenaData = BattleSandbox.LoadMonster("A_ELENA");
+        RuntimeCard amelia = s.Summon(BattleSandbox.LoadMonster("A_AMELIA"), Me);
+
+        s.Game.EffectManager.ResolveBattlecry(amelia); // no Elena: nothing happens
+
+        RuntimeCard elena = s.Summon(elenaData, Me);
+        s.Game.EffectManager.ResolveBattlecry(amelia);
+
+        ExpectStats(elena, elenaData.attack + 2, elenaData.health + 2, "Elena");
+        BattleSandbox.Expect(elena.HasKeyword(CardKeyword.Taunt), "Elena did not gain Taunt.");
+    }
+
+    [BattleScenario("CARD-06", "수인 광전사: +1 Attack while damaged")]
+    public static void BerserkerWhileDamaged(BattleSandbox s)
+    {
+        MonsterData data = BattleSandbox.LoadMonster("M_BEASTFOLK_BERSERKER");
+        BattleSandbox.Expect(data.health > 1, "Berserker needs more than 1 Health for this test.");
+        RuntimeCard berserker = s.Summon(data, Me);
+
+        BattleSandbox.ExpectEqual(data.attack, berserker.GetAttack(), "Attack while undamaged");
+        berserker.TakeDamage(1);
+        BattleSandbox.ExpectEqual(data.attack + 1, berserker.GetAttack(), "Attack while damaged");
+    }
+
+    [BattleScenario("CARD-07", "아일라: on leaving, deals damage equal to the damage she took")]
+    public static void AylaDeathrattle(BattleSandbox s)
+    {
+        RuntimeCard ayla = s.Summon(BattleSandbox.LoadMonster("A_AYLA"), Me);
+        RuntimeCard enemy = s.Summon(1, 5, Foe);
+
+        // Give her room to survive 2 damage, then remove her so the deathrattle runs as in a real death.
+        ayla.AddModifier(new RuntimeModifier(0, 4, true, ayla));
+        ayla.TakeDamage(2);
+        BattleSandbox.ExpectEqual(2, ayla.DamageTaken, "damage Ayla took");
+        s.Game.GetBattlefield(Me).RemoveCard(ayla);
+
+        BattleSandbox.ExpectEqual(3, enemy.CurrentHealth, "enemy Health after Ayla's 2 damage");
+    }
+
+    [BattleScenario("CARD-08", "이드: '안녕, 나타' is created at the 3rd turn end, once per Ed")]
+    public static void EdCreatesFarewellOnce(BattleSandbox s)
+    {
+        s.Summon(BattleSandbox.LoadMonster("A_ED"), Me);
+
+        for (int i = 0; i < 2; i++)
+            s.Game.EffectManager.TriggerTurnEnd(Me);
+        BattleSandbox.ExpectEqual(0, s.HandCount(Me, "S_FAREWELL_NATA"), "farewells after 2 turn ends");
+
+        for (int i = 0; i < 4; i++)
+            s.Game.EffectManager.TriggerTurnEnd(Me);
+        BattleSandbox.ExpectEqual(1, s.HandCount(Me, "S_FAREWELL_NATA"), "farewells after 6 turn ends");
+    }
+
+    [BattleScenario("CARD-09", "하이디·블랑셰: other-unit targeting and damage equal to the target's Attack")]
+    public static void HeidiAndBlanche(BattleSandbox s)
+    {
+        RuntimeCard heidi = s.Summon(BattleSandbox.LoadMonster("A_HEIDI"), Me);
+        RuntimeCard ally = s.Summon(1, 1, Me);
+        CardEffect heidiBattlecry = ((MonsterData)heidi.Data).Battlecry;
+
+        BattleSandbox.Expect(!heidiBattlecry.CanTarget(heidi, heidi), "Heidi can target herself.");
+        heidiBattlecry.Resolve(heidi, new List<RuntimeCard> { ally });
+        ExpectStats(ally, 3, 1, "ally after Heidi");
+
+        RuntimeCard blanche = s.Summon(BattleSandbox.LoadMonster("A_BLANCHE"), Me);
+        RuntimeCard enemy = s.Summon(3, 5, Foe);
+        ((MonsterData)blanche.Data).Battlecry.Resolve(blanche, new List<RuntimeCard> { enemy });
+        ExpectStats(enemy, 3, 2, "enemy after Blanche");
+    }
+
+    [BattleScenario("CARD-10", "루포: another allied Beastfolk gets +1/+1, or +2/+2 if it is Tig")]
+    public static void LupoBranchesOnTig(BattleSandbox s)
+    {
+        RuntimeCard lupo = s.Summon(BattleSandbox.LoadMonster("A_LUPO"), Me);
+        MonsterData tigData = BattleSandbox.LoadMonster("A_TIG");
+        RuntimeCard tig = s.Summon(tigData, Me);
+        RuntimeCard beast = s.Summon(s.MonsterData(1, 1, CardRace.Beastfolk), Me);
+        CardEffect battlecry = ((MonsterData)lupo.Data).Battlecry;
+
+        BattleSandbox.Expect(!battlecry.CanTarget(lupo, lupo), "Lupo can target himself.");
+        battlecry.Resolve(lupo, new List<RuntimeCard> { tig });
+        battlecry.Resolve(lupo, new List<RuntimeCard> { beast });
+
+        ExpectStats(tig, tigData.attack + 2, tigData.health + 2, "Tig");
+        ExpectStats(beast, 2, 2, "other Beastfolk");
+    }
+}
+#endif

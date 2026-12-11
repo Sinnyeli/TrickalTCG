@@ -27,7 +27,7 @@ MonoBehaviour:
   keywords: 
   battlecry: {fileID: 0}
   deathrattle: {fileID: 0}
-  passive: {fileID: 11400000, guid: 31236f38a9bfcfc9bac9c1216f6b9629, type: 2}
+  passive: {fileID: 11400000, guid: 9c8a6fc7cc3545c9a2828dabc4645570, type: 2}
   additionalPassives: []
   resonance: {fileID: 0}
   turnStart: {fileID: 0}

@@ -29,7 +29,7 @@ MonoBehaviour:
   deathrattle: {fileID: 0}
   passive: {fileID: 0}
   additionalPassives: []
-  resonance: {fileID: 11400000, guid: 98e9a2c3f07cdfb278209e8319d4d682, type: 2}
+  resonance: {fileID: 11400000, guid: 16b9723404ca475d8008b37adf7f160b, type: 2}
   turnStart: {fileID: 0}
   turnEnd: {fileID: 0}
   onDamageTaken: {fileID: 0}

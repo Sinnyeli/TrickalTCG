@@ -25,7 +25,7 @@ MonoBehaviour:
   cardRace: 0
   keywords: 
   battlecry: {fileID: 0}
-  deathrattle: {fileID: 11400000, guid: 8839e9355c8d297228f6ca76b95cc3cf, type: 2}
+  deathrattle: {fileID: 11400000, guid: bc95842f3ccd43398c6c1d7b7f11c9d9, type: 2}
   passive: {fileID: 0}
   resonance: {fileID: 0}
   turnStart: {fileID: 0}

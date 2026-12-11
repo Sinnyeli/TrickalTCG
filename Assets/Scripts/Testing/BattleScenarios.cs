@@ -11,7 +11,11 @@ public sealed class BattleScenarioAttribute : Attribute
 {
     public string Id { get; }
     public string Summary { get; }
-    public string Category => Id.StartsWith("BUG") ? "Regression" : "Rules";
+    public string Category =>
+        Id.StartsWith("BUG") ? "Regression"
+        : Id.StartsWith("MOD") ? "Modules"
+        : Id.StartsWith("CARD") ? "Cards"
+        : "Rules";
 
     public BattleScenarioAttribute(string id, string summary)
     {
@@ -26,7 +30,7 @@ public sealed class BattleScenarioAttribute : Attribute
 /// To add one: write a public static void method taking a BattleSandbox, tag it with
 /// [BattleScenario], and add its ID to Design/TestTracker.md.
 /// </summary>
-public static class BattleScenarios
+public static partial class BattleScenarios
 {
     // =========================================
     // REGRESSIONS

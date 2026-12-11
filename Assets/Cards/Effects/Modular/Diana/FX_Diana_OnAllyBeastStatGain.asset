@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ece1ffa29e88e1598b58971b2cecb152, type: 3}
+  m_Name: FX_Diana_OnAllyBeastStatGain
+  m_EditorClassIdentifier: 
+  targetType: 1
+  targetFilter: 0
+  cardRace: 0
+  cardType: 0
+  specificCard: {fileID: 0}
+  excludeSource: 0
+  triggerType: 2
+  conditions:
+  - {fileID: 11400000, guid: 8abea9b167ed44a7823525ad2cc48c37, type: 2}
+  - {fileID: 11400000, guid: a8da67a06a6f40cb8325ca8279cd7fce, type: 2}
+  effects:
+  - {fileID: 11400000, guid: cf9e9e7cebb644b2a0282378387b43df, type: 2}
+  matchRole: 0
+  actorMustBeSelf: 0
+  requiredOccurrences: 1
+  repeatAfterThreshold: 1
+  resetEachTurn: 0

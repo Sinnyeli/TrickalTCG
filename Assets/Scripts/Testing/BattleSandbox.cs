@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Reflection;
+using UnityEditor;
 using UnityEngine;
 using Object = UnityEngine.Object;
 
@@ -18,6 +19,7 @@ public sealed class BattleSandbox : IDisposable
     private readonly List<Object> created = new List<Object>();
     private readonly GameManager previousGame;
     private int cardCounter;
+    private TriggeredEffectManager triggers;
 
     public GameManager Game { get; }
     public TurnManager Turns => Game.TurnManager;
@@ -62,6 +64,10 @@ public sealed class BattleSandbox : IDisposable
 
     public void Dispose()
     {
+        if (triggers != null)
+            Invoke(triggers, "OnDisable");
+        triggers = null;
+
         foreach (Object obj in created)
             if (obj != null)
                 Object.DestroyImmediate(obj);
@@ -134,6 +140,57 @@ public sealed class BattleSandbox : IDisposable
     }
 
     public ScenarioProbeEffect Probe() => Effect<ScenarioProbeEffect>();
+
+    /// <summary>A trigger condition or effect condition asset (or any other test ScriptableObject).</summary>
+    public T Asset<T>()
+        where T : ScriptableObject => Create<T>();
+
+    public MonsterData MonsterData(int attack, int health, CardRace race)
+    {
+        MonsterData data = MonsterData(attack, health);
+        data.cardRace = race;
+        return data;
+    }
+
+    /// <summary>Loads a real card asset from the project by card ID (for example "A_MARGO").</summary>
+    public static MonsterData LoadMonster(string cardID)
+    {
+        foreach (string guid in AssetDatabase.FindAssets("t:MonsterData"))
+        {
+            var data = AssetDatabase.LoadAssetAtPath<MonsterData>(AssetDatabase.GUIDToAssetPath(guid));
+            if (data != null && data.CardID == cardID)
+                return data;
+        }
+        throw new BattleScenarioFailure($"No MonsterData asset has the card ID {cardID}.");
+    }
+
+    // =========================================
+    // TRIGGERS
+    // =========================================
+
+    /// <summary>
+    /// Turns on event triggers (StatsGained, UnitSummoned, UnitDied …) for this battle.
+    /// Off by default: Unity does not run OnEnable for components added in Edit mode.
+    /// </summary>
+    public void EnableTriggers()
+    {
+        if (triggers != null)
+            return;
+        triggers = Add<TriggeredEffectManager>("TriggeredEffectManager");
+        Invoke(triggers, "OnEnable");
+    }
+
+    /// <summary>Re-applies every aura/passive on both fields, as the game does after field changes.</summary>
+    public void RefreshPassives() => Game.GetBattlefield(PlayerSide.Player).RefreshPassives();
+
+    public int HandCount(PlayerSide side, string cardID)
+    {
+        int count = 0;
+        foreach (RuntimeCard card in Game.GetHandManager(side).Hand)
+            if (card != null && card.Data != null && card.Data.CardID == cardID)
+                count++;
+        return count;
+    }
 
     private T MinionData<T>(int attack, int health, CardKeyword[] keywords)
         where T : MinionData

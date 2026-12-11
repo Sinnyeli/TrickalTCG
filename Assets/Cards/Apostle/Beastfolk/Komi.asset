@@ -31,7 +31,7 @@ MonoBehaviour:
   additionalPassives: []
   resonance: {fileID: 0}
   turnStart: {fileID: 0}
-  turnEnd: {fileID: 11400000, guid: ef906bc931b3ad43ea82626a9e7eabfc, type: 2}
+  turnEnd: {fileID: 11400000, guid: fcbf7500238b41bc97491112fb834d25, type: 2}
   onDamageTaken: {fileID: 0}
   onAttack: {fileID: 0}
   playRule: {fileID: 0}

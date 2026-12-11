@@ -17,5 +17,6 @@ MonoBehaviour:
   cardRace: 3
   cardType: 0
   specificCard: {fileID: 0}
+  excludeSource: 1
   attackAmount: 1
   healthAmount: 1

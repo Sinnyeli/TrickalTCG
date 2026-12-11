@@ -23,6 +23,12 @@ public abstract class CardEffect : ScriptableObject
     [SerializeField]
     private CardData specificCard;
 
+    [Tooltip("다른: ON이면 이 효과의 주체(자신)는 대상에서 제외됩니다.")]
+    [SerializeField]
+    private bool excludeSource;
+
+    public bool ExcludeSource => excludeSource;
+
     public EffectTargetType TargetType => targetType;
 
     public EffectTargetFilter TargetFilter => targetFilter;
@@ -32,36 +38,50 @@ public abstract class CardEffect : ScriptableObject
     public abstract void Resolve(RuntimeCard source, List<RuntimeCard> targets);
 
     public virtual bool CanTarget(RuntimeCard source, RuntimeCard target) =>
-        MatchesTargetFilter(target);
+        IsValidTarget(source, target);
 
-    public bool MatchesTargetFilter(RuntimeCard target)
+    /// <summary>Target filter plus the "다른" (exclude source) option.</summary>
+    public bool IsValidTarget(RuntimeCard source, RuntimeCard target) =>
+        MatchesTargetFilter(target) && !(excludeSource && target == source);
+
+    public bool MatchesTargetFilter(RuntimeCard target) =>
+        MatchesFilter(target, targetFilter, cardRace, cardType, specificCard);
+
+    /// <summary>Shared card filter used by effects and effect modules.</summary>
+    public static bool MatchesFilter(
+        RuntimeCard target,
+        EffectTargetFilter filter,
+        CardRace race,
+        CardType type,
+        CardData specific
+    )
     {
         if (target == null)
             return false;
 
-        switch (targetFilter)
+        switch (filter)
         {
             case EffectTargetFilter.None:
                 return true;
 
             case EffectTargetFilter.SpecificCard:
-                return target.Data == specificCard;
+                return target.Data == specific;
 
             case EffectTargetFilter.CardRace:
                 if (target.Data is MonsterData unit)
-                    return unit.HasRace(cardRace);
+                    return unit.HasRace(race);
 
                 return false;
 
             case EffectTargetFilter.CardType:
-                return MatchesCardType(target.Data, cardType);
+                return MatchesCardType(target.Data, type);
 
             default:
                 return false;
         }
     }
 
-    private bool MatchesCardType(CardData data, CardType type)
+    private static bool MatchesCardType(CardData data, CardType type)
     {
         if (data == null)
             return false;
