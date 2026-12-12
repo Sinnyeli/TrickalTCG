@@ -3,7 +3,7 @@ Apostle,A_BANA,Bana,Battlecry: Draw a random Artifact.,3,2,3,Beastfolk,,true,fal
 Apostle,A_BENI,Beni,Battlecry: Give another friendly unit +2 Health.,4,3,5,Beastfolk,,true,false,,,,3,Beni,베니,Battlecry: Give another friendly unit +2 Health.,등장: 다른 아군 유닛에게 방어 +2 부여.
 Apostle,A_BUTTER,버터,데미지를 받으면 +1/+1이 된다.,4,3,3,Beastfolk,Endure,true,false,,,,3,Butter,버터,"After taking damage, gain +1/+1.",피해 시 +1/+1.
 Apostle,A_CHOPI,Chopi,On Attack: Gain +1 Attack.,2,2,2,Beastfolk,,true,false,,,,3,Chopi,쵸피,On Attack: Gain +1 Attack.,공격 시 공격 +1.
-Apostle,A_DEHLIA,Dehlia,"Battlecry: If Guin is on your field, gain +1/+1 and draw a card.",2,2,2,Beastfolk,,true,false,,,,3,Dehlia,델리아,"Battlecry: If Guin is on your field, gain +1/+1 and draw a card.",등장: 내 필드에 그윈이 있으면 +1/+1을 얻고 카드 1장 뽑기.
+Apostle,A_DEHLIA,Dehlia,"Battlecry: If Guin, Komi or Butter is on your field, gain +1/+1 and draw a card.",2,2,2,Beastfolk,,true,false,,,,3,Dehlia,델리아,"Battlecry: If Guin, Komi or Butter is on your field, gain +1/+1 and draw a card.",등장: 내 필드에 그윈, 코미, 버터 중 하나가 있으면 +1/+1을 얻고 카드 1장 뽑기.
 Apostle,A_DIANAY,Diana (Yester),"First Strike. Whenever this attacks, give it +2 Attack.",7,7,7,Beastfolk,FirstStrike,true,false,,,,3,Diana(Yester),디아나(왕년),"First Strike. Whenever this attacks, give it +2 Attack.",선빵. 공격 시 공격 +2.
 Apostle,A_DIANA,Diana,"Taunt. Whenever another friendly Beastfolk gains stats, gain +1 Attack.",7,6,8,Beastfolk,Taunt,true,false,,,,3,Diana,디아나,"Taunt. Whenever another friendly Beastfolk gains stats, gain +1 Attack.",도발. 다른 아군 수인 강화 시 공격 +1.
 Apostle,A_EPICA,Epica,"Passive: After you summon a unit, give it +1/+1",3,2,3,Beastfolk,,true,false,,,,3,Epica,에피카,"Passive: After you summon a unit, give it +1/+1",아군 유닛 소환 시 그 유닛 +1/+1.
@@ -12,11 +12,11 @@ Apostle,A_KOMI,Komi,"Turn End: If this didn't attack this turn, gain +1/+1.",3,2
 Apostle,A_LEON,LEON,"Taunt. Whenever you take damage, gain +1 Attack.",4,2,6,Beastfolk,Taunt,true,false,,,,3,Leon,리온,"Taunt. Whenever you take damage, gain +1 Attack.",도발. 피해 시 공격 +1.
 Apostle,A_LUPO,Lupo,"Battlecry: Give another friendly Beastfolk +1/+1. If it's Tig, give it +2/+2 instead. ",3,3,3,Beastfolk,,true,false,,,,3,Lupo,루포,"Battlecry: Give another friendly Beastfolk +1/+1. If it's Tig, give it +2/+2 instead.",등장: 다른 아군 수인 하나에게 +1/+1 부여. 티그라면 대신 +2/+2 부여.
 Apostle,A_MARGO,Margo,Passive: Other friendly Beastfolk have +1 Attack.,4,3,5,Beastfolk,,true,false,,,,3,Margo,마고,Passive: Other friendly Beastfolk have +1 Attack.,다른 아군 수인 공격 +1.
-Apostle,A_MINX,Minx,Battlecry: Give a unit +1/+1,2,2,2,Beastfolk,,true,false,,,,3,Minx,밍스,Battlecry: Give a unit +1/+1,등장: 유닛에게 +1/+1 부여.
-Apostle,A_MOMO,Momo,Battlecry: Summon a 2/2 Shadow Clone of Momo.,3,2,2,Beastfolk,,true,false,,,,3,Momo,모모,Battlecry: Summon a 2/2 Shadow Clone of Momo.,등장: 모모의 2/2 그림자 복제본 1개 소환.
+Apostle,A_MINX,Minx,Battlecry: Give a friendly unit +1/+1.,2,2,2,Beastfolk,,true,false,,,,3,Minx,밍스,Battlecry: Give a friendly unit +1/+1.,등장: 아군 유닛에게 +1/+1 부여.
+Apostle,A_MOMO,Momo,Battlecry: Summon a Momo.,3,2,2,Beastfolk,,true,false,,,,3,Momo,모모,Battlecry: Summon a Momo.,등장: 모모 1개 소환.
 Apostle,A_OUROS,Ouros,Passive: Enemy Units have -1/-1. Friendly Beastfolk have +1/+1,8,7,7,Beastfolk,,true,false,,,,3,Ouros,우로스,Passive: Enemy Units have -1/-1. Friendly Beastfolk have +1/+1,적 유닛 -1/-1. 아군 수인 +1/+1.
 Apostle,A_RAN,Ran,On Attack: Give another random friendly Beastfolk +1/+1,4,4,4,Beastfolk,,true,false,,,,3,Ran,란,On Attack: Give another random friendly Beastfolk +1/+1,공격 시 다른 무작위 아군 수인 하나에게 +1/+1 부여.
-Apostle,A_SHURO,Shuro,"Whenever this unit kills a unit, gain +2/+2. After 3 kills, transform into Ouros",4,3,3,Beastfolk,,true,false,,,,3,Shuro,슈로,"Whenever this unit kills a unit, gain +2/+2. After 3 kills, transform into Ouros",유닛 처치 시 +2/+2. 유닛을 3번 처치하면 우로스로 변신.
+Apostle,A_SHURO,Shuro,"Whenever this unit kills a unit, gain +2/+2. After 3 kills, transform into Ouros and keep those bonuses.",4,3,3,Beastfolk,,true,false,,,,3,Shuro,슈로,"Whenever this unit kills a unit, gain +2/+2. After 3 kills, transform into Ouros and keep those bonuses.",유닛 처치 시 +2/+2. 유닛을 3번 처치하면 우로스로 변신하며, 처치로 얻은 능력치는 유지.
 Apostle,A_SPARROT,Sparrot,"Rush. When you play an Apostle, summon from deck. ",1,1,1,Beastfolk,Rush,true,false,,,,3,Sparrot,스패럿,"Rush. When you play an Apostle, summon from deck.",속공. 사도 사용 시 덱에서 자신 소환.
 Apostle,A_TIG,Tig,Double Attack. On Attack: Gain +1/+1,5,4,5,Beastfolk,DoubleAttack,true,false,,,,3,Tig,티그,Double Attack. On Attack: Gain +1/+1,2회 공격. 공격 시 +1/+1.
 Apostle,A_YUMIMI,Yumimi,Battlecry: Deal 2 damage to the enemy player.,2,2,2,Beastfolk,,true,false,,,,3,Yumimi,유미미,Battlecry: Deal 2 damage to the enemy player.,등장: 적 영웅에게 피해 2.
@@ -38,7 +38,7 @@ Apostle,A_ARUKO,Aruko,Battlecry: Dance Battle (All units attack a random unit),6
 Apostle,A_AYLA,Ayla,Deathrattle: Deal Damage Equal to Damage Taken,3,1,1,Sprite,,true,false,,,,3,Ayla,아일라,Deathrattle: Deal Damage Equal to Damage Taken,퇴장: 받은 피해만큼 피해.
 Apostle,A_BIGWOOD,Bigwood,"Taunt, Endure.",7,4,10,Elemental,Taunt;Endure,true,false,,,,3,Bigwood,빅우드,"Taunt, Endure.",도발. 참기.
 Apostle,A_BLANCHE,Blanche,Battlecry: Deal damage to a unit equal to its Attack.,4,3,4,Elemental,,true,false,,,,3,Blanche,블랑셰,Battlecry: Deal damage to a unit equal to its Attack.,등장: 유닛에게 그 유닛의 공격력만큼 피해.
-Apostle,A_CAESAR,Caesar,Battlecry: Destroy a unit.,6,4,4,Elemental,,true,false,,,,3,Caesar,시저,Battlecry: Destroy a unit.,등장: 유닛 하나를 파괴.
+Apostle,A_CAESAR,Caesar,Battlecry: Destroy an enemy unit.,6,4,4,Elemental,,true,false,,,,3,Caesar,시저,Battlecry: Destroy an enemy unit.,등장: 적 유닛 하나를 파괴.
 Apostle,A_GAVIA,Gavia,On Damage Taken: Deal 1 damage to all enemy units.,5,3,6,Elemental,,true,false,,,,3,Gavia,가비아,On Damage Taken: Deal 1 damage to all enemy units.,피해 시 모든 적 유닛에게 피해 1.
 Apostle,A_IFRIT,Ifrit,Deathrattle: Equip Sword of Ifrit to Random Ally Minion,4,2,2,Elemental,,true,false,,,,3,Ifrit,이프리트,Deathrattle: Equip Sword of Ifrit to Random Ally Minion,퇴장: 무작위 아군 유닛에게 이프리트의 검을 장착.
 Apostle,A_INKLE,Inkle,Battlecry: Create a copy of all spells in hand.,4,3,5,Elemental,,true,false,,,,3,Inkle,잉클,Battlecry: Create a copy of all spells in hand.,등장: 패의 모든 마법의 복사본 생성.

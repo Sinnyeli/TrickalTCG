@@ -153,15 +153,19 @@ public sealed class BattleSandbox : IDisposable
     }
 
     /// <summary>Loads a real card asset from the project by card ID (for example "A_MARGO").</summary>
-    public static MonsterData LoadMonster(string cardID)
+    public static MonsterData LoadMonster(string cardID) => LoadCard<MonsterData>(cardID);
+
+    /// <summary>Loads any real card asset (monster, spell, artifact) by card ID.</summary>
+    public static T LoadCard<T>(string cardID)
+        where T : CardData
     {
-        foreach (string guid in AssetDatabase.FindAssets("t:MonsterData"))
+        foreach (string guid in AssetDatabase.FindAssets("t:" + typeof(T).Name))
         {
-            var data = AssetDatabase.LoadAssetAtPath<MonsterData>(AssetDatabase.GUIDToAssetPath(guid));
+            var data = AssetDatabase.LoadAssetAtPath<T>(AssetDatabase.GUIDToAssetPath(guid));
             if (data != null && data.CardID == cardID)
                 return data;
         }
-        throw new BattleScenarioFailure($"No MonsterData asset has the card ID {cardID}.");
+        throw new BattleScenarioFailure($"No {typeof(T).Name} asset has the card ID {cardID}.");
     }
 
     // =========================================

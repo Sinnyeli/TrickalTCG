@@ -71,6 +71,7 @@ on-screen notice, which needs the battle UI.
 | RULE-05 | A played commander that is bounced goes to the normal hand | `PlayedCommanderReturnsToNormalHand` |
 | RULE-06 | A played commander that dies stays dead | `PlayedCommanderDiesNormally` |
 | RULE-07 | 2회 공격 (DoubleAttack): two attacks per turn, reset next turn | `DoubleAttackTwicePerTurn` |
+| RULE-08 | A skipped turn passes straight back to the other side, once | `SkippedTurnPassesBack` |
 
 ## Effect modules
 
@@ -107,6 +108,10 @@ Real card assets loaded from the project (by card ID).
 | CARD-11 | 티그 `A_TIG` | `TigAttacksTwice` |
 | CARD-12 | 가비아 `A_GAVIA`, 니콜 `A_NICOLE` | `GaviaAndNicoleHitAllEnemies` |
 | CARD-13 | 유미미 `A_YUMIMI`, 스카프곤 `M_SCARFGON` | `YumimiAndScarfgonMatchText` |
+| CARD-14 | 슈로 `A_SHURO` | `ShuroKeepsKillBonuses` |
+| CARD-15 | 모모 `A_MOMO` | `MomoSummonsOnlyOne` |
+| CARD-16 | 리코타 `A_RICOTA`, 나이아 `A_NAIA` | `RicotaAndNaia` |
+| CARD-17 | 레비 `A_LEVI`, 레비의 졸업식 `S_LEVI_GRADUATION` | `LeviGraduationSkipsTurn` |
 
 ## Open questions
 

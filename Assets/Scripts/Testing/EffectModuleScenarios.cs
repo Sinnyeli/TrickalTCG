@@ -477,5 +477,89 @@ public static partial class BattleScenarios
         BattleSandbox.ExpectEqual(EffectTargetType.AnyTarget, scarfgon.TargetType, "Scarfgon target");
         BattleSandbox.ExpectEqual(1, (int)BattleSandbox.GetField(scarfgon, "amount"), "Scarfgon damage");
     }
+    [BattleScenario("RULE-08", "Skipped turn: the turn passes straight back, and only once")]
+    public static void SkippedTurnPassesBack(BattleSandbox s)
+    {
+        s.Turns.SkipNextTurn(Foe);
+        BattleSandbox.Expect(s.EndTurn(Me), "Ending the turn was refused.");
+        BattleSandbox.ExpectEqual(Me, s.Turns.CurrentSide, "side after the opponent's turn was skipped");
+        BattleSandbox.ExpectEqual(2, s.Turns.TurnNumber, "turn number after a full (skipped) round");
+
+        BattleSandbox.Expect(s.EndTurn(Me), "Ending the extra turn was refused.");
+        BattleSandbox.ExpectEqual(Foe, s.Turns.CurrentSide, "side once the skip was used up");
+    }
+
+    [BattleScenario("CARD-14", "슈로: +2/+2 per kill; the 3rd kill turns it into Ouros and the bonuses stay")]
+    public static void ShuroKeepsKillBonuses(BattleSandbox s)
+    {
+        s.EnableTriggers();
+        MonsterData shuroData = BattleSandbox.LoadMonster("A_SHURO");
+        MonsterData ourosData = BattleSandbox.LoadMonster("A_OUROS");
+        RuntimeCard shuro = s.Summon(shuroData, Me);
+
+        for (int i = 0; i < 2; i++)
+            RuntimeCard.PublishTrigger(CardTriggerType.UnitKilled, shuro, s.Summon(1, 1, Foe));
+        BattleSandbox.ExpectEqual(shuroData.attack + 4, shuro.GetAttack(), "Shuro's Attack after 2 kills");
+        BattleSandbox.ExpectEqual(shuroData.health + 4, shuro.GetMaxHealth(), "Shuro's Health after 2 kills");
+
+        RuntimeCard.PublishTrigger(CardTriggerType.UnitKilled, shuro, s.Summon(1, 1, Foe));
+        BattleSandbox.ExpectEqual("A_OUROS", shuro.Data.CardID, "card after the 3rd kill");
+
+        // Ouros is Beastfolk, so its own "allied Beastfolk +1/+1" aura also counts.
+        s.RefreshPassives();
+        int aura = ourosData.HasRace(CardRace.Beastfolk) ? 1 : 0;
+        BattleSandbox.ExpectEqual(ourosData.attack + 6 + aura, shuro.GetAttack(), "Ouros Attack (3 kills kept)");
+        BattleSandbox.ExpectEqual(ourosData.health + 6 + aura, shuro.GetMaxHealth(), "Ouros Health (3 kills kept)");
+    }
+
+    [BattleScenario("CARD-15", "모모: summons exactly one Momo (summoned units do not run their own 등장)")]
+    public static void MomoSummonsOnlyOne(BattleSandbox s)
+    {
+        s.BeginTurn(Foe, 10);
+        MonsterData momoData = BattleSandbox.LoadMonster("A_MOMO");
+        RuntimeCard momo = s.GiveToHand(momoData, Foe);
+
+        BattleSandbox.Expect(s.Play(momo), "Momo could not be played.");
+        BattleSandbox.ExpectEqual(2, s.Game.GetBattlefield(Foe).Minions.Count, "units on the field");
+        foreach (RuntimeCard unit in s.Game.GetBattlefield(Foe).Minions)
+            BattleSandbox.ExpectEqual("A_MOMO", unit.Data.CardID, "summoned unit");
+    }
+
+    [BattleScenario("CARD-16", "리코타·나이아: bread at turn end; Naia can return any unit")]
+    public static void RicotaAndNaia(BattleSandbox s)
+    {
+        s.Summon(BattleSandbox.LoadMonster("A_RICOTA"), Me);
+        s.Game.EffectManager.TriggerTurnEnd(Me);
+        BattleSandbox.ExpectEqual(1, s.HandCount(Me, "S_BREAD"), "breads after one turn end");
+
+        RuntimeCard naia = s.Summon(BattleSandbox.LoadMonster("A_NAIA"), Me);
+        CardEffect bounce = ((MonsterData)naia.Data).Battlecry;
+        BattleSandbox.Expect(bounce.CanTarget(naia, s.Summon(1, 1, Foe)), "Naia cannot target an enemy unit.");
+        BattleSandbox.Expect(bounce.CanTarget(naia, s.Summon(1, 1, Me)), "Naia cannot target a friendly unit.");
+    }
+
+    [BattleScenario("CARD-17", "레비: graduating creates 레비의 졸업식, which skips the opponent's next turn")]
+    public static void LeviGraduationSkipsTurn(BattleSandbox s)
+    {
+        s.EnableTriggers();
+        RuntimeCard levi = s.Summon(BattleSandbox.LoadMonster("A_LEVI"), Me);
+        RuntimeCard spell = s.Card(s.CardData<SpellData>("Test spell"), Me);
+        for (int i = 0; i < 5; i++)
+            RuntimeCard.PublishTrigger(CardTriggerType.SpellCast, spell, spell);
+
+        BattleSandbox.ExpectEqual("A_LEVI_2", levi.Data.CardID, "Levi after 5 spells");
+        BattleSandbox.ExpectEqual(1, s.HandCount(Me, "S_LEVI_GRADUATION"), "레비의 졸업식 in hand");
+
+        var ceremonyData = BattleSandbox.LoadCard<SpellData>("S_LEVI_GRADUATION");
+        BattleSandbox.ExpectEqual(5, ceremonyData.manaCost, "레비의 졸업식 cost");
+        RuntimeCard ceremony = null;
+        foreach (RuntimeCard card in s.Game.GetHandManager(Me).Hand)
+            if (card.Data.CardID == "S_LEVI_GRADUATION")
+                ceremony = card;
+
+        BattleSandbox.Expect(s.Play(ceremony), "레비의 졸업식 could not be cast.");
+        BattleSandbox.Expect(s.EndTurn(Me), "Ending the turn was refused.");
+        BattleSandbox.ExpectEqual(Me, s.Turns.CurrentSide, "side after casting 레비의 졸업식");
+    }
 }
 #endif

@@ -12,6 +12,37 @@ public class TurnManager : MonoBehaviour
     private float remainingTurnSeconds;
     private bool timerRunning;
     private bool endingTurn;
+
+    // Turns to skip per side (for example "레비의 졸업식": skip the opponent's next turn).
+    private int playerSkippedTurns;
+    private int opponentSkippedTurns;
+
+    /// <summary>The next turn of <paramref name="side"/> is skipped: the other side plays again instead.</summary>
+    public void SkipNextTurn(PlayerSide side)
+    {
+        if (side == PlayerSide.Player)
+            playerSkippedTurns++;
+        else
+            opponentSkippedTurns++;
+    }
+
+    public int SkippedTurns(PlayerSide side) =>
+        side == PlayerSide.Player ? playerSkippedTurns : opponentSkippedTurns;
+
+    private bool ConsumeSkippedTurn(PlayerSide side)
+    {
+        if (side == PlayerSide.Player && playerSkippedTurns > 0)
+        {
+            playerSkippedTurns--;
+            return true;
+        }
+        if (side == PlayerSide.Opponent && opponentSkippedTurns > 0)
+        {
+            opponentSkippedTurns--;
+            return true;
+        }
+        return false;
+    }
     public float RemainingTurnSeconds => remainingTurnSeconds;
     public float TurnDurationSeconds => turnDurationSeconds;
     public bool CanPlayerEndTurn =>
@@ -177,15 +208,23 @@ public class TurnManager : MonoBehaviour
             if (GameManager.Instance.IsGameOver)
                 return;
 
-            if (currentSide == PlayerSide.Player)
+            PlayerSide ending = currentSide;
+            PlayerSide next =
+                ending == PlayerSide.Player ? PlayerSide.Opponent : PlayerSide.Player;
+
+            // A skipped turn passes straight back to the side that just ended its turn.
+            if (ConsumeSkippedTurn(next))
             {
-                currentSide = PlayerSide.Opponent;
+                Debug.Log($"{next}'s turn is skipped.");
+                next = ending;
             }
-            else
-            {
-                currentSide = PlayerSide.Player;
+
+            // The turn number advances once per round: whenever the Opponent's turn ends,
+            // or the Player's turn starts again after the Opponent's was skipped.
+            if (ending == PlayerSide.Opponent || next == PlayerSide.Player)
                 turnNumber++;
-            }
+
+            currentSide = next;
         }
         finally
         {

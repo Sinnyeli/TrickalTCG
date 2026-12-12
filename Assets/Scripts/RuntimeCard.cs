@@ -75,6 +75,34 @@ public class RuntimeCard
 
     public void ProtectUntilTurnEnd() => immuneUntilTurnEnd = true;
 
+    /// <summary>Units summoned by an effect are not "played": their own 등장 (Battlecry) does not run.</summary>
+    public void SuppressBattlecryForSummon() => SuppressSummonBattlecry = true;
+
+    public void AllowBattlecry() => SuppressSummonBattlecry = false;
+
+    /// <summary>Total of the permanent stat changes this unit gave itself (not auras, not other cards' buffs).</summary>
+    public Vector2Int SelfGrantedStats()
+    {
+        int attack = 0,
+            health = 0;
+        foreach (RuntimeModifier modifier in modifiers)
+            if (modifier.Source == this && !modifier.IsPassive && !timedModifiers.ContainsKey(modifier))
+            {
+                attack += modifier.AttackBonus;
+                health += modifier.HealthBonus;
+            }
+        return new Vector2Int(attack, health);
+    }
+
+    /// <summary>Re-applies carried-over stats after a transform without firing stat-gain triggers.</summary>
+    public void CarryOverStats(Vector2Int stats)
+    {
+        if (stats == Vector2Int.zero)
+            return;
+        modifiers.Add(new RuntimeModifier(stats.x, stats.y, true, this));
+        RecalculateCurrentHealth();
+    }
+
     public void SkipNextAttackTurn() => skippedAttackTurns = 1;
 
     public void PrepareFusion(List<RuntimeCard> inheritedArtifacts, int attack, int health)

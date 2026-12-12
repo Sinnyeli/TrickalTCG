@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardID: A_SHURO
   cardName: Shuro
-  description: 'Whenever this unit kills a unit, gain +2/+2. After 3 kills, transform
-    into Ouros'
+  description: 'Whenever this unit kills a unit, gain +2/+2. After 3 kills, transform into Ouros and keep those bonuses.'
   manaCost: 4
   artwork: {fileID: 21300000, guid: 2ed0fda044e829cfb9bbd6a3f0162f9e, type: 3}
   onDrawEffects: []
