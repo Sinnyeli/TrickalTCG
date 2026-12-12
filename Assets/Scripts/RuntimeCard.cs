@@ -203,10 +203,6 @@ public class RuntimeCard
     // ordinary monster: it dies normally, and anything that returns it sends it to the normal hand.
     public void ReleaseCommander() => IsCommander = false;
 
-    // A commander is only special while it waits in the commander hand. Once played it is an
-    // ordinary monster: it dies normally, and anything that returns it sends it to the normal hand.
-    public void ReleaseCommander() => IsCommander = false;
-
     public CardZone Zone { get; private set; }
 
     private bool frozen;
