@@ -53,23 +53,28 @@ public class UIManager : MonoBehaviour
             endTurnButton.interactable = turnManager.CanPlayerEndTurn;
 
         // Turn
-        turnText.text = $"Turn {turnManager.TurnNumber}";
+        bool korean = LocalizationManager.IsKorean;
+        turnText.text = korean ? $"{turnManager.TurnNumber}턴" : $"Turn {turnManager.TurnNumber}";
 
         currentTurnText.text =
-            $"{turnManager.CurrentSide} Turn\n{Mathf.CeilToInt(turnManager.RemainingTurnSeconds)}s";
+            korean
+                ? $"{(turnManager.CurrentSide == PlayerSide.Player ? "내" : "상대")} 턴\n{Mathf.CeilToInt(turnManager.RemainingTurnSeconds)}초"
+                : $"{turnManager.CurrentSide} Turn\n{Mathf.CeilToInt(turnManager.RemainingTurnSeconds)}s";
 
         // Player
-        playerDeckText.text = $"Deck: {gameManager.GetDeck(PlayerSide.Player).GetDeckCount()}";
+        playerDeckText.text = (korean ? "덱: " : "Deck: ") + $"{gameManager.GetDeck(PlayerSide.Player).GetDeckCount()}";
 
         playerManaText.text =
-            $"Mana: {turnManager.GetMana(PlayerSide.Player)} / "
+            (korean ? "마나: " : "Mana: ")
+            + $"{turnManager.GetMana(PlayerSide.Player)} / "
             + $"{turnManager.GetMaxMana(PlayerSide.Player)}";
 
         // Opponent
-        opponentDeckText.text = $"Deck: {gameManager.GetDeck(PlayerSide.Opponent).GetDeckCount()}";
+        opponentDeckText.text = (korean ? "덱: " : "Deck: ") + $"{gameManager.GetDeck(PlayerSide.Opponent).GetDeckCount()}";
 
         opponentManaText.text =
-            $"Mana: {turnManager.GetMana(PlayerSide.Opponent)} / "
+            (korean ? "마나: " : "Mana: ")
+            + $"{turnManager.GetMana(PlayerSide.Opponent)} / "
             + $"{turnManager.GetMaxMana(PlayerSide.Opponent)}";
     }
 }

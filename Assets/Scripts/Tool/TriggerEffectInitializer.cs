@@ -167,9 +167,6 @@ public static class TriggerEffectInitializer
             cards.Add(levi);
         }
         var upgraded = FindApostle(cards, "A_LEVI_2");
-        // Migrate the earlier generated form in place to preserve its GUID and references.
-        if (upgraded == null)
-            upgraded = FindApostle(cards, "A_LEVI_UPGRADED");
         if (upgraded == null)
         {
             upgraded = Make<MonsterData>("A_LEVI_2");

@@ -29,6 +29,11 @@ public class TriggeredEffect : CardEffect
     [SerializeField]
     private bool actorMustBeSelf;
 
+    [Tooltip("ON: conditions check the Match Role card, but TriggerCard effects hit the other card " +
+        "(e.g. match the defender = Self, then damage the attacker).")]
+    [SerializeField]
+    private bool targetOtherRole;
+
     [SerializeField, Min(1)]
     private int requiredOccurrences = 1;
 
@@ -44,12 +49,15 @@ public class TriggeredEffect : CardEffect
         RuntimeCard source,
         RuntimeCard actor,
         RuntimeCard subject,
-        RuntimeModifier snapshot
+        RuntimeModifier snapshot,
+        bool fromArtifact = false
     )
     {
         if (actorMustBeSelf && actor != source)
             return;
-        ResolveTrigger(source, matchRole == EventRole.Actor ? actor : subject, snapshot);
+        RuntimeCard matched = matchRole == EventRole.Actor ? actor : subject;
+        RuntimeCard other = matchRole == EventRole.Actor ? subject : actor;
+        ResolveTrigger(source, matched, snapshot, fromArtifact, targetOtherRole ? other : null);
     }
 
     public CardTriggerType TriggerType => triggerType;
@@ -69,13 +77,21 @@ public class TriggeredEffect : CardEffect
     // TRIGGER
     // =========================================================
 
+    /// <param name="fromArtifact">An equipped artifact's ability: works even if the wearer is silenced.</param>
+    /// <param name="targetOverride">The card TriggerCard effects hit, when it differs from the matched card.</param>
     public void ResolveTrigger(
         RuntimeCard source,
         RuntimeCard triggerCard,
-        RuntimeModifier modifier = null
+        RuntimeModifier modifier = null,
+        bool fromArtifact = false,
+        RuntimeCard targetOverride = null
     )
     {
-        if (source == null || source.IsSilenced || resolvingSources.Contains(source))
+        if (
+            source == null
+            || (source.IsSilenced && !fromArtifact)
+            || resolvingSources.Contains(source)
+        )
             return;
 
         // =====================================================
@@ -124,17 +140,18 @@ public class TriggeredEffect : CardEffect
 
                 if (effect.TargetType == EffectTargetType.TriggerCard)
                 {
-                    if (triggerCard == null)
+                    RuntimeCard hit = targetOverride ?? triggerCard;
+                    if (hit == null)
                         continue;
 
                     // Make sure the trigger card also passes
                     // the effect's normal target filter.
-                    if (!effect.MatchesTargetFilter(triggerCard))
+                    if (!effect.MatchesTargetFilter(hit))
                     {
                         continue;
                     }
 
-                    List<RuntimeCard> triggerTargets = new List<RuntimeCard> { triggerCard };
+                    List<RuntimeCard> triggerTargets = new List<RuntimeCard> { hit };
 
                     if (effect is GainDefeatedStatsEffect gain)
                         gain.ResolveSnapshot(source, modifier);

@@ -1,6 +1,6 @@
 # 몬스터 효과 분해 · 모듈 가이드
 
-몬스터 155장의 효과를 **슬롯 → 트리거 → 조건 → 대상 → 동작(수치)** 단위로 나누고, 공통 모듈을 조립해 배치한 기록입니다.
+몬스터 154장의 효과를 **슬롯 → 트리거 → 조건 → 대상 → 동작(수치)** 단위로 나누고, 공통 모듈을 조립해 배치한 기록입니다.
 
 - 카드별 분해표: [`MonsterEffectBreakdown.csv`](MonsterEffectBreakdown.csv). 효과 하나가 한 줄이고, 효과가 여러 개인 카드는 여러 줄입니다. 원래 이름과 한국어 텍스트를 씁니다.
 - 자동 테스트: `Assets/Scripts/Testing/EffectModuleScenarios.cs` (MOD-xx, CARD-xx). 실행 방법은 [`../TestTracker.md`](../TestTracker.md)에 있습니다.
@@ -9,16 +9,16 @@
 
 | 상태 | 카드 수 |
 | --- | --- |
-| 모듈 조립 | 83 |
-| 고유 모듈 사용 | 32 |
-| 바닐라(키워드만) | 36 |
+| 모듈 조립 | 84 |
+| 고유 모듈 사용 | 31 |
+| 바닐라(키워드만) | 35 |
 | 전용 코드 | 4 |
 
 - **모듈 조립**: 범용 모듈만으로 만든 카드입니다.
 - **고유 모듈 사용**: 그 카드 전용 클래스가 하나 이상 남아 있습니다(아래 목록 참고).
 - **바닐라**: 키워드만 있는 카드입니다.
 - **전용 코드**: 효과가 카드 에셋이 아닌 게임 코드에 있습니다(스패럿, 쥬비 덱 매수, M.E.O.W. 등).
-- **확인 필요**: 8장은 카드 텍스트와 구현이 다릅니다. 효과를 바꾸지 않고 표시만 했습니다.
+- **확인 필요**: 0장은 카드 텍스트와 구현이 다릅니다. 효과를 바꾸지 않고 표시만 했습니다.
 - **이번에 수정**: 텍스트에 맞춰 효과를 고치거나 새로 구현한 카드입니다(아래 목록).
 
 ## CSV 열
@@ -73,10 +73,13 @@
 | --- | --- |
 | 능력치 | `BuffEffect`, `TimedModifierEffect`(N턴), `SetBaseStatsEffect`, `StatOperationEffect`(교환·2배·절반·복사), `ConditionalStatEffect`(피해 상태면 공격 +N 등 상시 계산), ★ `AuraEffect` |
 | 피해·회복 | `DamageEffect`, ★ `DynamicDamageEffect`(피해량 = 대상 공격력, 자신이 받은 피해 등), `HealEffect`, `FullHealEffect` |
-| 상태 | `GrantKeywordEffect`, `SilenceEffect`, `FreezeEffect`, `DestroyEffect`, `BounceEffect`, `TransformEffect` |
+| 상태 | `GrantKeywordEffect`, `SilenceEffect`, `FreezeEffect`, `DestroyEffect`, `BounceEffect`, `TransformEffect`(★ Keep Self Buffs: 스스로 얻은 능력치를 새 형태로 넘김) |
 | 카드 | `DrawCardEffect`(맨 위/조건/특정 카드), `CreateCardsEffect`, `CreateRandomCardEffect`, `AddCardToDeckEffect`, `CopyCardEffect`, ★ `CopyLastSpellEffect` |
 | 소환·장비 | `SummonEffect`, `SummonFromDeckEffect`, `EquipArtifactEffect` |
 | 자원 | `IncreaseMaxManaEffect`, `RestoreManaEffect`, `CostModifierEffect`, `PermanentSpellDiscountEffect` |
+| 턴 | ★ `SkipTurnEffect`(상대 또는 내 다음 턴 건너뛰기) |
+
+`SummonEffect`로 소환된 유닛은 "낸" 것이 아니므로 자기 등장 효과를 실행하지 않습니다.
 
 ★ `AuraEffect`는 상시 슬롯 전용입니다. 필드가 바뀔 때마다 다시 계산되므로 중첩되지 않습니다. `Side`로 아군 필드, 적 필드, 양쪽 중 하나를 고릅니다.
 
@@ -153,15 +156,23 @@ passive = TriggeredEffect (능력치를 얻을 때)
 
 | 이름 | ID | 수정 내용 | 테스트 |
 | --- | --- | --- | --- |
+| 시저 | `A_CAESAR` | 텍스트를 구현에 맞춤 (적 유닛만). | - |
+| 델리아 | `A_DEHLIA` | 텍스트를 구현에 맞춤 (그윈·코미·버터 중 하나). | - |
 | 가비아 | `A_GAVIA` | 텍스트대로 모든 적 유닛에게 피해 1. | CARD-12 |
+| 레비 | `A_LEVI` | 졸업 보상을 「레비의 졸업식」(5코스트 마법, 상대의 다음 턴 건너뛰기) 생성으로 교체. 마법 비용 -1 보상은 제거. | CARD-17 |
+| 밍스 | `A_MINX` | 텍스트를 구현에 맞춤 (아군 유닛). | - |
+| 모모 | `A_MOMO` | 원본 모모 1개 소환. 소환된 유닛이 자기 등장 효과를 다시 실행해 모모가 계속 늘어나던 문제를 고침(모든 소환 효과에 적용). | CARD-15 |
+| 나이아 | `A_NAIA` | 대상을 모든 유닛으로 (아군·적 모두). | CARD-16 |
 | 니콜 | `A_NICOLE` | 텍스트대로 모든 적 유닛에게 피해 1. | CARD-12 |
+| 리코타 | `A_RICOTA` | 턴 종료 시 빵 생성 (적 유닛 사망 트리거 제거). | CARD-16 |
+| 슈로 | `A_SHURO` | 처치 시 +2/+2. 3번째 처치에 우로스로 변신하며 처치로 얻은 능력치 유지. | CARD-14 |
 | 티그 | `A_TIG` | 2회 공격 키워드(DoubleAttack) 새로 구현. | CARD-11 |
 | 유미미 | `A_YUMIMI` | 텍스트대로 적 영웅에게 피해 2. | CARD-13 |
 | 스카프곤 | `M_SCARFGON` | 텍스트대로 대상에게 피해 1. | CARD-13 |
 
 **2회 공격**은 새 키워드 `DoubleAttack`입니다. 한 턴에 두 번 공격할 수 있고, 다음 턴에 다시 두 번으로 초기화됩니다. 아티팩트나 `GrantKeywordEffect`로 다른 몬스터에게도 줄 수 있습니다. CSV로 가져올 때 Keywords 열에 `DoubleAttack`이라고 쓰면 됩니다.
 
-## 고유 모듈이 남은 카드 (32장)
+## 고유 모듈이 남은 카드 (31장)
 
 그 카드만의 규칙이라 범용 모듈로 아직 옮기지 않은 것들입니다. 오른쪽 열은 같은 종류의 카드가 늘어나면 만들 범용 모듈 후보입니다.
 
@@ -193,7 +204,6 @@ passive = TriggeredEffect (능력치를 얻을 때)
 | 루드 | `A_RUDD` | `RuddStatGainEffect` | 능력치 획득 시 추가 +1/+1 | 능력치 획득 트리거 + 추가 강화 |
 | 셰이디 | `A_SHAYDI` | `GhostBoardStatsEffect` | 필드 전체 능력치 재설정 (교환/최저/최저~최고 무작위) | 능력치 연산 모듈(StatOperation) 확장 |
 | 셰이디 (역전) | `A_SHAYDIT` | `GhostBoardStatsEffect` | 필드 전체 능력치 재설정 (교환/최저/최저~최고 무작위) | 능력치 연산 모듈(StatOperation) 확장 |
-| 슈로 | `A_SHURO` | `GainDefeatedStatsEffect` | 처치한 유닛의 능력치를 얻음 | 고유 동작으로 유지 |
 | 스피키 | `A_SPEAKI` | `GhostCopyStatsEffect` | 다른 유닛의 공격력·체력 복사 | 능력치 연산 모듈(CopyTarget) |
 | 실피르 | `A_SYLPHYR` | `SylphyrFixedStatsEffect` | 공격력·최대 체력 3 고정 | 고유 동작으로 유지 |
 | 타이다 | `A_TAIDA` | `TaidaRestEffect` | 공격 후 다음 턴 공격 불가 | 상태 부여 모듈(공격 불가) |
@@ -202,18 +212,7 @@ passive = TriggeredEffect (능력치를 얻을 때)
 
 ## 확인 필요
 
-어느 쪽이 맞는지 정해 주시면 텍스트나 효과 중 하나를 맞추겠습니다.
-
-| 이름 | ID | 차이 |
-| --- | --- | --- |
-| 시저 | `A_CAESAR` | 텍스트는 "유닛 하나", 구현 대상은 적 유닛만. |
-| 델리아 | `A_DEHLIA` | 텍스트는 "그윈이 있으면", 구현 조건은 코미·버터·그윈 중 하나. |
-| Levi (Upgraded) | `A_LEVI_UPGRADED` | 이름·텍스트 없음. 사용 여부 확인 필요. |
-| 밍스 | `A_MINX` | 텍스트는 "유닛에게", 구현 대상은 아군 유닛만. |
-| 모모 | `A_MOMO` | 텍스트는 "2/2 그림자 복제본", 구현은 모모 원본 소환(능력치 변경 없음). |
-| 나이아 | `A_NAIA` | 텍스트는 "유닛 하나", 구현 대상은 아군 유닛만. |
-| 리코타 | `A_RICOTA` | 텍스트는 "턴 종료: 빵 생성", 구현은 "적 유닛이 죽을 때 빵 생성". |
-| 슈로 | `A_SHURO` | 처치 3회 변신을 유지하고 텍스트를 맞춤. "+2/+2"는 구현이 "처치한 유닛의 능력치 획득"이라 확인 필요. |
+현재 텍스트와 구현이 다른 카드는 없습니다.
 
 ## 주의
 

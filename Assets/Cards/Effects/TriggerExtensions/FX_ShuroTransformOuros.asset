@@ -18,3 +18,4 @@ MonoBehaviour:
   cardType: 0
   specificCard: {fileID: 0}
   transformInto: {fileID: 11400000, guid: 7b39a9c88a093456186fe39a117c9f10, type: 2}
+  keepSelfBuffs: 1

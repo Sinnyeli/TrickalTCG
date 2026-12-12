@@ -20,7 +20,7 @@ public class CombatFailureUI : MonoBehaviour
     public static string Message(string reason)
     {
         var localization = LocalizationManager.Instance;
-        bool korean = localization != null && localization.CurrentLanguage == GameLanguage.Korean;
+        bool korean = LocalizationManager.IsKorean;
         string fallback;
         switch (reason)
         {

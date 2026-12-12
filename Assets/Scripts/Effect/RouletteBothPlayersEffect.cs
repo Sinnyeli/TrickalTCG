@@ -51,7 +51,7 @@ public class RouletteBothPlayersEffect : CardEffect
                 var card = deck.DrawRandomMatchingCard(c =>
                     c != null && !c.IsCommander && c.Data is MinionData data && data.health > 0
                 );
-                if (card != null && !field.PlayCard(card))
+                if (card != null && !field.SummonCard(card))
                     deck.ReturnDrawnCardToDeck(card);
             }
             else

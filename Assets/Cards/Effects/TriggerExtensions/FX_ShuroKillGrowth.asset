@@ -20,7 +20,7 @@ MonoBehaviour:
   triggerType: 5
   conditions: []
   effects:
-  - {fileID: 11400000, guid: 06a6565389602384f82fd57f35ce459d, type: 2}
+  - {fileID: 11400000, guid: bec634c93b224f2a8f66e392bb801b34, type: 2}
   matchRole: 0
   actorMustBeSelf: 1
   requiredOccurrences: 1

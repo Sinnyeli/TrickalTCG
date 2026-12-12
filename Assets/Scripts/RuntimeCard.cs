@@ -75,6 +75,117 @@ public class RuntimeCard
 
     public void ProtectUntilTurnEnd() => immuneUntilTurnEnd = true;
 
+    // =========================================
+    // ARTIFACT ABILITIES
+    // =========================================
+
+    /// <summary>Total amount of a rule from every equipped artifact (0 = the wearer does not have it).</summary>
+    public int ArtifactRuleAmount(ArtifactRule rule)
+    {
+        int total = 0;
+        foreach (RuntimeCard artifact in equippedArtifacts)
+            if (artifact != null && artifact.Data is ArtifactData data)
+                total += data.RuleAmount(rule);
+        return total;
+    }
+
+    /// <summary>상시 abilities of the equipped artifacts (triggers, auras, conditional stats).</summary>
+    public IEnumerable<CardEffect> ArtifactPassives
+    {
+        get
+        {
+            foreach (RuntimeCard artifact in new List<RuntimeCard>(equippedArtifacts))
+                if (artifact != null && artifact.Data is ArtifactData data)
+                    foreach (CardEffect effect in data.WearerPassives)
+                        yield return effect;
+        }
+    }
+
+    /// <summary>Breaks the first equipped artifact that has the rule. True if one was found.</summary>
+    public bool ConsumeArtifactRule(ArtifactRule rule)
+    {
+        foreach (RuntimeCard artifact in new List<RuntimeCard>(equippedArtifacts))
+            if (artifact != null && artifact.Data is ArtifactData data && data.RuleAmount(rule) > 0)
+                return BreakArtifact(artifact);
+        return false;
+    }
+
+    /// <summary>Removes an equipped artifact (it goes to the Graveyard) and refreshes auras and views.</summary>
+    public bool BreakArtifact(RuntimeCard artifact)
+    {
+        if (!UnequipArtifact(artifact))
+            return false;
+        GameManager.Instance?.GetDeck(artifact.Owner)?.Discard(artifact);
+        var field = GameManager.Instance?.GetBattlefield(Owner);
+        if (field != null && Zone == CardZone.Field)
+        {
+            field.RefreshPassives();
+            field.RefreshArtifactEffects();
+            field.RefreshMinionView(this);
+        }
+        return true;
+    }
+
+    /// <summary>Bonus to damage this unit's effects deal (artifact rules). Combat damage does not use it.</summary>
+    public int EffectDamageBonus(PlayerSide targetSide, bool targetIsHero)
+    {
+        if (equippedArtifacts.Count == 0)
+            return 0;
+        int bonus = ArtifactRuleAmount(ArtifactRule.EffectDamageBonus);
+        if (targetSide != Owner)
+        {
+            bonus += ArtifactRuleAmount(ArtifactRule.EffectDamageBonusVsEnemies);
+            if (targetIsHero)
+                bonus += ArtifactRuleAmount(ArtifactRule.HeroEffectDamageBonus);
+        }
+        return bonus;
+    }
+
+    private bool tookDamageThisTurn;
+    private bool firstDamageReducedThisTurn;
+
+    /// <summary>True if this unit took damage since the start of its owner's current turn.</summary>
+    public bool TookDamageThisTurn => tookDamageThisTurn;
+
+    /// <summary>Doubles maximum and current Health (current keeps the same proportion of damage).</summary>
+    public void DoubleHealth(RuntimeCard source)
+    {
+        int max = GetMaxHealth();
+        if (max <= 0)
+            return;
+        modifiers.Add(new RuntimeModifier(0, max, true, source));
+        damageTaken *= 2;
+        RecalculateCurrentHealth();
+    }
+
+    /// <summary>Units summoned by an effect are not "played": their own 등장 (Battlecry) does not run.</summary>
+    public void SuppressBattlecryForSummon() => SuppressSummonBattlecry = true;
+
+    public void AllowBattlecry() => SuppressSummonBattlecry = false;
+
+    /// <summary>Total of the permanent stat changes this unit gave itself (not auras, not other cards' buffs).</summary>
+    public Vector2Int SelfGrantedStats()
+    {
+        int attack = 0,
+            health = 0;
+        foreach (RuntimeModifier modifier in modifiers)
+            if (modifier.Source == this && !modifier.IsPassive && !timedModifiers.ContainsKey(modifier))
+            {
+                attack += modifier.AttackBonus;
+                health += modifier.HealthBonus;
+            }
+        return new Vector2Int(attack, health);
+    }
+
+    /// <summary>Re-applies carried-over stats after a transform without firing stat-gain triggers.</summary>
+    public void CarryOverStats(Vector2Int stats)
+    {
+        if (stats == Vector2Int.zero)
+            return;
+        modifiers.Add(new RuntimeModifier(stats.x, stats.y, true, this));
+        RecalculateCurrentHealth();
+    }
+
     public void SkipNextAttackTurn() => skippedAttackTurns = 1;
 
     public void PrepareFusion(List<RuntimeCard> inheritedArtifacts, int attack, int health)
@@ -172,6 +283,7 @@ public class RuntimeCard
                     Data is SpellData && GameManager.Instance != null
                         ? GameManager.Instance.GetPermanentSpellDiscount(Owner)
                             + GameManager.Instance.GetWitchSpellAuraDiscount(Owner)
+                            + (Zone == CardZone.Hand ? GameManager.Instance.GetNextSpellDiscount(Owner) : 0)
                         : 0
                 )
         );
@@ -221,6 +333,8 @@ public class RuntimeCard
 
     public void ApplyFreeze()
     {
+        if (ConsumeArtifactRule(ArtifactRule.NegateFreezeOrSilenceOnce))
+            return;
         frozen = true;
         freezeReachedOwnTurn = false;
     }
@@ -244,6 +358,7 @@ public class RuntimeCard
     public void FinishAbilityTurn(PlayerSide endingSide)
     {
         immuneUntilTurnEnd = false;
+        firstDamageReducedThisTurn = false;
         if (endingSide == Owner)
         {
             restingThisTurn = false;
@@ -397,6 +512,8 @@ public class RuntimeCard
     {
         if (remoteView != null)
             return remoteView.keywords.Contains(keyword);
+        if (keyword == CardKeyword.Rush && ArtifactRuleAmount(ArtifactRule.RemovesRush) > 0)
+            return false;
         if (runtimeKeywords.Exists(grant => grant.Keyword == keyword))
             return true;
         // Intrinsic minion keyword
@@ -477,13 +594,17 @@ public class RuntimeCard
                 if (passive is OpalDamagePenaltyEffect penalty)
                     actualDamage += penalty.ExtraDamage;
 
-        if (
-            HasKeyword(CardKeyword.Endure)
+        bool ignoreEndure =
+            damageSource != null
             && (
-                damageSource == null
-                || !damageSource.HasMayoEquipment(MayoEquipmentEffect.Ability.IgnoreEndure)
-            )
-        )
+                damageSource.HasMayoEquipment(MayoEquipmentEffect.Ability.IgnoreEndure)
+                || (
+                    damageSource == CombatManager.ActiveAttacker
+                    && damageSource.ArtifactRuleAmount(ArtifactRule.IgnoreEndureWhenAttacking) > 0
+                )
+            );
+
+        if (HasKeyword(CardKeyword.Endure) && !ignoreEndure)
         {
             actualDamage -= 1;
 
@@ -493,8 +614,33 @@ public class RuntimeCard
             }
         }
 
+        // Artifact: the first damage each turn is reduced.
+        int firstReduction = ArtifactRuleAmount(ArtifactRule.FirstDamageEachTurnReduction);
+        if (firstReduction > 0 && actualDamage > 0 && !firstDamageReducedThisTurn)
+        {
+            firstDamageReducedThisTurn = true;
+            actualDamage = Mathf.Max(0, actualDamage - firstReduction);
+        }
+
+        // Artifact: survive the first lethal damage at 1 Health, then the artifact breaks.
+        bool survivedLethal = false;
+        if (
+            actualDamage > 0
+            && actualDamage >= currentHealth
+            && ArtifactRuleAmount(ArtifactRule.SurviveLethalOnce) > 0
+        )
+        {
+            actualDamage = Mathf.Max(0, currentHealth - 1);
+            survivedLethal = true;
+        }
+
         if (actualDamage <= 0)
+        {
+            if (survivedLethal)
+                ConsumeArtifactRule(ArtifactRule.SurviveLethalOnce);
             return false;
+        }
+        tookDamageThisTurn = true;
         LethalStatSnapshot = null;
         if (actualDamage >= currentHealth)
             LethalStatSnapshot = new RuntimeModifier(GetAttack(), GetMaxHealth(), false);
@@ -507,6 +653,8 @@ public class RuntimeCard
         {
             currentHealth = 0;
         }
+        if (survivedLethal)
+            ConsumeArtifactRule(ArtifactRule.SurviveLethalOnce);
         PublishTrigger(CardTriggerType.DamageTaken, damageSource, this);
         if (damageSource != null)
             PublishTrigger(CardTriggerType.DamageDealt, damageSource, this);
@@ -689,6 +837,9 @@ public class RuntimeCard
             foreach (var passive in minion.Passives)
                 if (passive is ConditionalStatEffect conditional)
                     attack += conditional.GetAttackContribution(this);
+        foreach (var passive in ArtifactPassives)
+            if (passive is ConditionalStatEffect conditional)
+                attack += conditional.GetAttackContribution(this, ignoreSilence: true);
         return Mathf.Max(0, attack);
     }
 
@@ -752,6 +903,29 @@ public class RuntimeCard
                     applyingRuddBonus = false;
                 }
             }
+
+            // Artifact: extra stats when the wearer gains stats (the extra gain does not chain).
+            int bonusAttack = ArtifactRuleAmount(ArtifactRule.StatGainBonusAttack);
+            int bonusHigher = ArtifactRuleAmount(ArtifactRule.StatGainBonusHigherStat);
+            if (!applyingRuddBonus && (bonusAttack > 0 || bonusHigher > 0))
+            {
+                applyingRuddBonus = true;
+                try
+                {
+                    if (bonusAttack > 0)
+                        AddModifier(new RuntimeModifier(bonusAttack, 0, true, this));
+                    if (bonusHigher > 0)
+                        AddModifier(
+                            modifier.AttackBonus >= modifier.HealthBonus
+                                ? new RuntimeModifier(bonusHigher, 0, true, this)
+                                : new RuntimeModifier(0, bonusHigher, true, this)
+                        );
+                }
+                finally
+                {
+                    applyingRuddBonus = false;
+                }
+            }
         }
     }
 
@@ -793,6 +967,7 @@ public class RuntimeCard
         cannotAttackHero = false;
         hasAttackedThisTurn = false;
         attacksThisTurn = 0;
+        tookDamageThisTurn = false;
     }
 
     public void RemoveModifiersFromSource(RuntimeCard source)
@@ -822,6 +997,8 @@ public class RuntimeCard
 
     public void Silence()
     {
+        if (ConsumeArtifactRule(ArtifactRule.NegateFreezeOrSilenceOnce))
+            return;
         isSilenced = true;
         DescribedSpellState.ClearUnit(this);
         deathMarks.Clear();
@@ -882,6 +1059,9 @@ public class RuntimeCard
             return false;
         }
 
+        // Reactions to "an artifact is equipped" see the unit before this artifact joins it.
+        PublishTrigger(CardTriggerType.ArtifactEquipped, artifact, this);
+
         equippedArtifacts.Add(artifact);
 
         artifact.SetOwner(Owner);
@@ -902,6 +1082,12 @@ public class RuntimeCard
         }
 
         GameManager.Instance.GetBattlefield(Owner).RefreshArtifactEffects();
+
+        // 장착 시 (resolved for the wearer), then re-apply auras so new 상시 abilities take effect.
+        if (artifact.Data is ArtifactData equipped && equipped.OnEquip != null && Zone == CardZone.Field)
+            GameManager.Instance.EffectManager.ResolveCardEffect(this, equipped.OnEquip);
+        if (Zone == CardZone.Field)
+            GameManager.Instance.GetBattlefield(Owner).RefreshPassives();
 
         Debug.Log(
             $"{Data.cardName} equipped "

@@ -21,6 +21,57 @@ public class ArtifactData : CardData
 
     [SerializeField]
     private CardEffect deathrattle;
+
+    // =========================================
+    // ABILITIES (resolved for the unit wearing the artifact: Self = the wearer)
+    // =========================================
+
+    [Header("Abilities (source = wearer)")]
+    [Tooltip("장착 시: resolved once, right after the artifact is equipped.")]
+    [SerializeField]
+    private CardEffect onEquip;
+
+    [Tooltip("상시: TriggeredEffect, AuraEffect or ConditionalStatEffect, active while equipped.")]
+    [SerializeField]
+    private List<CardEffect> wearerPassives = new List<CardEffect>();
+
+    [Tooltip("내 턴 시작")]
+    [SerializeField]
+    private CardEffect turnStart;
+
+    [Tooltip("내 턴 종료")]
+    [SerializeField]
+    private CardEffect turnEnd;
+
+    [Tooltip("Passive rules (damage reduction, combat bonuses …).")]
+    [SerializeField]
+    private List<ArtifactRuleEntry> rules = new List<ArtifactRuleEntry>();
+
+    public CardEffect OnEquip => onEquip;
+    public CardEffect TurnStart => turnStart;
+    public CardEffect TurnEnd => turnEnd;
+
+    public IEnumerable<CardEffect> WearerPassives
+    {
+        get
+        {
+            if (wearerPassives == null)
+                yield break;
+            foreach (CardEffect effect in wearerPassives)
+                if (effect != null)
+                    yield return effect;
+        }
+    }
+
+    public int RuleAmount(ArtifactRule rule)
+    {
+        int total = 0;
+        if (rules != null)
+            foreach (ArtifactRuleEntry entry in rules)
+                if (entry.rule == rule)
+                    total += entry.amount;
+        return total;
+    }
     public int AttackBonus => attackBonus;
 
     public int HealthBonus => healthBonus;

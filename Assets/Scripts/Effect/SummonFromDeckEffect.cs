@@ -30,7 +30,7 @@ public class SummonFromDeckEffect : CardEffect
             );
             if (card == null)
                 break;
-            if (!field.PlayCard(card))
+            if (!field.SummonCard(card))
             {
                 deck.ReturnDrawnCardToDeck(card);
                 break;

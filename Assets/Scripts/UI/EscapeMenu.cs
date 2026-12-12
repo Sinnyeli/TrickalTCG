@@ -154,10 +154,10 @@ public class EscapeMenu : MonoBehaviour
         : 465;
 
     private string Title =>
-        current == Page.Icons ? "Choose Player Icon"
-        : current == Page.Settings ? "Settings"
-        : current == Page.Credits ? "Credits"
-        : "Menu";
+        current == Page.Icons ? (Korean ? "플레이어 아이콘 선택" : "Choose Player Icon")
+        : current == Page.Settings ? (Korean ? "설정" : "Settings")
+        : current == Page.Credits ? (Korean ? "크레딧" : "Credits")
+        : (Korean ? "메뉴" : "Menu");
 
     // A browser tab can't be closed by the game, so Quit Game is left out of WebGL builds.
     private static bool CanQuitApplication => Application.platform != RuntimePlatform.WebGLPlayer;
@@ -165,31 +165,31 @@ public class EscapeMenu : MonoBehaviour
     private void BuildMain()
     {
         float y = PanelHeight / 2 - 110;
-        MenuButton("Settings", y, () => Open(Page.Settings));
+        MenuButton(Korean ? "설정" : "Settings", y, () => Open(Page.Settings));
         y -= 65;
         if (InBattle)
         {
-            Button surrender = MenuButton("Surrender", y, Surrender);
+            Button surrender = MenuButton(Korean ? "항복" : "Surrender", y, Surrender);
             surrender.interactable =
                 GameManager.Instance != null && !GameManager.Instance.IsGameOver;
         }
         else
         {
-            Button icon = MenuButton("Player Icon", y, () => Open(Page.Icons));
+            Button icon = MenuButton(Korean ? "플레이어 아이콘" : "Player Icon", y, () => Open(Page.Icons));
             icon.interactable =
                 LocalAccountSession.IsLoggedIn && catalog != null && catalog.icons.Length > 0;
         }
         y -= 65;
-        MenuButton("Credits", y, () => Open(Page.Credits));
+        MenuButton(Korean ? "크레딧" : "Credits", y, () => Open(Page.Credits));
         y -= 65;
-        MenuButton("Quit to Login", y, Quit);
+        MenuButton(Korean ? "로그인 화면으로" : "Quit to Login", y, Quit);
         if (CanQuitApplication)
         {
             y -= 65;
-            MenuButton("Quit Game", y, QuitGame);
+            MenuButton(Korean ? "게임 종료" : "Quit Game", y, QuitGame);
         }
         y -= 65;
-        MenuButton("Close", y, Close);
+        MenuButton(Korean ? "닫기" : "Close", y, Close);
     }
 
     private void BuildCredits()
@@ -203,7 +203,7 @@ public class EscapeMenu : MonoBehaviour
         );
         body.alignment = TextAlignmentOptions.Top;
         body.enableWordWrapping = true;
-        MenuButton("Back", -250, () => Open(Page.Main));
+        MenuButton(Korean ? "뒤로" : "Back", -250, () => Open(Page.Main));
     }
 
     private const string CreditsEnglish =
@@ -272,7 +272,9 @@ public class EscapeMenu : MonoBehaviour
         );
         resolutionButton.interactable = GameSettings.AvailableResolutions().Count > 1;
 
-        MenuButton(
+        // The language option is hidden while English is disabled (LocalizationManager.EnglishEnabled).
+        if (LocalizationManager.EnglishEnabled)
+            MenuButton(
             Korean ? "언어: 한국어" : "Language: English",
             -110,
             () =>
@@ -288,7 +290,7 @@ public class EscapeMenu : MonoBehaviour
                 Build();
             }
         );
-        MenuButton("Back", -220, () => Open(Page.Main));
+        MenuButton(Korean ? "뒤로" : "Back", -220, () => Open(Page.Main));
     }
 
     // Label on the left, then - value + in 10% steps.
@@ -384,7 +386,7 @@ public class EscapeMenu : MonoBehaviour
                 Build();
             }
         ).interactable = start + PageSize < total;
-        MenuButton("Back", -300, () => Open(Page.Main));
+        MenuButton(Korean ? "뒤로" : "Back", -300, () => Open(Page.Main));
     }
 
     private void Surrender()
@@ -461,8 +463,7 @@ public class EscapeMenu : MonoBehaviour
     }
 
     private bool Korean =>
-        LocalizationManager.Instance != null
-        && LocalizationManager.Instance.CurrentLanguage == GameLanguage.Korean;
+        LocalizationManager.IsKorean;
 
     private string Translate(string value)
     {

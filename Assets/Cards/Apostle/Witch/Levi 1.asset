@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardID: A_LEVI_2
   cardName: Levi
-  description: 'Quest completed: your spells cost 1 less for the rest of this game.'
+  description: 'Graduated: Levi''s Graduation was added to your hand.'
   manaCost: 3
   artwork: {fileID: 21300000, guid: a716fff576831b7058ea911b17d75ac8, type: 3}
   onDrawEffects: []

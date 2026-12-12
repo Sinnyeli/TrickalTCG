@@ -11,7 +11,7 @@ that run automatically as EditMode tests, so a fix can't quietly break again.
 3. Click **Run All**, or right-click one test to run it alone. A failure message says what was
    expected and what happened instead.
 
-The **Regression**, **Rules**, **Modules** and **Cards** categories in the Test Runner's category filter show one group at a time.
+The **Regression**, **Rules**, **Modules**, **Cards** and **Artifacts** categories in the Test Runner's category filter show one group at a time.
 
 ## How it fits together
 
@@ -71,6 +71,7 @@ on-screen notice, which needs the battle UI.
 | RULE-05 | A played commander that is bounced goes to the normal hand | `PlayedCommanderReturnsToNormalHand` |
 | RULE-06 | A played commander that dies stays dead | `PlayedCommanderDiesNormally` |
 | RULE-07 | 2회 공격 (DoubleAttack): two attacks per turn, reset next turn | `DoubleAttackTwicePerTurn` |
+| RULE-08 | A skipped turn passes straight back to the other side, once | `SkippedTurnPassesBack` |
 
 ## Effect modules
 
@@ -86,6 +87,7 @@ Generic effect building blocks (see `Design/MonsterEffects/README.md`). Scenario
 | MOD-05 | `SourceStateCondition` inside `ConditionalEffect` | `SourceStateConditionModule` |
 | MOD-06 | "Other" (`excludeSource`) on group targets and target selection | `ExcludeSourceOption` |
 | MOD-07 | `TriggeredEffect` on StatsGained with event-card conditions | `StatsGainedTrigger` |
+| MOD-08 | Summoned units skip their own 등장 (`BattlefieldManager.SummonCard`) | `SummonedUnitsSkipBattlecry` |
 
 ## Monster cards
 
@@ -107,6 +109,27 @@ Real card assets loaded from the project (by card ID).
 | CARD-11 | 티그 `A_TIG` | `TigAttacksTwice` |
 | CARD-12 | 가비아 `A_GAVIA`, 니콜 `A_NICOLE` | `GaviaAndNicoleHitAllEnemies` |
 | CARD-13 | 유미미 `A_YUMIMI`, 스카프곤 `M_SCARFGON` | `YumimiAndScarfgonMatchText` |
+| CARD-14 | 슈로 `A_SHURO` | `ShuroKeepsKillBonuses` |
+| CARD-15 | 모모 `A_MOMO` | `MomoSummonsOnlyOne` |
+| CARD-16 | 리코타 `A_RICOTA`, 나이아 `A_NAIA` | `RicotaAndNaia` |
+| CARD-17 | 레비 `A_LEVI`, 레비의 졸업식 `S_LEVI_GRADUATION` | `LeviGraduationSkipsTurn` |
+
+## Artifacts
+
+Real artifact assets, equipped through the same action the player uses. Scenarios are in
+`Assets/Scripts/Testing/ArtifactScenarios.cs`.
+
+| ID | Artifact | Scenarios |
+| --- | --- | --- |
+| ART-01 | 치유의 호롱불 (turn end heal) | `LanternHealsAtTurnEnd` |
+| ART-02 | 비늘 갑옷, 전투 지침서 (combat rules) | `ScaleArmorAndCombatManual` |
+| ART-03 | 긴급 보호 벨트 (survive lethal once) | `EmergencyBeltSavesOnce` |
+| ART-04 | 황금 왕관 (aura) | `GoldenCrownAura` |
+| ART-05 | 불타는 가지 (extra damage trigger) | `BurningBranchExtraDamage` |
+| ART-06 | 네티의 발굴기록서 (artifact equipped trigger) | `NettyRecordReactsToEquip` |
+| ART-07 | 날씨는 맑음 카드 (negate freeze once) | `ClearWeatherBlocksFreezeOnce` |
+| ART-08 | 부서진 리코더 (equip on enemies) | `BrokenRecorderGoesOnEnemies` |
+| ART-09 | 30KG 케틀벨 (no attack the turn it is equipped) | `KettlebellStopsAttackThisTurn` |
 
 ## Open questions
 

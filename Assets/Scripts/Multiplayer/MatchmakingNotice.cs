@@ -65,7 +65,7 @@ public class MatchmakingNotice : MonoBehaviour
         ct.font = notice.text.font;
         ct.fontSize = 26;
         ct.color = Color.black;
-        ct.text = "Cancel / 취소";
+        ct.text = "취소";
         ct.alignment = TextAlignmentOptions.Center;
         return notice;
     }
@@ -77,6 +77,6 @@ public class MatchmakingNotice : MonoBehaviour
         cancel.onClick.AddListener(() => Destroy(gameObject));
         var caption = cancel.GetComponentInChildren<TextMeshProUGUI>();
         if (caption != null)
-            caption.text = "Close / 닫기";
+            caption.text = "닫기";
     }
 }

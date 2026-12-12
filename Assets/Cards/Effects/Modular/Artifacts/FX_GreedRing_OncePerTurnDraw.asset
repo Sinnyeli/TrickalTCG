@@ -9,13 +9,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 65dd834c53e0302bfae2107133514e5f, type: 3}
-  m_Name: FX_LeviTransformUpgraded
+  m_Script: {fileID: 11500000, guid: 54e8814449b74b07aedf2d9f539b4518, type: 3}
+  m_Name: FX_GreedRing_OncePerTurnDraw
   m_EditorClassIdentifier: 
-  targetType: 1
+  targetType: 0
   targetFilter: 0
   cardRace: 0
   cardType: 0
   specificCard: {fileID: 0}
-  transformInto: {fileID: 11400000, guid: 9d7ca7013241c9f00b5c32f9fa7e45e5, type: 2}
-  reward: {fileID: 11400000, guid: f7b863c8e4cbb20ea8f5ccc376978621, type: 2}
+  excludeSource: 0
+  onlyOnOwnersTurn: 0
+  effects:
+  - {fileID: 11400000, guid: 82d6a5426695186fe88008247698e8de, type: 2}

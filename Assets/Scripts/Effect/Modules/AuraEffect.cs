@@ -14,6 +14,9 @@ public class AuraEffect : CardEffect
         Friendly,
         Enemy,
         Both,
+
+        // Only the source itself (if it passes the filter), e.g. "장착자가 요정이면 +1/+1".
+        Self,
     }
 
     [Header("Aura")]
@@ -25,6 +28,10 @@ public class AuraEffect : CardEffect
 
     [SerializeField]
     private int healthAmount = 1;
+
+    [Tooltip("ON: only units that share a race with the source (e.g. 숭배용 액자).")]
+    [SerializeField]
+    private bool sameRaceAsSource;
 
     public override void Resolve(RuntimeCard source, List<RuntimeCard> targets)
     {
@@ -39,6 +46,15 @@ public class AuraEffect : CardEffect
 
         PlayerSide enemy =
             source.Owner == PlayerSide.Player ? PlayerSide.Opponent : PlayerSide.Player;
+
+        if (side == Side.Self)
+        {
+            if (IsValidTarget(source, source))
+                source.AddModifier(
+                    new RuntimeModifier(attackAmount, healthAmount, true, source, true)
+                );
+            return;
+        }
 
         if (side != Side.Enemy)
             Apply(source, source.Owner);
@@ -57,8 +73,23 @@ public class AuraEffect : CardEffect
         {
             if (unit == null || unit.CurrentHealth <= 0 || !IsValidTarget(source, unit))
                 continue;
+            if (sameRaceAsSource && !SharesRace(source, unit))
+                continue;
 
             unit.AddModifier(new RuntimeModifier(attackAmount, healthAmount, true, source, true));
         }
+    }
+
+    private static bool SharesRace(RuntimeCard a, RuntimeCard b)
+    {
+        if (!(a.Data is MinionData first) || !(b.Data is MinionData second))
+            return false;
+        if (second.HasRace(first.cardRace))
+            return true;
+        if (first.additionalRaces != null)
+            foreach (CardRace race in first.additionalRaces)
+                if (second.HasRace(race))
+                    return true;
+        return false;
     }
 }

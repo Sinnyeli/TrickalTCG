@@ -52,6 +52,25 @@ public class BattlefieldManager : MonoBehaviour
         return artifacts;
     }
 
+    /// <summary>
+    /// Puts a unit onto the field because an effect summoned it. Unlike playing it from hand,
+    /// the unit's own 등장 (Battlecry) does not run; summon reactions and auras still do.
+    /// </summary>
+    public bool SummonCard(RuntimeCard card)
+    {
+        if (card == null)
+            return false;
+        card.SuppressBattlecryForSummon();
+        try
+        {
+            return PlayCard(card);
+        }
+        finally
+        {
+            card.AllowBattlecry();
+        }
+    }
+
     public bool PlayCard(RuntimeCard card)
     {
         if (card == null)
@@ -285,6 +304,27 @@ public class BattlefieldManager : MonoBehaviour
             foreach (var effect in data.Passives)
             {
                 if (effect is TriggeredEffect)
+                    continue;
+                var targets = all.FindAll(unit =>
+                    unit.Owner == source.Owner && effect.IsValidTarget(source, unit)
+                );
+                source.SetResolvingPassive(true);
+                try
+                {
+                    effect.Resolve(source, targets);
+                }
+                finally
+                {
+                    source.SetResolvingPassive(false);
+                }
+            }
+        }
+        // Artifact auras, for the unit wearing them (silence does not remove artifacts).
+        foreach (var source in all)
+        {
+            foreach (var effect in new List<CardEffect>(source.ArtifactPassives))
+            {
+                if (effect is TriggeredEffect || effect is ConditionalStatEffect)
                     continue;
                 var targets = all.FindAll(unit =>
                     unit.Owner == source.Owner && effect.IsValidTarget(source, unit)

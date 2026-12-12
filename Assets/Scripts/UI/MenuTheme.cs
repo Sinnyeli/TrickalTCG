@@ -43,8 +43,7 @@ public class MenuTheme : MonoBehaviour
     private static bool InMenu => SceneManager.GetActiveScene().name != "Battlefield";
 
     private static bool Korean =>
-        LocalizationManager.Instance != null
-        && LocalizationManager.Instance.CurrentLanguage == GameLanguage.Korean;
+        LocalizationManager.IsKorean;
 
     private void Awake()
     {

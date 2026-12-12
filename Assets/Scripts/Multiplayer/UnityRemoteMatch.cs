@@ -117,7 +117,7 @@ public class UnityRemoteMatch : MonoBehaviour
         database = cards;
         searching = true;
         int attempt = ++generation;
-        notice = MatchmakingNotice.Show("Finding an opponent… / 상대를 찾는 중…", CancelSearch);
+        notice = MatchmakingNotice.Show("상대를 찾는 중…", CancelSearch);
         try
         {
             string profile;

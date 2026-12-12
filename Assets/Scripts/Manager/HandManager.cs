@@ -513,6 +513,7 @@ public class HandManager : MonoBehaviour
         if (!turnManager.SpendMana(card.Owner, cost))
             return false;
         GameManager.Instance.ConsumeNextCardDiscount(card.Owner);
+        GameManager.Instance.ConsumeNextSpellDiscount(card.Owner);
         RemoveCardFromHand(card);
 
         GameManager.Instance.EffectManager.ResolveSpell(card);
@@ -675,6 +676,7 @@ public class HandManager : MonoBehaviour
         if (!turnManager.SpendMana(card.Owner, cost))
             return false;
         GameManager.Instance.ConsumeNextCardDiscount(card.Owner);
+        GameManager.Instance.ConsumeNextSpellDiscount(card.Owner);
         RemoveCardFromHand(card);
 
         List<RuntimeCard> targets = new List<RuntimeCard> { unitTarget };
@@ -799,6 +801,7 @@ public class HandManager : MonoBehaviour
         if (!turnManager.SpendMana(card.Owner, cost))
             return false;
         GameManager.Instance.ConsumeNextCardDiscount(card.Owner);
+        GameManager.Instance.ConsumeNextSpellDiscount(card.Owner);
         RemoveCardFromHand(card);
 
         // =========================================

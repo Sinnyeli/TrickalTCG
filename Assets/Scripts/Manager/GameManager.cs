@@ -31,6 +31,7 @@ public class GameManager : MonoBehaviour
     public void ExpireTemporaryNextCardDiscount(PlayerSide side)
     {
         temporaryNextCardDiscounts.Remove(side);
+        temporaryNextSpellDiscounts.Remove(side);
         GetHandManager(side)?.RefreshAllCardViews();
     }
 
@@ -47,6 +48,31 @@ public class GameManager : MonoBehaviour
         nextCardDiscounts.Remove(side);
         temporaryNextCardDiscounts.Remove(side);
         return amount;
+    }
+
+    // Discounts for the next spell only (e.g. 엘프산 요술봉, 옥빛 마법서).
+    private readonly Dictionary<PlayerSide, int> nextSpellDiscounts =
+        new Dictionary<PlayerSide, int>();
+    private readonly Dictionary<PlayerSide, int> temporaryNextSpellDiscounts =
+        new Dictionary<PlayerSide, int>();
+
+    public int GetNextSpellDiscount(PlayerSide side) =>
+        (nextSpellDiscounts.TryGetValue(side, out int amount) ? amount : 0)
+        + (temporaryNextSpellDiscounts.TryGetValue(side, out int temporary) ? temporary : 0);
+
+    /// <param name="thisTurnOnly">ON: the discount is lost at the end of the current turn if unused.</param>
+    public void AddNextSpellDiscount(PlayerSide side, int amount, bool thisTurnOnly)
+    {
+        var table = thisTurnOnly ? temporaryNextSpellDiscounts : nextSpellDiscounts;
+        table.TryGetValue(side, out int previous);
+        table[side] = previous + Mathf.Max(0, amount);
+        GetHandManager(side)?.RefreshAllCardViews();
+    }
+
+    public void ConsumeNextSpellDiscount(PlayerSide side)
+    {
+        nextSpellDiscounts.Remove(side);
+        temporaryNextSpellDiscounts.Remove(side);
     }
 
     private readonly Dictionary<PlayerSide, int> permanentSpellDiscounts =

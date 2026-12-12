@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 313982d1e242c6d278d8401d991eced2, type: 3}
+  m_Name: S_PORK_CUTLET
+  m_EditorClassIdentifier: 
+  cardID: S_PORK_CUTLET
+  cardName: Pork Cutlet
+  description: Give a friendly unit +1/+2.
+  manaCost: 1
+  artwork: {fileID: 0}
+  onDrawEffects: []
+  collectible: 0
+  unlimitedCopies: 0
+  spellEffects:
+  - {fileID: 11400000, guid: b1a8f6b64939472fb23f13c41762cd62, type: 2}

@@ -69,17 +69,21 @@ public class TriggeredEffectManager : MonoBehaviour
             return;
         foreach (var source in new List<RuntimeCard>(field.Minions))
         {
-            if (
-                source == null
-                || source.Zone != CardZone.Field
-                || source.CurrentHealth <= 0
-                || source.IsSilenced
-                || !(source.Data is MinionData data)
-            )
+            if (source == null || source.Zone != CardZone.Field || source.CurrentHealth <= 0)
                 continue;
-            foreach (var passive in new List<CardEffect>(data.Passives))
-                if (passive is TriggeredEffect effect && effect.TriggerType == type)
-                    effect.ResolveGameplayTrigger(source, actor, subject, snapshot);
+            if (!source.IsSilenced && source.Data is MinionData data)
+                foreach (var passive in new List<CardEffect>(data.Passives))
+                    if (passive is TriggeredEffect effect && effect.TriggerType == type)
+                        effect.ResolveGameplayTrigger(source, actor, subject, snapshot);
+
+            // Equipped artifacts react for their wearer (silence does not remove artifacts).
+            foreach (var passive in new List<CardEffect>(source.ArtifactPassives))
+                if (
+                    passive is TriggeredEffect artifactEffect
+                    && artifactEffect.TriggerType == type
+                    && source.Zone == CardZone.Field
+                )
+                    artifactEffect.ResolveGameplayTrigger(source, actor, subject, snapshot, true);
         }
     }
 
@@ -144,28 +148,27 @@ public class TriggeredEffectManager : MonoBehaviour
             if (source == null || source.Zone != CardZone.Field || source.CurrentHealth <= 0)
                 continue;
 
-            if (source.IsSilenced)
-                continue;
-
-            // =========================================
-            // MUST BE A MINION
-            // =========================================
-
-            if (!(source.Data is MinionData minionData))
+            if (!source.IsSilenced && source.Data is MinionData minionData)
             {
-                continue;
+                foreach (CardEffect passive in minionData.Passives)
+                {
+                    if (
+                        !(passive is TriggeredEffect triggered)
+                        || triggered.TriggerType != triggerType
+                    )
+                        continue;
+
+                    triggered.ResolveTrigger(source, triggerCard, modifier);
+                }
             }
 
-            // =========================================
-            // GET PASSIVE
-            // =========================================
-
-            foreach (CardEffect passive in minionData.Passives)
+            // Equipped artifacts react for their wearer (silence does not remove artifacts).
+            foreach (CardEffect passive in new List<CardEffect>(source.ArtifactPassives))
             {
                 if (!(passive is TriggeredEffect triggered) || triggered.TriggerType != triggerType)
                     continue;
 
-                triggered.ResolveTrigger(source, triggerCard, modifier);
+                triggered.ResolveTrigger(source, triggerCard, modifier, true);
             }
         }
     }

@@ -52,9 +52,7 @@ public class FanGameNotice : MonoBehaviour
         overlay.SetActive(show);
         if (!show)
             return;
-        bool korean =
-            LocalizationManager.Instance != null
-            && LocalizationManager.Instance.CurrentLanguage == GameLanguage.Korean;
+        bool korean = LocalizationManager.IsKorean;
         label.text = korean
             ? "비공식 팬 게임입니다. 트릭컬 RE:VIVE의 권리는 에피드게임즈에 있습니다."
             : "Unofficial fan game. Trickal RE:VIVE belongs to Epid Games.";
