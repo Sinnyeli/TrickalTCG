@@ -50,8 +50,7 @@ public class BattleFeedback : MonoBehaviour
     private static bool InBattle => SceneManager.GetActiveScene().name == "Battlefield";
 
     private static bool Korean =>
-        LocalizationManager.Instance != null
-        && LocalizationManager.Instance.CurrentLanguage == GameLanguage.Korean;
+        LocalizationManager.IsKorean;
 
     // =========================================
     // SETUP

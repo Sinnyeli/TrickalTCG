@@ -148,7 +148,7 @@ public class SpellChoiceUI : MonoBehaviour
         }
         if (page > 0)
             Button(
-                "Previous / 이전",
+                "이전",
                 -250,
                 () =>
                 {
@@ -159,7 +159,7 @@ public class SpellChoiceUI : MonoBehaviour
             );
         if ((page + 1) * 7 < choices.Count)
             Button(
-                "Next / 다음",
+                "다음",
                 -310,
                 () =>
                 {

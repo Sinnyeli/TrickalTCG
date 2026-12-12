@@ -144,7 +144,9 @@ public class DeckEditorManager : MonoBehaviour
 
         if (validationText != null)
         {
-            validationText.text = "Select an Apostle as your Commander.";
+            validationText.text = LocalizationManager.IsKorean
+                ? "커맨더로 쓸 몬스터를 선택하세요."
+                : "Select a Monster as your Commander.";
         }
 
         Debug.Log($"Started new deck with ID: {currentDeckID}");
@@ -904,7 +906,9 @@ public class DeckEditorManager : MonoBehaviour
 
         if (validationText != null)
         {
-            validationText.text = $"Saved \"{saveData.deckName}\".";
+            validationText.text = LocalizationManager.IsKorean
+                ? $"\"{saveData.deckName}\" 덱을 저장했습니다."
+                : $"Saved \"{saveData.deckName}\".";
         }
 
         return true;
@@ -1000,7 +1004,9 @@ public class DeckEditorManager : MonoBehaviour
 
             if (validationText != null)
             {
-                validationText.text = "Failed to save deck.";
+                validationText.text = LocalizationManager.IsKorean
+                    ? "덱을 저장하지 못했습니다."
+                    : "Failed to save deck.";
             }
 
             return;

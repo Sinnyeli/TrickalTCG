@@ -13,7 +13,15 @@ public class LocalizationManager : MonoBehaviour
     private Dictionary<string, LocalizationEntry> entries =
         new Dictionary<string, LocalizationEntry>();
 
-    private GameLanguage currentLanguage = GameLanguage.English;
+    // English is switched off while we focus on testing: the game always runs in Korean and the
+    // language option is hidden. Set this to true to bring English and the option back.
+    public static readonly bool EnglishEnabled = false;
+
+    /// <summary>True when UI should show Korean (also when no LocalizationManager exists yet).</summary>
+    public static bool IsKorean =>
+        Instance != null ? Instance.CurrentLanguage == GameLanguage.Korean : !EnglishEnabled;
+
+    private GameLanguage currentLanguage = GameLanguage.Korean;
 
     public GameLanguage CurrentLanguage => currentLanguage;
 
@@ -39,9 +47,9 @@ public class LocalizationManager : MonoBehaviour
         // LOAD LANGUAGE SETTING
         // =========================================
 
-        int savedLanguage = PlayerPrefs.GetInt("GameLanguage", (int)GameLanguage.English);
+        int savedLanguage = PlayerPrefs.GetInt("GameLanguage", (int)GameLanguage.Korean);
 
-        currentLanguage = (GameLanguage)savedLanguage;
+        currentLanguage = EnglishEnabled ? (GameLanguage)savedLanguage : GameLanguage.Korean;
 
         // =========================================
         // LOAD CSV
@@ -137,6 +145,9 @@ public class LocalizationManager : MonoBehaviour
 
     public void SetLanguage(GameLanguage language)
     {
+        if (!EnglishEnabled)
+            language = GameLanguage.Korean;
+
         if (currentLanguage == language)
             return;
 

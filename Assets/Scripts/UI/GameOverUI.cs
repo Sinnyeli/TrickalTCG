@@ -39,11 +39,11 @@ public class GameOverUI : MonoBehaviour
 
         if (winner == PlayerSide.Player)
         {
-            resultText.text = "VICTORY";
+            resultText.text = LocalizationManager.IsKorean ? "승리" : "VICTORY";
         }
         else
         {
-            resultText.text = "DEFEAT";
+            resultText.text = LocalizationManager.IsKorean ? "패배" : "DEFEAT";
         }
     }
 

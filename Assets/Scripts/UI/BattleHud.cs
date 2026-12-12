@@ -59,8 +59,7 @@ public class BattleHud : MonoBehaviour
     }
 
     private static bool Korean =>
-        LocalizationManager.Instance != null
-        && LocalizationManager.Instance.CurrentLanguage == GameLanguage.Korean;
+        LocalizationManager.IsKorean;
 
     private static string T(string english, string korean) => Korean ? korean : english;
 
