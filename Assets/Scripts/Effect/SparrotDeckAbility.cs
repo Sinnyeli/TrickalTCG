@@ -47,7 +47,7 @@ public class SparrotDeckAbility : MonoBehaviour
                     continue;
                 if (!deck.TryDrawRuntimeCard(card))
                     continue;
-                if (!field.PlayCard(card))
+                if (!field.SummonCard(card))
                 {
                     deck.ReturnDrawnCardToDeck(card);
                     break;

@@ -87,6 +87,7 @@ Generic effect building blocks (see `Design/MonsterEffects/README.md`). Scenario
 | MOD-05 | `SourceStateCondition` inside `ConditionalEffect` | `SourceStateConditionModule` |
 | MOD-06 | "Other" (`excludeSource`) on group targets and target selection | `ExcludeSourceOption` |
 | MOD-07 | `TriggeredEffect` on StatsGained with event-card conditions | `StatsGainedTrigger` |
+| MOD-08 | Summoned units skip their own 등장 (`BattlefieldManager.SummonCard`) | `SummonedUnitsSkipBattlecry` |
 
 ## Monster cards
 

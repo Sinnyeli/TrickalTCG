@@ -562,5 +562,23 @@ public static partial class BattleScenarios
         BattleSandbox.Expect(s.EndTurn(Me), "Ending the turn was refused.");
         BattleSandbox.ExpectEqual(Me, s.Turns.CurrentSide, "side after casting 레비의 졸업식");
     }
+    [BattleScenario("MOD-08", "Summoned units skip their own 등장; played units run it")]
+    public static void SummonedUnitsSkipBattlecry(BattleSandbox s)
+    {
+        ScenarioProbeEffect probe = s.Probe();
+        MonsterData data = s.MonsterData(1, 1);
+        Set(data, "battlecry", probe);
+
+        RuntimeCard summoned = s.Card(data, Me);
+        summoned.ChangeZone(CardZone.Hand);
+        BattleSandbox.Expect(s.Game.GetBattlefield(Me).SummonCard(summoned), "SummonCard failed.");
+        BattleSandbox.ExpectEqual(0, probe.TimesResolved, "등장 runs after SummonCard");
+        BattleSandbox.Expect(!summoned.SuppressSummonBattlecry, "Summon flag was left on.");
+
+        RuntimeCard played = s.Card(data, Me);
+        played.ChangeZone(CardZone.Hand);
+        BattleSandbox.Expect(s.Game.GetBattlefield(Me).PlayCard(played), "PlayCard failed.");
+        BattleSandbox.ExpectEqual(1, probe.TimesResolved, "등장 runs after PlayCard");
+    }
 }
 #endif

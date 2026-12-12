@@ -155,16 +155,7 @@ public class SummonEffect : CardEffect
         summonedCard.ChangeZone(CardZone.Hand);
 
         // Summoned, not played: the unit's own 등장 does not run (Momo would otherwise summon itself forever).
-        summonedCard.SuppressBattlecryForSummon();
-        bool summoned;
-        try
-        {
-            summoned = battlefield.PlayCard(summonedCard);
-        }
-        finally
-        {
-            summonedCard.AllowBattlecry();
-        }
+        bool summoned = battlefield.SummonCard(summonedCard);
 
         if (!summoned)
         {

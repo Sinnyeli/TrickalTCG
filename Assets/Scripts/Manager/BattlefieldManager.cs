@@ -52,6 +52,25 @@ public class BattlefieldManager : MonoBehaviour
         return artifacts;
     }
 
+    /// <summary>
+    /// Puts a unit onto the field because an effect summoned it. Unlike playing it from hand,
+    /// the unit's own 등장 (Battlecry) does not run; summon reactions and auras still do.
+    /// </summary>
+    public bool SummonCard(RuntimeCard card)
+    {
+        if (card == null)
+            return false;
+        card.SuppressBattlecryForSummon();
+        try
+        {
+            return PlayCard(card);
+        }
+        finally
+        {
+            card.AllowBattlecry();
+        }
+    }
+
     public bool PlayCard(RuntimeCard card)
     {
         if (card == null)

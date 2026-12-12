@@ -47,7 +47,7 @@ public class CopyCardEffect : CardEffect
                 var field = game.GetBattlefield(source.Owner);
                 if (field == null || !field.HasAvailableMinionSlot)
                     continue;
-                field.PlayCard(copy);
+                field.SummonCard(copy);
             }
         }
     }
