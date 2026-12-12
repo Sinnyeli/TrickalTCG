@@ -14,8 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   cardID: A_LEVI
   cardName: Levi
-  description: While on the field, cast 5 spells in one turn to transform. Your spells
-    cost 1 less for the rest of this game.
+  description: 'While on the field, cast 5 spells in one turn to graduate and create Levi''s Graduation in your hand.'
   manaCost: 3
   artwork: {fileID: 21300000, guid: a716fff576831b7058ea911b17d75ac8, type: 3}
   onDrawEffects: []

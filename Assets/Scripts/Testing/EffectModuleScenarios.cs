@@ -538,7 +538,7 @@ public static partial class BattleScenarios
         BattleSandbox.Expect(bounce.CanTarget(naia, s.Summon(1, 1, Me)), "Naia cannot target a friendly unit.");
     }
 
-    [BattleScenario("CARD-17", "레비: graduating creates 레비의 졸업식, which skips the opponent's next turn")]
+    [BattleScenario("CARD-17", "레비: graduating creates 레비의 졸업식 (no spell discount), which skips the opponent's next turn")]
     public static void LeviGraduationSkipsTurn(BattleSandbox s)
     {
         s.EnableTriggers();
@@ -549,6 +549,7 @@ public static partial class BattleScenarios
 
         BattleSandbox.ExpectEqual("A_LEVI_2", levi.Data.CardID, "Levi after 5 spells");
         BattleSandbox.ExpectEqual(1, s.HandCount(Me, "S_LEVI_GRADUATION"), "레비의 졸업식 in hand");
+        BattleSandbox.ExpectEqual(0, s.Game.GetPermanentSpellDiscount(Me), "spell discount (no longer a reward)");
 
         var ceremonyData = BattleSandbox.LoadCard<SpellData>("S_LEVI_GRADUATION");
         BattleSandbox.ExpectEqual(5, ceremonyData.manaCost, "레비의 졸업식 cost");

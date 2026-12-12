@@ -18,4 +18,4 @@ MonoBehaviour:
   cardType: 0
   specificCard: {fileID: 0}
   transformInto: {fileID: 11400000, guid: 2b422e85df471b59b92da4abdcb131f9, type: 2}
-  reward: {fileID: 11400000, guid: 505523ee577c411e9376936838eeaf53, type: 2}
+  reward: {fileID: 11400000, guid: 6779f7615fbd4d2397ad835de707e18a, type: 2}
