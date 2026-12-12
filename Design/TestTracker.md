@@ -70,6 +70,7 @@ on-screen notice, which needs the battle UI.
 | RULE-04 | A unit attacks once per turn | `UnitAttacksOncePerTurn` |
 | RULE-05 | A played commander that is bounced goes to the normal hand | `PlayedCommanderReturnsToNormalHand` |
 | RULE-06 | A played commander that dies stays dead | `PlayedCommanderDiesNormally` |
+| RULE-07 | 2회 공격 (DoubleAttack): two attacks per turn, reset next turn | `DoubleAttackTwicePerTurn` |
 
 ## Effect modules
 
@@ -103,6 +104,9 @@ Real card assets loaded from the project (by card ID).
 | CARD-08 | 이드 `A_ED` | `EdCreatesFarewellOnce` |
 | CARD-09 | 하이디 `A_HEIDI`, 블랑셰 `A_BLANCHE` | `HeidiAndBlanche` |
 | CARD-10 | 루포 `A_LUPO` | `LupoBranchesOnTig` |
+| CARD-11 | 티그 `A_TIG` | `TigAttacksTwice` |
+| CARD-12 | 가비아 `A_GAVIA`, 니콜 `A_NICOLE` | `GaviaAndNicoleHitAllEnemies` |
+| CARD-13 | 유미미 `A_YUMIMI`, 스카프곤 `M_SCARFGON` | `YumimiAndScarfgonMatchText` |
 
 ## Open questions
 

@@ -200,7 +200,7 @@
 "A_SHUPANG_NAME","Shupang","슈팡"
 "A_SHUPANG_TEXT","Rush. Battlecry: Draw a card. At the end of your turn, return to hand.","속공. 등장: 카드 1장 뽑기. 턴 종료: 패로 복귀."
 "A_SHURO_NAME","Shuro","슈로"
-"A_SHURO_TEXT","Whenever this unit kills a unit, gain +2/+2. If its attack or hp reaches 7, transform into Ouros","유닛 처치 시 +2/+2. 공격력이나 체력이 7에 도달하면 우로스로 변신."
+"A_SHURO_TEXT","Whenever this unit kills a unit, gain +2/+2. After 3 kills, transform into Ouros","유닛 처치 시 +2/+2. 유닛을 3번 처치하면 우로스로 변신."
 "A_SKIA_NAME","Skia","스키아"
 "A_SKIA_TEXT","Battlecry: Create a Vow of Silence in your hand","등장: 침묵의 수행을 패에 생성."
 "A_SNORKI_NAME","Snorki","스노키"

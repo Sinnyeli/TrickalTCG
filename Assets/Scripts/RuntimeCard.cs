@@ -295,9 +295,23 @@ public class RuntimeCard
 
     public bool HasAttackedThisTurn => hasAttackedThisTurn;
 
+    private int attacksThisTurn;
+    public int AttacksThisTurn => attacksThisTurn;
+
+    /// <summary>2 with 2회 공격 (DoubleAttack), otherwise 1.</summary>
+    public int MaxAttacksPerTurn => HasKeyword(CardKeyword.DoubleAttack) ? 2 : 1;
+
     public void MarkAttacked()
     {
         hasAttackedThisTurn = true;
+        attacksThisTurn++;
+    }
+
+    /// <summary>Called when an attack resolves: the unit stays ready while it has attacks left this turn.</summary>
+    public void FinishAttack()
+    {
+        if (attacksThisTurn >= MaxAttacksPerTurn)
+            canAttack = false;
     }
 
     public int GetMaxEquipment()
@@ -782,6 +796,7 @@ public class RuntimeCard
             skippedAttackTurns--;
         cannotAttackHero = false;
         hasAttackedThisTurn = false;
+        attacksThisTurn = 0;
     }
 
     public void RemoveModifiersFromSource(RuntimeCard source)

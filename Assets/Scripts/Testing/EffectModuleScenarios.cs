@@ -409,5 +409,73 @@ public static partial class BattleScenarios
         ExpectStats(tig, tigData.attack + 2, tigData.health + 2, "Tig");
         ExpectStats(beast, 2, 2, "other Beastfolk");
     }
+    [BattleScenario("RULE-07", "2회 공격: a DoubleAttack unit attacks twice per turn, then is exhausted")]
+    public static void DoubleAttackTwicePerTurn(BattleSandbox s)
+    {
+        // Refused attacks are tested from the opponent's seat (the player's seat shows an on-screen notice).
+        s.BeginTurn(Foe, 10);
+        RuntimeCard twice = s.Summon(1, 10, Foe, CardKeyword.DoubleAttack);
+        RuntimeCard once = s.Summon(1, 10, Foe);
+        RuntimeCard a = s.Summon(0, 10, Me);
+        RuntimeCard b = s.Summon(0, 10, Me);
+
+        BattleSandbox.Expect(s.Attack(twice, a), "First attack was refused.");
+        BattleSandbox.Expect(s.Attack(twice, b), "Second attack was refused.");
+        BattleSandbox.Expect(!s.Attack(twice, a), "A third attack was allowed.");
+
+        BattleSandbox.Expect(s.Attack(once, a), "Normal unit's attack was refused.");
+        BattleSandbox.Expect(!s.Attack(once, b), "A normal unit attacked twice.");
+
+        twice.ResetForTurn();
+        BattleSandbox.Expect(s.Attack(twice, a), "DoubleAttack did not reset on the next turn.");
+    }
+
+    [BattleScenario("CARD-11", "티그: attacks twice per turn and gains +1/+1 on each attack")]
+    public static void TigAttacksTwice(BattleSandbox s)
+    {
+        s.BeginTurn(Foe, 10);
+        MonsterData tigData = BattleSandbox.LoadMonster("A_TIG");
+        RuntimeCard tig = s.Summon(tigData, Foe);
+        RuntimeCard a = s.Summon(0, 30, Me);
+        RuntimeCard b = s.Summon(0, 30, Me);
+
+        BattleSandbox.Expect(tig.HasKeyword(CardKeyword.DoubleAttack), "Tig has no 2회 공격.");
+        BattleSandbox.Expect(s.Attack(tig, a), "Tig's first attack was refused.");
+        BattleSandbox.Expect(s.Attack(tig, b), "Tig's second attack was refused.");
+        BattleSandbox.Expect(!s.Attack(tig, a), "Tig attacked a third time.");
+        BattleSandbox.ExpectEqual(tigData.attack + 2, tig.GetAttack(), "Tig's Attack after two attacks");
+    }
+
+    [BattleScenario("CARD-12", "가비아·니콜: 1 damage to every enemy unit (on taking damage / on attack)")]
+    public static void GaviaAndNicoleHitAllEnemies(BattleSandbox s)
+    {
+        RuntimeCard gavia = s.Summon(BattleSandbox.LoadMonster("A_GAVIA"), Me);
+        RuntimeCard nicole = s.Summon(BattleSandbox.LoadMonster("A_NICOLE"), Me);
+        RuntimeCard e1 = s.Summon(0, 5, Foe);
+        RuntimeCard e2 = s.Summon(0, 5, Foe);
+        gavia.AddModifier(new RuntimeModifier(0, 5, true, gavia));
+
+        gavia.TakeDamage(1);
+        s.Game.EffectManager.ResolveOnDamageTaken(gavia);
+        BattleSandbox.ExpectEqual(4, e1.CurrentHealth, "enemy 1 after Gavia");
+        BattleSandbox.ExpectEqual(4, e2.CurrentHealth, "enemy 2 after Gavia");
+
+        s.Game.EffectManager.ResolveOnAttack(nicole);
+        BattleSandbox.ExpectEqual(3, e1.CurrentHealth, "enemy 1 after Nicole");
+        BattleSandbox.ExpectEqual(3, e2.CurrentHealth, "enemy 2 after Nicole");
+    }
+
+    [BattleScenario("CARD-13", "유미미·스카프곤: battlecry damage matches the card text")]
+    public static void YumimiAndScarfgonMatchText(BattleSandbox s)
+    {
+        // Hero damage needs the battle UI (PlayerView), so this checks the configured effect.
+        var yumimi = (DamageEffect)BattleSandbox.LoadMonster("A_YUMIMI").Battlecry;
+        BattleSandbox.ExpectEqual(EffectTargetType.EnemyHero, yumimi.TargetType, "Yumimi target");
+        BattleSandbox.ExpectEqual(2, (int)BattleSandbox.GetField(yumimi, "amount"), "Yumimi damage");
+
+        var scarfgon = (DamageEffect)BattleSandbox.LoadMonster("M_SCARFGON").Battlecry;
+        BattleSandbox.ExpectEqual(EffectTargetType.AnyTarget, scarfgon.TargetType, "Scarfgon target");
+        BattleSandbox.ExpectEqual(1, (int)BattleSandbox.GetField(scarfgon, "amount"), "Scarfgon damage");
+    }
 }
 #endif

@@ -11,4 +11,7 @@ public enum CardKeyword
     Endure,
     Shock,
     FirstStrike,
+
+    // 2회 공격: can attack twice each turn. Append new keywords below; serialized by value.
+    DoubleAttack,
 }

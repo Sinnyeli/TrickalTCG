@@ -85,7 +85,8 @@ public class CombatManager : MonoBehaviour
         finally
         {
             forcedAttackDepth--;
-            if (!success && !wasReady)
+            // A unit that was not ready before a forced attack stays exhausted afterwards.
+            if (!wasReady)
                 attacker.DisableAttack();
             allowForcedFriendlyFire = oldFriendlyFire;
             selectedAttacker =
@@ -154,7 +155,7 @@ public class CombatManager : MonoBehaviour
         defender.ResolveBeforeDefending();
         if (defender.Zone != CardZone.Field || defender.CurrentHealth <= 0)
         {
-            attacker.DisableAttack();
+            attacker.FinishAttack();
             selectedAttacker = null;
             return true;
         }
@@ -222,7 +223,7 @@ public class CombatManager : MonoBehaviour
 
         GameManager.Instance.GetBattlefield(defender.Owner).RefreshMinionView(defender);
 
-        attacker.DisableAttack();
+        attacker.FinishAttack();
         DescribedSpellState.AfterAttack(attacker, defender);
 
         CheckDeath(attacker);
@@ -275,7 +276,7 @@ public class CombatManager : MonoBehaviour
         Debug.Log($"{attacker.Data.cardName} attacks " + $"{defender.Side} player!");
 
         defender.TakeDamage(attackerDamage);
-        attacker.DisableAttack();
+        attacker.FinishAttack();
         Debug.Log(
             $"HERO ATTACK TARGET | "
                 + $"Object={defender.gameObject.name} | "
