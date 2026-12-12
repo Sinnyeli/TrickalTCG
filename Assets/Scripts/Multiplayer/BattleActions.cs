@@ -262,14 +262,18 @@ public static class BattleActions
     private static bool Equip(PlayerSide seat, RuntimeCard artifact, RuntimeCard target)
     {
         var game = GameManager.Instance;
+        // Most artifacts go on your own units; some (e.g. 부서진 리코더) only on enemy units.
+        bool onEnemy =
+            artifact?.Data is ArtifactData rules
+            && rules.RuleAmount(ArtifactRule.EquipsEnemyUnits) > 0;
         if (
             !InHand(artifact, seat)
             || !(artifact.Data is ArtifactData)
             || target == null
             || !(target.Data is MonsterData)
-            || target.Owner != seat
+            || (onEnemy ? target.Owner == seat : target.Owner != seat)
             || target.Zone != CardZone.Field
-            || !game.GetBattlefield(seat).Minions.ContainsCard(target)
+            || !game.GetBattlefield(target.Owner).Minions.ContainsCard(target)
             || target.EquippedArtifacts.Count >= target.GetMaxEquipment()
         )
             return false;
@@ -281,7 +285,7 @@ public static class BattleActions
         game.ConsumeNextCardDiscount(seat);
         game.TurnManager.SpendMana(seat, cost);
         game.GetHandManager(seat).RemoveCardFromHand(artifact);
-        game.GetBattlefield(seat).RefreshMinionView(target);
+        game.GetBattlefield(target.Owner).RefreshMinionView(target);
         return true;
     }
 }

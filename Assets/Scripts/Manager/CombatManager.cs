@@ -8,6 +8,24 @@ public class CombatManager : MonoBehaviour
     private bool allowForcedFriendlyFire;
     private int forcedAttackDepth;
 
+    /// <summary>The unit whose attack is being resolved right now (null outside combat).</summary>
+    public static RuntimeCard ActiveAttacker { get; private set; }
+
+    // Attack the wearer gets from artifact rules while attacking a unit or the enemy hero.
+    private static int ArtifactAttackBonus(RuntimeCard attacker, bool vsHero) =>
+        attacker.ArtifactRuleAmount(
+            vsHero ? ArtifactRule.AttackBonusVsHero : ArtifactRule.AttackBonusVsUnits
+        )
+        + (
+            attacker.ArtifactRuleAmount(ArtifactRule.AttackBonusHalfHealth) > 0
+                ? attacker.GetMaxHealth() / 2
+                : 0
+        );
+
+    // Combat damage after the receiving unit's artifact damage reduction.
+    private static int CombatDamageTo(RuntimeCard unit, int damage) =>
+        Mathf.Max(0, damage - unit.ArtifactRuleAmount(ArtifactRule.CombatDamageReduction));
+
     private bool Fail(string reason, RuntimeCard attacker = null)
     {
         string message = CombatFailureUI.Message(reason);
@@ -138,6 +156,7 @@ public class CombatManager : MonoBehaviour
             attacker.Owner != defender.Owner
             && HasTaunt(defendingSide)
             && !defender.HasKeyword(CardKeyword.Taunt)
+            && attacker.ArtifactRuleAmount(ArtifactRule.IgnoreTaunt) <= 0
         )
         {
             return Fail("TAUNT_UNIT", attacker);
@@ -163,15 +182,29 @@ public class CombatManager : MonoBehaviour
         GameManager.Instance.EffectManager.ResolveOnAttack(attacker);
         attacker.ResolveMayoAttack(defender);
 
-        int attackerDamage = attacker.GetCombatDamage();
+        // A pre-attack effect (e.g. 1 damage before attacking) may already have killed the defender.
+        if (defender.Zone != CardZone.Field || defender.CurrentHealth <= 0)
+        {
+            attacker.FinishAttack();
+            RuntimeCard.PublishTrigger(CardTriggerType.AttackEnded, attacker, defender);
+            CheckDeath(defender);
+            CheckDeath(attacker);
+            selectedAttacker = null;
+            return true;
+        }
+
+        int attackerDamage = attacker.GetCombatDamage() + ArtifactAttackBonus(attacker, false);
         int defenderDamage = defender.GetCombatDamage();
+        int damageToDefender = CombatDamageTo(defender, attackerDamage);
+        int damageToAttacker = CombatDamageTo(attacker, defenderDamage);
+        ActiveAttacker = attacker;
 
         bool attackerHasFirstStrike = attacker.HasKeyword(CardKeyword.FirstStrike);
 
         if (attackerHasFirstStrike)
         {
             // Attacker strikes first.
-            bool defenderTookDamage = defender.TakeDamage(attackerDamage, attacker);
+            bool defenderTookDamage = defender.TakeDamage(damageToDefender, attacker);
 
             TriggerOnDamageTaken(defender, defenderTookDamage);
 
@@ -184,7 +217,7 @@ public class CombatManager : MonoBehaviour
             // Defender only retaliates if still alive.
             if (defender.CurrentHealth > 0)
             {
-                bool attackerTookDamage = attacker.TakeDamage(defenderDamage, defender);
+                bool attackerTookDamage = attacker.TakeDamage(damageToAttacker, defender);
 
                 TriggerOnDamageTaken(attacker, attackerTookDamage);
 
@@ -198,9 +231,9 @@ public class CombatManager : MonoBehaviour
         else
         {
             // Normal simultaneous combat.
-            bool defenderTookDamage = defender.TakeDamage(attackerDamage, attacker);
+            bool defenderTookDamage = defender.TakeDamage(damageToDefender, attacker);
 
-            bool attackerTookDamage = attacker.TakeDamage(defenderDamage, defender);
+            bool attackerTookDamage = attacker.TakeDamage(damageToAttacker, defender);
 
             TriggerOnDamageTaken(defender, defenderTookDamage);
 
@@ -223,8 +256,10 @@ public class CombatManager : MonoBehaviour
 
         GameManager.Instance.GetBattlefield(defender.Owner).RefreshMinionView(defender);
 
+        ActiveAttacker = null;
         attacker.FinishAttack();
         DescribedSpellState.AfterAttack(attacker, defender);
+        RuntimeCard.PublishTrigger(CardTriggerType.AttackEnded, attacker, defender);
 
         CheckDeath(attacker);
         CheckDeath(defender);
@@ -271,12 +306,14 @@ public class CombatManager : MonoBehaviour
         RuntimeCard.PublishTrigger(CardTriggerType.AttackStarted, attacker, null);
         GameManager.Instance.EffectManager.ResolveOnAttack(attacker);
 
-        int attackerDamage = attacker.GetCombatDamage();
+        int attackerDamage = attacker.GetCombatDamage() + ArtifactAttackBonus(attacker, true);
 
         Debug.Log($"{attacker.Data.cardName} attacks " + $"{defender.Side} player!");
 
         defender.TakeDamage(attackerDamage);
         attacker.FinishAttack();
+        RuntimeCard.PublishTrigger(CardTriggerType.HeroAttacked, attacker, null);
+        RuntimeCard.PublishTrigger(CardTriggerType.AttackEnded, attacker, null);
         Debug.Log(
             $"HERO ATTACK TARGET | "
                 + $"Object={defender.gameObject.name} | "

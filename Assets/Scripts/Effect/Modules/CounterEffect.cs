@@ -25,6 +25,10 @@ public class CounterEffect : CardEffect
     [SerializeField]
     private Mode mode = Mode.EveryN;
 
+    [Tooltip("EveryN에서 최대 실행 횟수 (0 = 무제한). 예: 풍선갑옷은 체력 보너스 4만큼만 줄어듦.")]
+    [Min(0), SerializeField]
+    private int maxFires;
+
     [Tooltip("ON이면 주인의 턴에만 카운트합니다.")]
     [SerializeField]
     private bool onlyOnOwnersTurn;
@@ -55,6 +59,8 @@ public class CounterEffect : CardEffect
 
         bool fire =
             mode == Mode.EveryN ? count % n == 0 : count == n && source.TryCompleteAbility(this);
+        if (fire && mode == Mode.EveryN && maxFires > 0 && count / n > maxFires)
+            fire = false;
 
         if (!fire)
             return;

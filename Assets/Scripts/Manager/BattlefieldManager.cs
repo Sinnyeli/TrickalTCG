@@ -319,6 +319,27 @@ public class BattlefieldManager : MonoBehaviour
                 }
             }
         }
+        // Artifact auras, for the unit wearing them (silence does not remove artifacts).
+        foreach (var source in all)
+        {
+            foreach (var effect in new List<CardEffect>(source.ArtifactPassives))
+            {
+                if (effect is TriggeredEffect || effect is ConditionalStatEffect)
+                    continue;
+                var targets = all.FindAll(unit =>
+                    unit.Owner == source.Owner && effect.IsValidTarget(source, unit)
+                );
+                source.SetResolvingPassive(true);
+                try
+                {
+                    effect.Resolve(source, targets);
+                }
+                finally
+                {
+                    source.SetResolvingPassive(false);
+                }
+            }
+        }
         foreach (var unit in all)
         {
             unit.RecalculateCurrentHealth();

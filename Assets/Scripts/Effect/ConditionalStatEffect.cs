@@ -16,11 +16,11 @@ public class ConditionalStatEffect : CardEffect
     [SerializeField]
     private int attackAmount = 2;
 
-    public int GetAttackContribution(RuntimeCard unit)
+    public int GetAttackContribution(RuntimeCard unit, bool ignoreSilence = false)
     {
         if (
             unit == null
-            || unit.IsSilenced
+            || (unit.IsSilenced && !ignoreSilence)
             || unit.Zone != CardZone.Field
             || GameManager.Instance == null
         )

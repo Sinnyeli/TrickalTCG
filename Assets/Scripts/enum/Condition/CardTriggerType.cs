@@ -11,4 +11,13 @@ public enum CardTriggerType
     DamageTaken = 7,
     AttackStarted = 8,
     SpellCast = 9,
+
+    // Actor = attacker, Subject = defending unit (null when the hero was attacked). After combat.
+    AttackEnded = 10,
+
+    // Actor = attacker. After a unit's attack on the enemy hero dealt its damage.
+    HeroAttacked = 11,
+
+    // Actor = artifact, Subject = the unit it is being equipped to (before it is added).
+    ArtifactEquipped = 12,
 }

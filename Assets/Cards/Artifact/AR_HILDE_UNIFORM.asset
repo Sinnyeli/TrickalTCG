@@ -26,3 +26,8 @@ MonoBehaviour:
   grantedKeywords: 
   artifactEffect: {fileID: 0}
   deathrattle: {fileID: 0}
+  onEquip: {fileID: 0}
+  wearerPassives: []
+  turnStart: {fileID: 0}
+  turnEnd: {fileID: 11400000, guid: ae55085490f8429e984d9e2c58cf3896, type: 2}
+  rules: []

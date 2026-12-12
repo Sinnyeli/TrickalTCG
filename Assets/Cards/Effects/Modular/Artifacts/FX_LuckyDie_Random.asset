@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c68044ab1d8d4c36bb3b3f3a274e7afe, type: 3}
+  m_Name: FX_LuckyDie_Random
+  m_EditorClassIdentifier: 
+  targetType: 1
+  targetFilter: 0
+  cardRace: 0
+  cardType: 0
+  specificCard: {fileID: 0}
+  excludeSource: 0
+  outcomes:
+  - {fileID: 11400000, guid: 8b5414e009164b2db46b15c85d2dd863, type: 2}
+  - {fileID: 11400000, guid: 55e3dbc91969460e8b5393f48f62c46e, type: 2}

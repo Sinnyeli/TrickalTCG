@@ -20,6 +20,7 @@ public class SourceStateCondition : CardEffectCondition
         IsOwnersTurn,
         IsOpponentsTurn,
         OnField,
+        TookDamageThisTurn,
     }
 
     [SerializeField]
@@ -55,6 +56,8 @@ public class SourceStateCondition : CardEffectCondition
                 return CurrentSide() is PlayerSide other && other != source.Owner;
             case Check.OnField:
                 return source.Zone == CardZone.Field && source.CurrentHealth > 0;
+            case Check.TookDamageThisTurn:
+                return source.TookDamageThisTurn;
             default:
                 return false;
         }

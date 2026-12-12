@@ -17,10 +17,11 @@ public class DamageEffect : CardEffect
             if (target == null)
                 continue;
 
-            bool tookDamage = target.TakeDamage(amount, source);
+            int dealt = amount + source.EffectDamageBonus(target.Owner, false);
+            bool tookDamage = target.TakeDamage(dealt, source);
 
             Debug.Log(
-                $"{source.Data.cardName} dealt {amount} damage to " + $"{target.Data.cardName}."
+                $"{source.Data.cardName} dealt {dealt} damage to " + $"{target.Data.cardName}."
             );
 
             if (tookDamage && target.CurrentHealth > 0)
@@ -45,7 +46,7 @@ public class DamageEffect : CardEffect
         if (source == null || target == null)
             return;
 
-        target.TakeDamage(amount);
+        target.TakeDamage(amount + source.EffectDamageBonus(target.Side, true));
 
         Debug.Log($"{source.Data.cardName} dealt {amount} damage to " + $"{target.Side} Hero.");
     }

@@ -47,6 +47,8 @@ public class DynamicDamageEffect : CardEffect
             if (amount <= 0)
                 continue;
 
+            amount += source.EffectDamageBonus(target.Owner, false);
+
             bool damaged = target.TakeDamage(amount, source);
 
             if (damaged && target.CurrentHealth > 0)

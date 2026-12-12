@@ -24,6 +24,13 @@ MonoBehaviour:
   unlimitedCopies: 0
   attackBonus: 3
   healthBonus: 1
-  grantedKeywords: 
+  grantedKeywords: 02000000
   artifactEffect: {fileID: 0}
   deathrattle: {fileID: 0}
+  onEquip: {fileID: 0}
+  wearerPassives: []
+  turnStart: {fileID: 0}
+  turnEnd: {fileID: 0}
+  rules:
+  - rule: 3
+    amount: 2

@@ -586,6 +586,7 @@ public class EffectManager : MonoBehaviour
                 continue;
 
             ResolveTurnStart(minion);
+            ResolveArtifactTurnEffects(minion, true);
         }
     }
 
@@ -607,6 +608,22 @@ public class EffectManager : MonoBehaviour
                 continue;
 
             ResolveTurnEnd(minion);
+            ResolveArtifactTurnEffects(minion, false);
+        }
+    }
+
+    /// <summary>Equipped artifacts' 턴 시작 / 턴 종료 abilities, resolved for the wearer.</summary>
+    private void ResolveArtifactTurnEffects(RuntimeCard wearer, bool turnStart)
+    {
+        foreach (RuntimeCard artifact in new List<RuntimeCard>(wearer.EquippedArtifacts))
+        {
+            if (wearer.Zone != CardZone.Field || wearer.CurrentHealth <= 0)
+                return;
+            if (!(artifact?.Data is ArtifactData data))
+                continue;
+            CardEffect effect = turnStart ? data.TurnStart : data.TurnEnd;
+            if (effect != null)
+                ResolveEffect(wearer, effect);
         }
     }
 
