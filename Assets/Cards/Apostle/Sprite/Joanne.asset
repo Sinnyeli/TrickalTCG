@@ -20,7 +20,7 @@ MonoBehaviour:
   onDrawEffects: []
   collectible: 1
   unlimitedCopies: 0
-  attack: 3
+  attack: 4
   health: 5
   cardRace: 0
   additionalRaces: 

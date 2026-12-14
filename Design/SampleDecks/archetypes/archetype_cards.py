@@ -47,8 +47,8 @@ M('A_ALETTE', '알레트', 3, 2, 5, 'L', ('Taunt', 'Endure'))
 M('A_HILDE', '힐데', 4, 2, 5, 'L', bc_heal_hero=4)
 M('A_CATHY', '캐시', 3, 2, 2, 'L', ('Shock', 'Stealth'))
 # Sprite bread
-M('A_RICOTA', '리코타', 3, 2, 3, 'S', turn_end_create='S_BREAD')
-M('A_ASHUR', '에슈르', 4, 3, 4, 'S', res_create='S_BREAD')
+M('A_RICOTA', '리코타', 3, 3, 3, 'S', turn_end_create='S_BREAD')
+M('A_ASHUR', '에슈르', 4, 3, 5, 'S', res_create='S_BREAD')
 M('A_PATRA', '파트라', 3, 3, 2, 'S', create=['S_MINT'])
 M('A_MARIE', '마리', 3, 3, 3, 'S', bombs=3)
 M('A_NERE', '네르', 4, 3, 3, 'S', sprite_hp_aura=1)
@@ -83,7 +83,7 @@ Unit.ab = _ab
 _orig_atk = Unit.atk
 def _atk(self, g):
     if getattr(g, '_vivi_combat', False) and any(u.ab('vivi') for u in g.board[self.owner]):
-        return max(0, self.hp(g))
+        return max(0, self.maxhp(g))  # 비비: maximum Health
     return _orig_atk(self, g)
 Unit.atk = _atk
 

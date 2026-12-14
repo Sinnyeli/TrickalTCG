@@ -21,7 +21,7 @@ MonoBehaviour:
   collectible: 1
   unlimitedCopies: 0
   attack: 3
-  health: 2
+  health: 3
   cardRace: 0
   additionalRaces: 
   keywords: 

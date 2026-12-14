@@ -21,7 +21,7 @@ MonoBehaviour:
   collectible: 1
   unlimitedCopies: 0
   attack: 3
-  health: 4
+  health: 5
   cardRace: 0
   keywords: 
   battlecry: {fileID: 0}

@@ -114,6 +114,8 @@ Real card assets loaded from the project (by card ID).
 | CARD-15 | 모모 `A_MOMO` | `MomoSummonsOnlyOne` |
 | CARD-16 | 리코타 `A_RICOTA`, 나이아 `A_NAIA` | `RicotaAndNaia` |
 | CARD-17 | 레비 `A_LEVI`, 레비의 졸업식 `S_LEVI_GRADUATION` | `LeviGraduationSkipsTurn` |
+| CARD-18 | 비비 `A_VIVI` (maximum Health) | `ViviUsesMaximumHealth` |
+| CARD-19 | 빵 `S_BREAD` (+2/+1) | `BreadGivesTwoOne` |
 
 ## Artifacts
 

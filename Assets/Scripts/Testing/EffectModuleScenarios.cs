@@ -580,5 +580,24 @@ public static partial class BattleScenarios
         BattleSandbox.Expect(s.Game.GetBattlefield(Me).PlayCard(played), "PlayCard failed.");
         BattleSandbox.ExpectEqual(1, probe.TimesResolved, "등장 runs after PlayCard");
     }
+    [BattleScenario("CARD-18", "비비: allies deal combat damage equal to their maximum Health, even when damaged")]
+    public static void ViviUsesMaximumHealth(BattleSandbox s)
+    {
+        RuntimeCard vivi = s.Summon(BattleSandbox.LoadMonster("A_VIVI"), Me);
+        RuntimeCard wall = s.Summon(1, 6, Me);
+        wall.TakeDamage(4);
+        BattleSandbox.ExpectEqual(6, wall.GetCombatDamage(), "damaged 1/6 wall's combat damage");
+        BattleSandbox.ExpectEqual(vivi.GetMaxHealth(), vivi.GetCombatDamage(), "비비's own combat damage");
+    }
+
+    [BattleScenario("CARD-19", "빵: gives +2/+1")]
+    public static void BreadGivesTwoOne(BattleSandbox s)
+    {
+        var bread = BattleSandbox.LoadCard<SpellData>("S_BREAD");
+        RuntimeCard unit = s.Summon(1, 1, Me);
+        foreach (CardEffect effect in bread.SpellEffects)
+            effect.Resolve(s.Card(bread, Me), new List<RuntimeCard> { unit });
+        ExpectStats(unit, 3, 2, "unit after 빵");
+    }
 }
 #endif

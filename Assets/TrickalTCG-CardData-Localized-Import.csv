@@ -33,7 +33,7 @@ Apostle,A_RUDD,Rudd,"Whenever Rudd gains stats, gain an additional +1/+1.",7,8,8
 Apostle,A_SYLPHYR,Sylphyr,Values are fixed at 3.,3,3,3,Dragon,,true,false,,,,3,Sylphyr,실피르,Values are fixed at 3.,수치는 3으로 고정.
 Apostle,A_SYLVIA,Sylvia,Taunt. Endure.,6,4,9,Dragon,Taunt;Endure,true,false,,,,3,Syliva,실비아,Taunt. Endure.,도발. 참기.
 Apostle,A_THYST,Thyst,Battlecry: Create a random item from Thyst's questionable merchandise.,4,2,3,Dragon,,true,false,,,,3,Thyst,시스트,Battlecry: Create a random item from Thyst's questionable merchandise.,등장: 시스트의 수상한 상품 중 무작위 아이템 1개 생성.
-Apostle,A_VIVI,Vivi,Passive: Friendly units deal combat damage using their Health instead of Attack.,4,2,6,Dragon,,true,false,,,,3,Vivi,비비,Passive: Friendly units deal combat damage using their Health instead of Attack.,아군은 공격력 대신 체력으로 전투 피해를 줌.
+Apostle,A_VIVI,Vivi,Passive: Friendly units deal combat damage equal to their maximum Health.,4,2,6,Dragon,,true,false,,,,3,Vivi,비비,Passive: Friendly units deal combat damage equal to their maximum Health.,아군 유닛은 최대 체력으로 전투 피해를 줍니다.
 Apostle,A_ARUKO,Aruko,Battlecry: Dance Battle (All units attack a random unit),6,4,5,Elemental,,true,false,,,,3,Aruko,아루코,Battlecry: Dance Battle (All units attack a random unit),등장: 댄스 배틀. 모든 유닛이 무작위 유닛을 공격.
 Apostle,A_AYLA,Ayla,Deathrattle: Deal Damage Equal to Damage Taken,3,1,1,Sprite,,true,false,,,,3,Ayla,아일라,Deathrattle: Deal Damage Equal to Damage Taken,퇴장: 받은 피해만큼 피해.
 Apostle,A_BIGWOOD,Bigwood,"Taunt, Endure.",7,4,10,Elemental,Taunt;Endure,true,false,,,,3,Bigwood,빅우드,"Taunt, Endure.",도발. 참기.
@@ -82,11 +82,11 @@ Apostle,A_SPEAKI,Speaki,Battlecry: Choose another unit. Copy its Attack and Heal
 Apostle,A_VELA,Vela,Battlecry: Transform a Minion into Pumpkin,3,2,1,Ghost,Bypass,true,false,,,,3,Vela,벨라,Battlecry: Transform a Minion into Pumpkin,등장: 유닛을 호박으로 변신.
 Apostle,A_VEROO,Veroo,Battlecry: Draw a Maison,3,1,3,Ghost,Bypass,true,false,,,,3,Veroo,베루,Battlecry: Draw a Maison,등장: 메죵을 1장 뽑기.
 Apostle,A_XION,xXionXx,Bypass. Battlecry: Deal 2 damage to a unit.,2,2,2,Ghost,Bypass,true,false,,,,3,Xion,시온,Bypass. Battlecry: Deal 2 damage to a unit.,우회. 등장: 유닛에게 피해 2.
-Apostle,A_ASHUR,Ashur,Resonance: Create a Bread in your hand. ,4,3,4,Sprite,,true,false,,,,3,Ashur,에슈르,Resonance: Create a Bread in your hand.,공명: 빵을 패에 생성.
+Apostle,A_ASHUR,Ashur,Resonance: Create a Bread in your hand. ,4,3,5,Sprite,,true,false,,,,3,Ashur,에슈르,Resonance: Create a Bread in your hand.,공명: 빵을 패에 생성.
 Apostle,A_CHLOE,Chloe,Battlecry: Summon a Sebastian,5,3,3,Sprite,,true,false,,,,3,Chloe,클로에,Battlecry: Summon a Sebastian,등장: 세바스찬 소환.
 Apostle,A_CMAYO,Mayo (Cool),"Rush, Taunt",5,3,6,Sprite,Rush;Taunt,true,false,,,,3,Mayo (Cool),마요 (멋짐),"Rush, Taunt",속공. 도발.
 Apostle,A_ERPIN,Erpin,Battlecry: Cast all Bread in hand to self. ,5,3,4,Sprite,,true,false,,,,3,Erpin,에르핀,Battlecry: Cast all Bread in hand to self.,등장: 패의 모든 빵을 자신에게 시전.
-Apostle,A_JOANNE,Joanne,Battlecry: Create 2 Bread in Hand. ,4,3,5,Sprite,,true,false,,,,3,Joanne,죠안,Battlecry: Create 2 Bread in Hand.,등장: 빵 2장을 패에 생성.
+Apostle,A_JOANNE,Joanne,Battlecry: Create 2 Bread in Hand. ,4,4,5,Sprite,,true,false,,,,3,Joanne,죠안,Battlecry: Create 2 Bread in Hand.,등장: 빵 2장을 패에 생성.
 Apostle,A_KAREN,Karen,On Damage Taken: Summon a Carrot,3,2,4,Sprite,,true,false,,,,3,Karen,카렌,On Damage Taken: Summon a Carrot,피해 시 당근 1개 소환.
 Apostle,A_KYAROT,Kyarot,Battlecry: Buff all Friendly Vegetables by +2/+2,4,3,4,Sprite,Rush;Taunt,true,false,,,,4,Kyarot,캬롯,Battlecry: Buff all Friendly Vegetables by +2/+2,등장: 모든 아군 채소에게 +2/+2 부여.
 Apostle,A_KYURI,Kyuri,All cucumbers have 5/2 statline,5,5,2,Sprite,,true,false,,,,3,Kyuri,큐리,All cucumbers have 5/2 statline,모든 오이의 공격력·체력은 5/2.
@@ -95,7 +95,7 @@ Apostle,A_MAYO,Mayo,Battlecry: Create a random Artifact from Mayo's collection.,
 Apostle,A_NERE,Nere,Your sprites have +1 Health,4,3,3,Sprite,,true,false,,,,3,Nere,네르,Your sprites have +1 Health,아군 요정 방어 +1.
 Apostle,A_PATRA,Patra,Battlecry: Create a Mint Bread in your hand. ,3,3,2,Sprite,,true,false,,,,3,Patra,파트라,Battlecry: Create a Mint Bread in your hand.,등장: 민트빵을 패에 생성.
 Apostle,A_POLANG,Polang,Battlecry: Summon 3 Sprite Soldiers. Your other Sprites have +1/+1.,6,3,4,Sprite,,true,false,,,,3,Polang,폴랑,Battlecry: Summon 3 Sprite Soldiers. Your other Sprites have +1/+1.,등장: 요정 병사 3명 소환. 다른 아군 요정은 +1/+1.
-Apostle,A_RICOTA,Ricota,"At the end of the turn, create a Bread in your hand",3,2,3,Sprite,,true,false,,,,3,Ricota,리코타,"At the end of the turn, create a Bread in your hand",턴 종료: 빵을 패에 생성.
+Apostle,A_RICOTA,Ricota,"At the end of the turn, create a Bread in your hand",3,3,3,Sprite,,true,false,,,,3,Ricota,리코타,"At the end of the turn, create a Bread in your hand",턴 종료: 빵을 패에 생성.
 Apostle,A_RONNIE,Ronnie,Deathrattle: Create a Broken Recorder in your hand.,3,4,3,Sprite,,true,false,,,,3,Ronnie,로니,Deathrattle: Create a Broken Recorder in your hand.,퇴장: 망가진 녹음기를 패에 생성.
 Apostle,A_SASHA,Sasha,Battlecry: Create a Tumbler in your hand. ,4,3,3,Sprite,,true,false,,,,3,Sasha,사샤,Battlecry: Create a Tumbler in your hand.,등장: 텀블러를 패에 생성.
 Apostle,A_SHUPANG,Shupang,"Rush. Battlecry: Draw a card. At the end of your turn, return to hand.",3,2,1,Sprite,Rush,true,false,,,,3,Shupang,슈팡,"Rush. Battlecry: Draw a card. At the end of your turn, return to hand.",속공. 등장: 카드 1장 뽑기. 턴 종료: 패로 복귀.
@@ -125,7 +125,7 @@ Monster,M_SPRITESOLDIER,Sprite Soldier,,1,1,1,Sprite,,true,false,,,,,Sprite Sold
 Monster,M_CUCUMBER,Cucumber,Rush,1,1,1,Vegetable,Rush,false,false,,,,,Cucumber,오이,Rush,속공.
 Monster,M_PUMPKIN,Pumpkin,Bypass,1,1,1,Sprite,Bypass,false,false,,,,,Pumpkin,호박,Bypass,우회.
 Spell,S_BOMB,Bomb,뽑으면 폭발합니다.,0,,,,,false,false,,,,,Bomb,폭탄,Explodes when drawn.,뽑으면 폭발.
-Spell,S_BREAD,Bread,Buff a unit by +1/+1,1,,,,,false,false,,,,,Bread,빵,Buff a unit by +1/+1,유닛에게 +1/+1 부여.
+Spell,S_BREAD,Bread,Give a unit +2/+1.,1,,,,,false,false,,,,,Bread,빵,Give a unit +2/+1.,유닛에게 +2/+1 부여.
 Spell,S_FARM,Farm,,2,,,,,true,false,,,,,Farm,농사짓기,,
 Spell,S_MAKASHA,MakashasLaugh,Makes Makasha Laugh Noise,0,,,,,false,false,,,,,Ehehe,이히히,Makes Makasha Laugh Noise,마카샤의 웃음소리를 재생.
 Spell,S_MOW,Master of Weapon,"아군 유닛 하나에게 ""공격할 때마다 +1/+1을 얻습니다.""를 부여합니다.",1,,,,,true,false,,,,,Master of Weapon,무기의 달인,"Give a friendly unit ""Whenever this unit attacks, gain +1/+1.""","아군 유닛 하나에게 ""공격할 때마다 +1/+1을 얻습니다.""를 부여합니다."
@@ -263,7 +263,7 @@ Monster,M_DRONE_U,드론 U형,,3,3,3,Machine,,true,false,,,,,,드론 U형,,
 Monster,M_FURRY,퍼리,,1,2,2,Beastfolk,,true,false,,,,,,퍼리,,
 Monster,M_BLANKET_GHOST,이불령,Bypass,2,2,3,Ghost,Bypass,true,false,,,,,,이불령,Bypass,우회.
 Monster,M_LOW_SUGAR_FAIRY,저혈당 요정,등장: 무작위 채소 몬스터 하나를 생성한다.,3,2,3,Sprite,,true,false,,,,,,저혈당 요정,Battlecry: Create a random Vegetable Monster.,등장: 무작위 채소 몬스터 1개 생성.
-Monster,M_HIGH_SUGAR_FAIRY,고혈당 요정,등장: 「빵」을 생성한다.,3,3,2,Sprite,,true,false,,,,,,고혈당 요정,Battlecry: Create a Bread.,등장: 「빵」 생성.
+Monster,M_HIGH_SUGAR_FAIRY,고혈당 요정,등장: 「빵」을 생성한다.,3,3,3,Sprite,,true,false,,,,,,고혈당 요정,Battlecry: Create a Bread.,등장: 「빵」 생성.
 Monster,M_HOBAGING,호바깅,퇴장: 호박 몬스터 하나를 소환한다.,3,3,3,Vegetable,,true,false,,,,,,호바깅,Deathrattle: Summon a Pumpkin Monster.,퇴장: 호박 몬스터 1개 소환.
 Monster,M_SHAYDIA_FAN,셰이디아 극성팬,Bypass,2,3,2,Ghost,Bypass,true,false,,,,,,셰이디아 극성팬,Bypass,우회.
 Monster,M_BEASTFOLK_BERSERKER,수인 광전사,피해를 받은 상태라면 공격 +1.,3,4,2,Beastfolk,,true,false,,,,,,수인 광전사,"While damaged, gain +1 Attack.",피해 상태면 공격 +1.

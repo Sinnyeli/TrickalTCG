@@ -797,7 +797,7 @@ public class RuntimeCard
                     && ally.CurrentHealth > 0
                     && ally.HasActiveAbility<ViviHealthCombatEffect>()
                 )
-                    return Mathf.Max(0, CurrentHealth);
+                    return Mathf.Max(0, GetMaxHealth()); // 비비: allies hit with their maximum Health
         return GetAttack();
     }
 

@@ -33,7 +33,7 @@ Apostle,A_RUDD,Rudd,"Whenever Rudd gains stats, gain an additional +1/+1.",7,8,8
 Apostle,A_SYLPHYR,Sylphyr,Values are fixed at 3.,3,3,3,Dragon,,true,false,,,,3
 Apostle,A_SYLVIA,Sylvia,Taunt. Endure.,6,4,9,Dragon,Taunt;Endure,true,false,,,,3
 Apostle,A_THYST,Thyst,Battlecry: Create a random item from Thyst's questionable merchandise.,4,2,3,Dragon,,true,false,,,,3
-Apostle,A_VIVI,Vivi,Passive: Friendly units deal combat damage using their Health instead of Attack.,4,2,6,Dragon,,true,false,,,,3
+Apostle,A_VIVI,Vivi,Passive: Friendly units deal combat damage equal to their maximum Health.,4,2,6,Dragon,,true,false,,,,3
 Apostle,A_ARUKO,Aruko,Battlecry: Dance Battle (All units attack a random unit),6,4,5,Elemental,,true,false,,,,3
 Apostle,A_AYLA,Ayla,Deathrattle: Deal Damage Equal to Damage Taken,3,1,1,Sprite,,true,false,,,,3
 Apostle,A_BIGWOOD,Bigwood,"Taunt, Endure.",7,4,10,Elemental,Taunt;Endure,true,false,,,,3
@@ -82,11 +82,11 @@ Apostle,A_SPEAKI,Speaki,Battlecry: Choose another unit. Copy its Attack and Heal
 Apostle,A_VELA,Vela,Battlecry: Transform a Minion into Pumpkin,3,2,1,Ghost,Bypass,true,false,,,,3
 Apostle,A_VEROO,Veroo,Battlecry: Draw a Maison,3,1,3,Ghost,Bypass,true,false,,,,3
 Apostle,A_XION,xXionXx,Bypass. Battlecry: Deal 2 damage to a unit.,2,2,2,Ghost,Bypass,true,false,,,,3
-Apostle,A_ASHUR,Ashur,Resonance: Create a Bread in your hand. ,4,3,4,Sprite,,true,false,,,,3
+Apostle,A_ASHUR,Ashur,Resonance: Create a Bread in your hand. ,4,3,5,Sprite,,true,false,,,,3
 Apostle,A_CHLOE,Chloe,Battlecry: Summon a Sebastian,5,3,3,Sprite,,true,false,,,,3
 Apostle,A_CMAYO,Mayo (Cool),"Rush, Taunt",5,3,6,Sprite,Rush;Taunt,true,false,,,,3
 Apostle,A_ERPIN,Erpin,Battlecry: Cast all Bread in hand to self. ,5,3,4,Sprite,,true,false,,,,3
-Apostle,A_JOANNE,Joanne,Battlecry: Create 2 Bread in Hand. ,4,3,5,Sprite,,true,false,,,,3
+Apostle,A_JOANNE,Joanne,Battlecry: Create 2 Bread in Hand. ,4,4,5,Sprite,,true,false,,,,3
 Apostle,A_KAREN,Karen,On Damage Taken: Summon a Carrot,3,2,4,Sprite,,true,false,,,,3
 Apostle,A_KYAROT,Kyarot,Battlecry: Buff all Friendly Vegetables by +2/+2,4,3,4,Sprite,Rush;Taunt,true,false,,,,4
 Apostle,A_KYURI,Kyuri,All cucumbers have 5/2 statline,5,5,2,Sprite,,true,false,,,,3
@@ -95,7 +95,7 @@ Apostle,A_MAYO,Mayo,Battlecry: Create a random Artifact from Mayo's collection.,
 Apostle,A_NERE,Nere,Your sprites have +1 Health,4,3,3,Sprite,,true,false,,,,3
 Apostle,A_PATRA,Patra,Battlecry: Create a Mint Bread in your hand. ,3,3,2,Sprite,,true,false,,,,3
 Apostle,A_POLANG,Polang,Battlecry: Summon 3 Sprite Soldiers. Your other Sprites have +1/+1.,6,3,4,Sprite,,true,false,,,,3
-Apostle,A_RICOTA,Ricota,"At the end of the turn, create a Bread in your hand",3,2,3,Sprite,,true,false,,,,3
+Apostle,A_RICOTA,Ricota,"At the end of the turn, create a Bread in your hand",3,3,3,Sprite,,true,false,,,,3
 Apostle,A_RONNIE,Ronnie,Deathrattle: Create a Broken Recorder in your hand.,3,4,3,Sprite,,true,false,,,,3
 Apostle,A_SASHA,Sasha,Battlecry: Create a Tumbler in your hand. ,4,3,3,Sprite,,true,false,,,,3
 Apostle,A_SHUPANG,Shupang,"Rush. Battlecry: Draw a card. At the end of your turn, return to hand.",3,2,1,Sprite,Rush,true,false,,,,3
@@ -125,7 +125,7 @@ Monster,M_SPRITESOLDIER,Sprite Soldier,,1,1,1,Sprite,,true,false,,,,
 Monster,M_CUCUMBER,Cucumber,Rush,1,1,1,Vegetable,Rush,false,false,,,,
 Monster,M_PUMPKIN,Pumpkin,Bypass,1,1,1,Sprite,Bypass,false,false,,,,
 Spell,S_BOMB,Bomb,뽑으면 폭발합니다.,0,,,,,false,false,,,,
-Spell,S_BREAD,Bread,Buff a unit by +1/+1,1,,,,,false,false,,,,
+Spell,S_BREAD,Bread,Give a unit +2/+1.,1,,,,,false,false,,,,
 Spell,S_FARM,Farm,,2,,,,,true,false,,,,
 Spell,S_MAKASHA,MakashasLaugh,Makes Makasha Laugh Noise,0,,,,,false,false,,,,
 "Spell","S_MOW","Master of Weapon","아군 유닛 하나에게 ""공격할 때마다 +1/+1을 얻습니다.""를 부여합니다.","1","","","","","true","false","","","",""
@@ -263,7 +263,7 @@ Monster,M_DRONE_U,드론 U형,,3,3,3,Machine,,true,false,,,,
 Monster,M_FURRY,퍼리,,1,2,2,Beastfolk,,true,false,,,,
 Monster,M_BLANKET_GHOST,이불령,Bypass,2,2,3,Ghost,Bypass,true,false,,,,
 Monster,M_LOW_SUGAR_FAIRY,저혈당 요정,등장: 무작위 채소 몬스터 하나를 생성한다.,3,2,3,Sprite,,true,false,,,,
-Monster,M_HIGH_SUGAR_FAIRY,고혈당 요정,등장: 「빵」을 생성한다.,3,3,2,Sprite,,true,false,,,,
+Monster,M_HIGH_SUGAR_FAIRY,고혈당 요정,등장: 「빵」을 생성한다.,3,3,3,Sprite,,true,false,,,,
 Monster,M_HOBAGING,호바깅,퇴장: 호박 몬스터 하나를 소환한다.,3,3,3,Vegetable,,true,false,,,,
 Monster,M_SHAYDIA_FAN,셰이디아 극성팬,Bypass,2,3,2,Ghost,Bypass,true,false,,,,
 Monster,M_BEASTFOLK_BERSERKER,수인 광전사,피해를 받은 상태라면 공격 +1.,3,4,2,Beastfolk,,true,false,,,,
