@@ -16,6 +16,7 @@ public sealed class BattleScenarioAttribute : Attribute
         : Id.StartsWith("MOD") ? "Modules"
         : Id.StartsWith("CARD") ? "Cards"
         : Id.StartsWith("ART") ? "Artifacts"
+        : Id.StartsWith("DECK") ? "Decks"
         : "Rules";
 
     public BattleScenarioAttribute(string id, string summary)

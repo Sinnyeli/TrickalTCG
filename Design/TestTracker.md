@@ -11,7 +11,7 @@ that run automatically as EditMode tests, so a fix can't quietly break again.
 3. Click **Run All**, or right-click one test to run it alone. A failure message says what was
    expected and what happened instead.
 
-The **Regression**, **Rules**, **Modules**, **Cards** and **Artifacts** categories in the Test Runner's category filter show one group at a time.
+The **Regression**, **Rules**, **Modules**, **Cards**, **Artifacts** and **Decks** categories in the Test Runner's category filter show one group at a time.
 
 ## How it fits together
 
@@ -130,6 +130,12 @@ Real artifact assets, equipped through the same action the player uses. Scenario
 | ART-07 | 날씨는 맑음 카드 (negate freeze once) | `ClearWeatherBlocksFreezeOnce` |
 | ART-08 | 부서진 리코더 (equip on enemies) | `BrokenRecorderGoesOnEnemies` |
 | ART-09 | 30KG 케틀벨 (no attack the turn it is equipped) | `KettlebellStopsAttackThisTurn` |
+
+## Decks
+
+| ID | Check | Scenarios |
+| --- | --- | --- |
+| DECK-01 | The sample decks in `Assets/Decks/Samples` are legal | `SampleDecksAreLegal` |
 
 ## Open questions
 
