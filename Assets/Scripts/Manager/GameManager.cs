@@ -189,8 +189,8 @@ public class GameManager : MonoBehaviour
         // Opponent
         opponentDeckManager.InitializeDeck();
         SetUpCommander(PlayerSide.Opponent);
-        int opponentStartingCards =
-            BattleSession.OpponentType == BattleOpponentType.RemotePlayer ? startingHandSize : 1;
+        // Both sides start with the same hand size (the AI used to start with a single card).
+        int opponentStartingCards = startingHandSize;
         for (int i = 0; i < opponentStartingCards; i++)
             DrawCard(PlayerSide.Opponent);
     }

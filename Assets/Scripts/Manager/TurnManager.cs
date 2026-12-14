@@ -13,6 +13,14 @@ public class TurnManager : MonoBehaviour
     private bool timerRunning;
     private bool endingTurn;
 
+    // Second-player compensation: the side that did not go first gets +1 mana (this turn only)
+    // on each of its first turns. Balance simulation: Design/SampleDecks/README.md.
+    public const int SecondPlayerBonusTurns = 3;
+    private PlayerSide firstSide = PlayerSide.Player;
+    private int secondSideTurnsStarted;
+
+    public PlayerSide FirstSide => firstSide;
+
     // Turns to skip per side (for example "레비의 졸업식": skip the opponent's next turn).
     private int playerSkippedTurns;
     private int opponentSkippedTurns;
@@ -127,6 +135,8 @@ public class TurnManager : MonoBehaviour
         playerMana = 0;
         opponentMana = 0;
         currentSide = PlayerSide.Player;
+        firstSide = currentSide;
+        secondSideTurnsStarted = 0;
         StartTurn();
 
         /*        Debug.Log(
@@ -153,6 +163,15 @@ public class TurnManager : MonoBehaviour
 
             opponentMana = opponentMaxMana;
             GameManager.Instance.OpponentBattlefieldManager.RefreshAttackers(PlayerSide.Opponent);
+        }
+
+        // The second player's first turns: +1 mana for this turn only (it does not raise max mana).
+        if (currentSide != firstSide && secondSideTurnsStarted++ < SecondPlayerBonusTurns)
+        {
+            if (currentSide == PlayerSide.Player)
+                playerMana++;
+            else
+                opponentMana++;
         }
 
         GameManager.Instance.EffectManager.TriggerTurnStart(currentSide);

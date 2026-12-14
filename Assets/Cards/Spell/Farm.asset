@@ -15,7 +15,7 @@ MonoBehaviour:
   cardID: S_FARM
   cardName: Farm
   description: Summon a random Vegetable Monster.
-  manaCost: 1
+  manaCost: 2
   artwork: {fileID: 0}
   onDrawEffects: []
   collectible: 1

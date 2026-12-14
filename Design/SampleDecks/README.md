@@ -1,11 +1,34 @@
 # 샘플 덱 3종과 밸런스 시뮬레이션
 
-## 덱 위치
+## 덱 위치와 지급
 
-- 덱 에셋: `Assets/Decks/Samples/` (`SampleDeck_JubeeSwarm`, `SampleDeck_VegetableRush`, `SampleDeck_BeastfolkTribal`)
-- **내 계정에 넣기**: Unity에서 **Tools › Decks › Add Sample Decks To All Local Accounts**. 게임에서 계정을 한 번 만든 뒤 실행하면 덱 선택 화면에 "샘플: …" 덱 3개가 생깁니다.
+- 덱 에셋: `Assets/Resources/StarterDecks/` (`SampleDeck_JubeeSwarm`, `SampleDeck_VegetableRush`, `SampleDeck_BeastfolkTribal`)
+- **새 계정**: 회원가입하면 세 덱이 "쥬비 스웜", "채소 러시", "수인 트라이벌"이라는 이름으로 덱 목록에 들어갑니다(`StarterDecks`). 일반 덱처럼 수정·삭제할 수 있습니다.
+- **이미 있는 계정**: Unity에서 **Tools › Decks › Add Starter Decks To All Local Accounts**.
 - **AI에게 쓰게 하기**: Battlefield 씬의 `MatchSetup` 오브젝트에서 `Jubee Deck` 칸에 덱 에셋을 넣으면 됩니다.
-- 자동 테스트 DECK-01이 세 덱이 덱 규칙(30장, 매수 제한, 수집 가능 카드, 몬스터 커맨더)을 지키는지 검사합니다.
+- 자동 테스트: DECK-01(세 덱이 덱 규칙을 지키는지), RULE-09(후공 마나 보정).
+
+## 적용한 변경
+
+| 변경 | 내용 |
+| --- | --- |
+| 후공 보정 | 후공은 첫 3턴 동안 그 턴에만 마나 +1 (`TurnManager.SecondPlayerBonusTurns`) |
+| 시작 패 | AI 상대도 플레이어와 같은 5장으로 시작 (전에는 1장) |
+| 농사짓기 | 1코스트 → **2코스트** |
+| 쥬비 | 1/1 → **1/2** |
+| 쥬비 스웜 덱 | 루파루 2장 → 머곰 2장 |
+
+### 적용 후 결과 (매치업당 3,000판)
+
+| 매치업 | 승률 | 선공 승률 |
+| --- | --- | --- |
+| 쥬비 스웜 vs 채소 러시 | 52% : 48% | 39% |
+| 쥬비 스웜 vs 수인 트라이벌 | 54% : 46% | 49% |
+| 채소 러시 vs 수인 트라이벌 | 52% : 48% | 38% |
+
+덱별 승률: 쥬비 스웜 53%, 채소 러시 50%, 수인 트라이벌 47%. 미러전 포함 선공 승률은 평균 44%로, 후공이 살짝 유리합니다. 실제 플레이에서 후공이 너무 유리하면 보정 턴을 3 → 2로 줄이면 됩니다(시뮬레이션상 선공 약 60%).
+
+아래는 변경 전에 진행한 분석입니다.
 
 ## 1. 쥬비 스웜 (정령)
 
@@ -134,10 +157,14 @@
 
 ## 다시 돌려 보기
 
+기본값은 적용된 규칙(후공 보정 3턴, 농사짓기 2코, 쥬비 1/2)입니다.
+
 ```bash
 python3 Design/SampleDecks/balance_sim.py 2000
 ```
 
+변경 전 규칙과 비교하려면(쥬비는 1/2 그대로):
+
 ```bash
-python3 Design/SampleDecks/balance_sim.py 2000 --second-bonus 3 --farm-cost 2
+python3 Design/SampleDecks/balance_sim.py 2000 --second-bonus 0 --farm-cost 1
 ```

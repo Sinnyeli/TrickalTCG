@@ -10,7 +10,7 @@ import random, sys, statistics
 from dataclasses import dataclass, field
 
 HERO_HP, BOARD, HAND, START_HAND, MAX_MANA = 20, 6, 7, 5, 10
-SECOND_BONUS_TURNS = 0  # --second-bonus N: the second player gets +1 mana on its first N turns
+SECOND_BONUS_TURNS = 3  # --second-bonus N: the second player gets +1 mana on its first N turns
 
 # ---------------------------------------------------------------- card table
 # kind: M monster, S spell, A artifact. race: S sprite, E elemental, B beastfolk, V vegetable
@@ -20,7 +20,7 @@ def S(id, name, cost, **ab): C[id] = dict(id=id, name=name, kind='S', cost=cost,
 def A(id, name, cost, atk, hp, **ab): C[id] = dict(id=id, name=name, kind='A', cost=cost, atk=atk, hp=hp, ab=ab)
 
 # Jubee swarm (Elemental)
-M('A_JUBEE', '쥬비', 2, 1, 1, 'E', jubee=True)
+M('A_JUBEE', '쥬비', 2, 1, 2, 'E', jubee=True)
 M('M_DONGSEOK', '동석', 3, 1, 6, '', ('Taunt',))
 M('M_LUPARU', '루파루', 2, 2, 3)
 M('A_GUIN', '그윈', 3, 2, 4, 'B', draw=1)
@@ -47,7 +47,7 @@ M('A_JOANNE', '죠안', 4, 3, 5, 'S', create=['S_BREAD', 'S_BREAD'], bread_on_sp
 M('A_ERPIN', '에르핀', 5, 3, 4, 'S', eat_bread=True)
 M('A_POLANG', '폴랑', 6, 3, 4, 'S', summon=['M_SPRITESOLDIER'] * 3, sprite_aura=(1, 1))
 M('M_SPRITESOLDIER', '요정 병사', 1, 1, 1, 'S')
-S('S_FARM', '농사짓기', 1, summon_random=['M_CARROT', 'M_CUCUMBER', 'M_GOMOGUJI', 'M_HANIPCHO', 'M_HOBAGING', 'M_SANSAMO'])
+S('S_FARM', '농사짓기', 2, summon_random=['M_CARROT', 'M_CUCUMBER', 'M_GOMOGUJI', 'M_HANIPCHO', 'M_HOBAGING', 'M_SANSAMO'])
 S('S_BREAD', '빵', 1, buff=(1, 1))
 S('S_VANGUARD', '선봉대', 1, buff_leftmost=(3, 1))
 S('S_HEALTHY_BODY', '건강한 신체', 2, buff=(2, 2))
@@ -373,8 +373,8 @@ if __name__ == '__main__':
     import argparse
     ap = argparse.ArgumentParser(description='Simulate the sample decks against each other.')
     ap.add_argument('games', nargs='?', type=int, default=2000, help='games per matchup')
-    ap.add_argument('--second-bonus', type=int, default=0, help='second player +1 mana on its first N turns')
-    ap.add_argument('--farm-cost', type=int, default=1, help='cost of 농사짓기')
+    ap.add_argument('--second-bonus', type=int, default=3, help='second player +1 mana on its first N turns')
+    ap.add_argument('--farm-cost', type=int, default=2, help='cost of 농사짓기')
     args = ap.parse_args()
     SECOND_BONUS_TURNS = args.second_bonus
     C['S_FARM']['cost'] = args.farm_cost

@@ -71,6 +71,8 @@ public class LoginUI : MonoBehaviour
         if (registration)
         {
             bool registered = LocalAccountSession.Store.Register(id, password, out var error);
+            if (registered)
+                StarterDecks.InstallFor(LocalAccountSession.Store, id);
             SetStatus(registered ? "Registered. Press Login to sign in." : error);
         }
         else

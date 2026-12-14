@@ -72,6 +72,7 @@ on-screen notice, which needs the battle UI.
 | RULE-06 | A played commander that dies stays dead | `PlayedCommanderDiesNormally` |
 | RULE-07 | 2회 공격 (DoubleAttack): two attacks per turn, reset next turn | `DoubleAttackTwicePerTurn` |
 | RULE-08 | A skipped turn passes straight back to the other side, once | `SkippedTurnPassesBack` |
+| RULE-09 | The second player gets +1 mana on each of its first 3 turns | `SecondPlayerManaBonus` |
 
 ## Effect modules
 
@@ -135,11 +136,4 @@ Real artifact assets, equipped through the same action the player uses. Scenario
 
 | ID | Check | Scenarios |
 | --- | --- | --- |
-| DECK-01 | The sample decks in `Assets/Decks/Samples` are legal | `SampleDecksAreLegal` |
-
-## Open questions
-
-- `Assets/TrickalTCG-CardData-Localized-Import.csv` and `...Import(1).csv` hold different card data
-  (Butter's name, Momo's cost and text, Frostnova Fridge stats). Decide which is current and delete the other.
-- AI opponents start with 1 card while remote opponents draw the full starting hand (`GameManager.StartGame`).
-  Confirm that's intended.
+| DECK-01 | The starter decks in `Assets/Resources/StarterDecks` are legal | `SampleDecksAreLegal` |

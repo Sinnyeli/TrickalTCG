@@ -42,7 +42,7 @@ Apostle,A_CAESAR,Caesar,Battlecry: Destroy an enemy unit.,6,4,4,Elemental,,true,
 Apostle,A_GAVIA,Gavia,On Damage Taken: Deal 1 damage to all enemy units.,5,3,6,Elemental,,true,false,,,,3,Gavia,가비아,On Damage Taken: Deal 1 damage to all enemy units.,피해 시 모든 적 유닛에게 피해 1.
 Apostle,A_IFRIT,Ifrit,Deathrattle: Equip Sword of Ifrit to Random Ally Minion,4,2,2,Elemental,,true,false,,,,3,Ifrit,이프리트,Deathrattle: Equip Sword of Ifrit to Random Ally Minion,퇴장: 무작위 아군 유닛에게 이프리트의 검을 장착.
 Apostle,A_INKLE,Inkle,Battlecry: Create a copy of all spells in hand.,4,3,5,Elemental,,true,false,,,,3,Inkle,잉클,Battlecry: Create a copy of all spells in hand.,등장: 패의 모든 마법의 복사본 생성.
-Apostle,A_JUBEE,Jubee,Gain +1/+1 per Jubee on Field,2,1,1,Elemental,,true,true,,,,3,Jubee,쥬비,Gain +1/+1 per Jubee on Field,필드의 쥬비당 +1/+1.
+Apostle,A_JUBEE,Jubee,Gain +1/+1 per Jubee on Field,2,1,2,Elemental,,true,true,,,,3,Jubee,쥬비,Gain +1/+1 per Jubee on Field,필드의 쥬비당 +1/+1.
 Apostle,A_MIRO,Miro,Battlecry: Choose a unit. Shuffle a copy of it into your deck.,4,3,4,Elemental,,true,false,,,,3,Miro,미로,Battlecry: Choose a unit. Shuffle a copy of it into your deck.,등장: 유닛 하나를 선택하여 그 복사본을 내 덱에 섞기.
 Apostle,A_MUTE,Mute,Battlecry: Look at the top 2 cards of the enemy deck. Destroy one.,4,3,4,Elemental,,true,false,,,,3,Mute,뮤트,Battlecry: Look at the top 2 cards of the enemy deck. Destroy one.,등장: 상대 덱 맨 위 2장을 보고 하나를 파괴.
 Apostle,A_NAIA,Naia,Battlecry: Return a unit to its owner's hand.,5,3,4,Elemental,,true,false,,,,3,Naia,나이아,Battlecry: Return a unit to its owner's hand.,등장: 유닛 하나를 주인의 패로 되돌리기.
@@ -126,7 +126,7 @@ Monster,M_CUCUMBER,Cucumber,Rush,1,1,1,Vegetable,Rush,false,false,,,,,Cucumber,�
 Monster,M_PUMPKIN,Pumpkin,Bypass,1,1,1,Sprite,Bypass,false,false,,,,,Pumpkin,호박,Bypass,우회.
 Spell,S_BOMB,Bomb,뽑으면 폭발합니다.,0,,,,,false,false,,,,,Bomb,폭탄,Explodes when drawn.,뽑으면 폭발.
 Spell,S_BREAD,Bread,Buff a unit by +1/+1,1,,,,,false,false,,,,,Bread,빵,Buff a unit by +1/+1,유닛에게 +1/+1 부여.
-Spell,S_FARM,Farm,,1,,,,,true,false,,,,,Farm,농사짓기,,
+Spell,S_FARM,Farm,,2,,,,,true,false,,,,,Farm,농사짓기,,
 Spell,S_MAKASHA,MakashasLaugh,Makes Makasha Laugh Noise,0,,,,,false,false,,,,,Ehehe,이히히,Makes Makasha Laugh Noise,마카샤의 웃음소리를 재생.
 Spell,S_MOW,Master of Weapon,"아군 유닛 하나에게 ""공격할 때마다 +1/+1을 얻습니다.""를 부여합니다.",1,,,,,true,false,,,,,Master of Weapon,무기의 달인,"Give a friendly unit ""Whenever this unit attacks, gain +1/+1.""","아군 유닛 하나에게 ""공격할 때마다 +1/+1을 얻습니다.""를 부여합니다."
 Spell,S_MINT,Mint Bread,Deal 2 Damage,1,,,,,false,false,,,,,Mint,민트,Deal 2 Damage,피해 2.
