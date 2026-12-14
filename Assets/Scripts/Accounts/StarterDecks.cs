@@ -16,6 +16,7 @@ public static class StarterDecks
         ("SampleDeck_JubeeSwarm", "starter-jubee-swarm", "쥬비 스웜"),
         ("SampleDeck_VegetableRush", "starter-vegetable-rush", "채소 러시"),
         ("SampleDeck_BeastfolkTribal", "starter-beastfolk-tribal", "수인 트라이벌"),
+        ("SampleDeck_WitchSpellslinger", "starter-witch-spellslinger", "마녀 스펠슬링어"),
     };
 
     public static IEnumerable<DeckData> Load()

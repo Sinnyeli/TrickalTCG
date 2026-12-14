@@ -68,11 +68,38 @@ M('A_TIG', '티그', 5, 4, 5, 'B', ('DoubleAttack',), on_attack_self=(1, 1))
 M('A_DIANA', '디아나', 7, 6, 8, 'B', ('Taunt',), diana=True)
 M('A_OUROS', '우로스', 8, 7, 7, 'B', ouros=True)
 S('S_PROMOTION', '신분 상승', 2, buff=(2, 2))
+# Witch spellslinger (공명 = resonance: fires on every friendly unit whenever you cast a spell)
+M('A_AYA', '아야', 1, 1, 2, 'W', res_counter_draw=3)
+M('A_MAKASHA', '마카샤', 3, 2, 2, 'W', create=['S_MAKASHA'] * 3)
+M('A_PRICKLE', '프리클', 3, 2, 4, 'W', res_face=1)
+M('A_ASANA', '아사나', 3, 3, 4, 'W', res_heal_atk=True)
+M('A_LEVI', '레비', 3, 2, 2, 'W', levi=True)
+M('A_LEVI_2', '레비(졸업)', 3, 4, 4, 'W')
+M('A_SHERUM', '셰럼', 4, 3, 5, 'W', res_counter_copy=3)
+M('A_VELVET', '벨벳', 4, 4, 4, 'W', res_self=(1, 0))
+M('A_VARIE', '바리에', 5, 3, 6, 'W', recover_spells=2)
+M('A_BELITA', '벨리타', 6, 4, 6, 'W', spell_discount=1)
+S('S_MAKASHA', '이히히', 0, resonance_fodder=True)
+M('A_INKLE', '잉클', 4, 3, 5, 'E', copy_hand_spells=True)
+S('S_MEDITATION_TIME', '명상의 시간', 3, meditation=True)
+S('S_APPRENTICE_MAGE', '견습마법사', 3, damage=3)
+S('S_IGNORE_WEAK', '약자 무시', 2, destroy_low=3)
+S('S_SUSPICIOUS_POTION', '수상한 물약', 1, create_random=['S_POSHER_BERSERK', 'S_POSHER_DEFENSE', 'S_POSHER_CAFFEINE'])
+S('S_POSHER_BERSERK', '광전사 포션', 1, buff=(2, 0), self_damage=1)
+S('S_POSHER_DEFENSE', '방어 포션', 1, buff=(-1, 2))
+S('S_POSHER_CAFFEINE', '고카페인 드링크', 1, temp_buff=(2, 2), dies_at_turn_end=True)
+S('S_STRAWBERRY_CAPSULE', '딸기맛 캡슐', 1, temp_buff=(3, 0))
+S('S_SODA_CAPSULE', '소다맛 캡슐', 1, temp_buff=(0, 3))
+S('S_OPEN_RUN', '오픈런', 2, next_card_discount=2)
+S('S_MEMBERSHIP_CARD', '멤버십 카드', 1, membership=2)
+S('S_WARM_HEART', '따뜻한 마음씨', 2, heal_hero=5)
+S('S_LEVI_GRADUATION', '레비의 졸업식', 5, skip_turn=True)
 S('S_PERSONAL_TRAINING', '개인 트레이닝', 2, buff=(1, 2))
 
 DECKS = {
     '쥬비 스웜': dict(commander='A_CAESAR', cards=['A_JUBEE'] * 14 + ['M_DONGSEOK'] * 2 + ['M_MEOGOM'] * 2 + ['A_GUIN'] * 2 + ['S_SCHOLAR'] * 3 + ['S_GROUP_PROMOTION'] * 2 + ['S_SELF_IMPROVEMENT'] * 2 + ['A_BIGWOOD'] * 2 + ['AR_NERFLAG'] * 1),
     '채소 러시': dict(commander='A_KYAROT', cards=['M_HANIPCHO'] * 2 + ['M_SANSAMO'] * 2 + ['M_GOMOGUJI'] * 2 + ['M_HOBAGING'] * 2 + ['S_FARM'] * 3 + ['M_LOW_SUGAR_FAIRY'] * 2 + ['A_KAREN'] * 2 + ['A_KYAROT'] * 1 + ['A_KYURI'] * 2 + ['M_HIGH_SUGAR_FAIRY'] * 2 + ['A_JOANNE'] * 2 + ['A_ERPIN'] * 1 + ['S_VANGUARD'] * 3 + ['S_HEALTHY_BODY'] * 2 + ['A_POLANG'] * 2),
+    '마녀 스펠슬링어': dict(commander='A_BELITA', cards=['A_AYA'] * 1 + ['M_FURRY'] * 2 + ['M_SANSAMO'] * 1 + ['A_MAKASHA'] * 2 + ['A_PRICKLE'] * 2 + ['A_ASANA'] * 2 + ['M_MEOGOM'] * 2 + ['A_SHERUM'] * 2 + ['A_VELVET'] * 2 + ['S_VANGUARD'] * 3 + ['S_SELF_IMPROVEMENT'] * 2 + ['S_MEMBERSHIP_CARD'] * 2 + ['S_SUSPICIOUS_POTION'] * 1 + ['S_HEALTHY_BODY'] * 3 + ['S_IGNORE_WEAK'] * 3),
     '수인 트라이벌': dict(commander='A_DIANA', cards=['M_FURRY'] * 2 + ['A_MINX'] * 2 + ['A_CHOPI'] * 2 + ['A_DEHLIA'] * 2 + ['A_LUPO'] * 2 + ['A_EPICA'] * 2 + ['M_MEOGOM'] * 2 + ['A_GUIN'] * 2 + ['A_MARGO'] * 2 + ['A_RAN'] * 2 + ['A_BUTTER'] * 2 + ['A_LEON'] * 1 + ['A_SHURO'] * 2 + ['A_TIG'] * 2 + ['S_PROMOTION'] * 2 + ['S_PERSONAL_TRAINING'] * 1),
 }
 
@@ -92,6 +119,10 @@ class Unit:
     attacks: int = 0
     stealth: bool = False
     kills: int = 0
+    temp_atk: int = 0
+    temp_hp: int = 0
+    dies_eot: bool = False
+    counters: dict = field(default_factory=dict)
     uid: int = field(default_factory=lambda: (_uid.__setitem__(0, _uid[0] + 1), _uid[0])[1])
     kw: set = field(default_factory=set)
     def __post_init__(self):
@@ -102,11 +133,11 @@ class Unit:
     @property
     def base_hp(self): return self.d['hp']
     def atk(self, g):
-        a = self.base_atk + self.atk_mod + self.aura_atk
+        a = self.base_atk + self.atk_mod + self.aura_atk + self.temp_atk
         if self.d['id'] == 'M_CUCUMBER' and g.has(self.owner, 'cucumber_aura'): a = 5 + self.atk_mod + self.aura_atk
         return max(0, a)
     def maxhp(self, g):
-        h = self.base_hp + self.hp_mod + self.aura_hp
+        h = self.base_hp + self.hp_mod + self.aura_hp + self.temp_hp
         if self.d['id'] == 'M_CUCUMBER' and g.has(self.owner, 'cucumber_aura'): h = 2 + self.hp_mod + self.aura_hp
         return h
     def hp(self, g): return self.maxhp(g) - self.dmg
@@ -128,6 +159,12 @@ class Game:
         s.turn = first; s.turns = 0
         s.second = 1 - first; s.second_turns = 0
         s.equipped_flags = [[], []]   # (unit uid, artifact data)
+        s.graveyard = [[], []]        # spells cast, for 바리에
+        s.last_spell = [None, None]
+        s.spells_this_turn = [0, 0]
+        s.next_discount = [0, 0]
+        s.skip_next = [False, False]
+        s.attacks_blocked_until = None  # 명상의 시간: nobody attacks until this side's next turn
         for p in (0, 1):
             for _ in range(START_HAND): s.draw(p)
     # ---- helpers
@@ -223,6 +260,11 @@ class Game:
         if u.ab('lupo'):
             t = s.best_friend(p, lambda x: x is not u and x.race() == 'B')
             if t: n = 2 if t.d['id'] == 'A_TIG' else 1; s.gain(t, n, n)
+        if u.ab('copy_hand_spells'):
+            for c in [c for c in s.hands[p] if C[c]['kind'] == 'S']: s.add_hand(p, c)
+        if u.ab('recover_spells'):
+            for _ in range(u.ab('recover_spells')):
+                if s.graveyard[p]: s.add_hand(p, s.graveyard[p].pop(s.r.randrange(len(s.graveyard[p]))))
         if u.ab('eat_bread'):
             n = s.hands[p].count('S_BREAD')
             s.hands[p] = [c for c in s.hands[p] if c != 'S_BREAD']
@@ -242,10 +284,81 @@ class Game:
             t = s.best_friend(p)
             if t: s.gain(t, *ab['buff'])
         if 'buff_leftmost' in ab and s.board[p]: s.gain(s.board[p][0], *ab['buff_leftmost'])
+        if 'self_damage' in ab:
+            t = s.best_friend(p)
+            if t: s.damage(t, ab['self_damage'])
+        if 'temp_buff' in ab:
+            t = s.best_friend(p, lambda u: s.ready(u)) or s.best_friend(p)
+            if t:
+                t.temp_atk += ab['temp_buff'][0]; t.temp_hp += ab['temp_buff'][1]
+                if ab.get('dies_at_turn_end'): t.dies_eot = True
+        if 'damage' in ab:
+            t = s.enemy_target(p, ab['damage'])
+            if t: s.damage(t, ab['damage'])
+            else: s.hero[s.enemy(p)] -= ab['damage']
+        if 'destroy_low' in ab:
+            ts = [u for u in s.board[s.enemy(p)] if u.atk(s) <= ab['destroy_low'] and not u.stealth]
+            if ts: max(ts, key=lambda u: u.atk(s) + u.hp(s)).dmg += 999
+        if 'create_random' in ab: s.add_hand(p, s.r.choice(ab['create_random']))
+        if 'next_card_discount' in ab: s.next_discount[p] += ab['next_card_discount']
+        if 'membership' in ab and s.hands[p]:
+            c = max(s.hands[p], key=lambda x: C[x]['cost'])
+            if C[c]['cost'] > 0:
+                key = c + '~'
+                if key not in C: C[key] = dict(C[c], id=key, cost=max(0, C[c]['cost'] - ab['membership']))
+                s.hands[p][s.hands[p].index(c)] = key
+        if 'heal_hero' in ab: s.hero[p] = min(HERO_HP, s.hero[p] + ab['heal_hero'])
+        if 'face' in ab: s.hero[s.enemy(p)] -= ab['face']
+        if 'ping_random_enemy' in ab:
+            ts = [u for u in s.board[s.enemy(p)] if not u.stealth]
+            if ts: s.damage(s.r.choice(ts), ab['ping_random_enemy'])
+            else: s.hero[s.enemy(p)] -= ab['ping_random_enemy']
+        if 'skip_turn' in ab: s.skip_next[s.enemy(p)] = True
+        if 'meditation' in ab: s.attacks_blocked_until = p
         s.cleanup()
+        s.after_spell(p, cid)
+    def after_spell(s, p, cid):
+        s.graveyard[p].append(cid); s.last_spell[p] = cid; s.spells_this_turn[p] += 1
+        for u in list(s.board[p]):
+            if u.hp(s) <= 0: continue
+            if u.ab('res_face'): s.hero[s.enemy(p)] -= u.ab('res_face')
+            if u.ab('res_ping'):  # 공명: 1 damage to a random enemy (unit or hero)
+                ts = [x for x in s.board[s.enemy(p)] if not x.stealth and x.hp(s) > 0]
+                k = s.r.randrange(len(ts) + 1)
+                if k < len(ts): s.damage(ts[k], u.ab('res_ping'))
+                else: s.hero[s.enemy(p)] -= u.ab('res_ping')
+            if u.ab('res_self'): s.gain(u, *u.ab('res_self'))
+            if u.ab('res_heal_atk'): u.dmg = max(0, u.dmg - 1); s.gain(u, 1, 0)
+            for key, kind in (('res_counter_draw', 'draw'), ('res_counter_copy', 'copy')):
+                if u.ab(key):
+                    u.counters[key] = u.counters.get(key, 0) + 1
+                    if u.counters[key] % u.ab(key) == 0:
+                        if kind == 'draw': s.draw(p)
+                        elif s.last_spell[p]: s.add_hand(p, s.last_spell[p])
+            if u.ab('levi') and s.spells_this_turn[p] >= 5:
+                kept = (u.atk_mod, u.hp_mod); u.d = C['A_LEVI_2']; u.atk_mod, u.hp_mod = kept
+                s.add_hand(p, 'S_LEVI_GRADUATION')
+        s.cleanup()
+    def cost(s, p, cid):
+        d = C[cid]; c = d['cost'] - s.next_discount[p]
+        if d['kind'] == 'S': c -= sum(u.ab('spell_discount') or 0 for u in s.board[p])
+        return max(0, c)
+    def enemy_target(s, p, n):
+        # Best enemy unit this damage kills; None means hit the hero.
+        e = s.enemy(p)
+        kill = [u for u in s.board[e] if not u.stealth and u.hp(s) <= n]
+        return max(kill, key=lambda u: u.atk(s) + u.hp(s)) if kill else None
     def can_use(s, p, cid):
         d = C[cid]
-        if d['cost'] > s.mana[p]: return False
+        if s.cost(p, cid) > s.mana[p]: return False
+        ab = d['ab']
+        if 'destroy_low' in ab: return any(u.atk(s) <= ab['destroy_low'] and not u.stealth and u.atk(s) >= 2 for u in s.board[s.enemy(p)])
+        if 'temp_buff' in ab or 'membership' in ab: return bool(s.board[p]) if 'temp_buff' in ab else len(s.hands[p]) > 1
+        if 'heal_hero' in ab: return s.hero[p] <= HERO_HP - 5
+        if 'resonance_fodder' in ab:  # hold free spells until a 공명 unit can use them (or the hand is full)
+            return any(u.ab('res_face') or u.ab('res_self') or u.ab('res_counter_copy') or u.ab('res_counter_draw') or u.ab('res_heal_atk') for u in s.board[p]) or len(s.hands[p]) >= HAND
+        if 'meditation' in ab: return len(s.board[s.enemy(p)]) > len(s.board[p]) or sum(u.atk(s) for u in s.board[s.enemy(p)]) >= 6
+        if 'damage' in ab: return True  # kill a unit if possible, otherwise burn the hero
         if d['kind'] == 'M': return len(s.board[p]) < BOARD
         if d['kind'] == 'A': return bool(s.board[p])
         ab = d['ab']
@@ -253,7 +366,7 @@ class Game:
         if 'summon_random' in ab or 'summon_from_deck' in ab: return len(s.board[p]) < BOARD
         return True
     def play(s, p, cid, from_cmd=False):
-        d = C[cid]; s.mana[p] -= d['cost']
+        d = C[cid]; s.mana[p] -= s.cost(p, cid); s.next_discount[p] = 0
         if from_cmd: s.cmd[p] = None
         else: s.hands[p].remove(cid)
         if d['kind'] == 'M': s.summon(p, cid, played=True)
@@ -309,6 +422,7 @@ class Game:
         s.hero[s.enemy(a.owner)] -= a.atk(s)
     def combat(s, p):
         e = s.enemy(p)
+        if s.attacks_blocked_until is not None: return
         for _ in range(30):
             attackers = [a for a in s.board[p] if s.ready(a) and a.atk(s) > 0]
             if not attackers or min(s.hero) <= 0: return
@@ -333,6 +447,8 @@ class Game:
     def take_turn(s):
         p = s.turn
         s.turns += 1
+        s.spells_this_turn[p] = 0
+        if s.attacks_blocked_until == p: s.attacks_blocked_until = None
         s.maxmana[p] = min(MAX_MANA, s.maxmana[p] + 1); s.mana[p] = s.maxmana[p]
         if p == s.second:
             s.second_turns += 1
@@ -342,7 +458,17 @@ class Game:
         s.main_phase(p)
         s.combat(p)
         s.main_phase(p)  # spend leftover mana after trades
-        s.turn = s.enemy(p)
+        for u in s.board[p]:
+            u.temp_atk = u.temp_hp = 0
+            if u.dies_eot: u.dmg += 999
+        s.next_discount[p] = 0
+        s.cleanup()
+        e = s.enemy(p)
+        if s.skip_next[e]:
+            s.skip_next[e] = False   # 레비의 졸업식: the opponent's turn is skipped
+            s.turn = p
+        else:
+            s.turn = e
     def run(s, max_turns=60):
         while min(s.hero) > 0 and s.turns < max_turns:
             s.take_turn()
@@ -390,4 +516,4 @@ if __name__ == '__main__':
             if a != b:
                 total[a][0] += wa; total[a][1] += N; total[b][0] += wb; total[b][1] += N
     print()
-    for n, (w, g) in total.items(): print(f'{n}: overall {w / g:.0%} vs the other two')
+    for n, (w, g) in total.items(): print(f'{n}: overall {w / g:.0%} vs the other decks')

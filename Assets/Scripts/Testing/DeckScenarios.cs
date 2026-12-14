@@ -31,7 +31,7 @@ public static partial class BattleScenarios
                 );
             }
         }
-        BattleSandbox.ExpectEqual(3, decks, "starter decks found");
+        BattleSandbox.ExpectEqual(4, decks, "starter decks found");
     }
     [BattleScenario("RULE-09", "The second player gets +1 mana (this turn only) on each of its first 3 turns")]
     public static void SecondPlayerManaBonus(BattleSandbox s)
