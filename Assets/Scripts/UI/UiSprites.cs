@@ -13,7 +13,11 @@ public static class UiSprites
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics() => cache.Clear();
 
-    public static Sprite Circle => Shape("circle", 0, p => p.magnitude - Size / 2f + 1);
+    // Filled shapes use Unity's built-in UI sprites when available (placeholder look until real UI art).
+    public static Sprite Circle =>
+        DefaultUiSprites.Instance != null && DefaultUiSprites.Instance.knob != null
+            ? DefaultUiSprites.Instance.knob
+            : Shape("circle", 0, p => p.magnitude - Size / 2f + 1);
 
     public static Sprite Ring => Shape("ring", 0, p => Mathf.Abs(p.magnitude - Size / 2f + 7) - 5);
 
@@ -22,7 +26,9 @@ public static class UiSprites
 
     /// <summary>Filled rounded rectangle; use with Image.Type.Sliced.</summary>
     public static Sprite Panel =>
-        Shape("panel", Radius + 2, p => RoundedBox(p, Size / 2f - 1, Radius));
+        DefaultUiSprites.Instance != null && DefaultUiSprites.Instance.uiSprite != null
+            ? DefaultUiSprites.Instance.uiSprite
+            : Shape("panel", Radius + 2, p => RoundedBox(p, Size / 2f - 1, Radius));
 
     /// <summary>Rounded rectangle outline (about 5px); use with Image.Type.Sliced.</summary>
     public static Sprite PanelOutline =>

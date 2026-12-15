@@ -14,6 +14,13 @@ public class ManaBarView : MonoBehaviour
 
     [SerializeField]
     private Color lockedColor = new Color(.45f, .45f, .45f, 1f);
+
+    // Used when both states share one plain sprite (Unity's built-in Knob): colour tells them apart.
+    [SerializeField]
+    private Color availableColor = new Color(.24f, .55f, 1f, 1f);
+
+    [SerializeField]
+    private Color emptyColor = new Color(.75f, .78f, .85f, 1f);
     private PlayerView playerView;
     private int lastMana = -1,
         lastMaximum = -1;
@@ -51,8 +58,13 @@ public class ManaBarView : MonoBehaviour
                 continue;
             bool available = i < mana;
             slot.sprite = available ? availableSprite : unavailableSprite;
+            bool sameSprite = availableSprite == unavailableSprite;
             // Empty but unlocked mana keeps the off image; locked mana is darker.
-            slot.color = i < maximum ? Color.white : lockedColor;
+            slot.color =
+                i >= maximum ? lockedColor
+                : !sameSprite ? Color.white
+                : available ? availableColor
+                : emptyColor;
         }
     }
 }

@@ -145,20 +145,20 @@ public class BattleHud : MonoBehaviour
 
         // The table: one warm panel under both halves, a lighter tint on the player's half and a divider.
         RectTransform area = (RectTransform)playerField.parent;
-        Image table = Behind(area, "Board Table", UiSprites.Panel, new Color(.86f, .74f, .55f), 22);
-        Behind(area, "Board Table Edge", UiSprites.PanelOutline, new Color(.45f, .3f, .17f), 22);
+        Image table = Behind(area, "Board Table", UiSprites.Panel, new Color(.3f, .31f, .33f), 22);
+        Behind(area, "Board Table Edge", UiSprites.PanelOutline, new Color(.5f, .5f, .52f), 22);
         Behind(
             (RectTransform)playerField,
             "Player Half",
             UiSprites.Panel,
-            new Color(1f, .96f, .86f, .35f),
+            new Color(1f, 1f, 1f, .08f),
             0
         );
         Behind(
             (RectTransform)enemyField,
             "Enemy Half",
             UiSprites.Panel,
-            new Color(.62f, .5f, .38f, .25f),
+            new Color(0f, 0f, 0f, .12f),
             0
         );
 
@@ -166,7 +166,7 @@ public class BattleHud : MonoBehaviour
             "Board Divider",
             table.transform.parent,
             null,
-            new Color(.45f, .3f, .17f, .6f)
+            new Color(.55f, .55f, .57f, .6f)
         );
         RectTransform line = divider.rectTransform;
         line.anchorMin = new Vector2(
@@ -194,7 +194,7 @@ public class BattleHud : MonoBehaviour
         tabRect.sizeDelta = new Vector2(250, 34);
         tabRect.anchoredPosition = new Vector2(0, top ? 6 : -6);
         tabRect.SetSiblingIndex(container.GetSiblingIndex()); // under the commander card, never over its cost
-        TextMeshProUGUI status = Text(tabRect, "", 20, new Color(.15f, .1f, .05f));
+        TextMeshProUGUI status = Text(tabRect, "", 20, UiPalette.DarkText);
         Stretch(status.rectTransform);
         return new CommanderZone { Border = border, Status = status };
     }
@@ -220,7 +220,7 @@ public class BattleHud : MonoBehaviour
             "End Turn Edge",
             rect,
             UiSprites.PanelOutline,
-            new Color(.3f, .2f, .08f, .8f)
+            new Color(.4f, .4f, .42f, .8f)
         );
         Stretch(edge.rectTransform);
         endTurnLabel = button.GetComponentInChildren<TMP_Text>();
@@ -350,7 +350,7 @@ public class BattleHud : MonoBehaviour
                 : nothingLeft ? Color.Lerp(ReadyGreen, Color.white, .25f * pulse)
                 : Gold;
         if (endTurnLabel != null)
-            endTurnLabel.color = myTurn ? new Color(.15f, .1f, .05f) : new Color(.85f, .87f, .9f);
+            endTurnLabel.color = myTurn ? UiPalette.DarkText : new Color(.85f, .87f, .9f);
         endTurn.transform.localScale = Vector3.one * (nothingLeft ? 1f + .04f * pulse : 1f);
 
         float limit = Mathf.Max(1f, turns.TurnDurationSeconds);
