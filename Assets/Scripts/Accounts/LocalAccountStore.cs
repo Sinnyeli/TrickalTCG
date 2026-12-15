@@ -7,7 +7,13 @@ using UnityEngine;
 // Local prototype. This account ID is the only identity; no separate user GUID/email.
 public sealed class LocalAccountStore
 {
+#if UNITY_WEBGL && !UNITY_EDITOR
+    // Browsers run this on the single main thread, so a high count freezes the page at login.
+    // Accounts here only protect saves inside the player's own browser. Login accepts 100000-2000000.
+    private const int Iterations = 100000;
+#else
     private const int Iterations = 600000;
+#endif
     private readonly string root;
 
     [Serializable]
@@ -32,13 +38,13 @@ public sealed class LocalAccountStore
         string id = (input ?? "").Trim().Normalize(NormalizationForm.FormC);
         if (id.Length < 1 || id.Length > 32)
         {
-            error = "ID must be 1-32 characters.";
+            error = "아이디는 1~32자여야 합니다.";
             return false;
         }
         foreach (char c in id)
             if (!char.IsLetterOrDigit(c) && c != '_' && c != '-')
             {
-                error = "Use letters, numbers, underscore or hyphen for your ID.";
+                error = "아이디에는 글자, 숫자, 밑줄(_), 하이픈(-)만 쓸 수 있습니다.";
                 return false;
             }
         canonical = id.ToLowerInvariant();
@@ -62,7 +68,7 @@ public sealed class LocalAccountStore
             return false;
         if (string.IsNullOrEmpty(password) || password.Length > 128)
         {
-            error = "Password must be 1-128 characters.";
+            error = "비밀번호는 1~128자여야 합니다.";
             return false;
         }
         string path = AccountPath(canonical);
@@ -72,7 +78,7 @@ public sealed class LocalAccountStore
             Directory.CreateDirectory(Path.GetDirectoryName(path));
             if (File.Exists(path))
             {
-                error = "That ID already exists.";
+                error = "이미 있는 아이디입니다.";
                 return false;
             }
             var salt = new byte[16];
@@ -114,8 +120,8 @@ public sealed class LocalAccountStore
             Debug.LogError("Local account storage failed: " + exception.GetType().Name);
             error =
                 !created && File.Exists(path)
-                    ? "That ID already exists."
-                    : "Could not save the account. Please try again.";
+                    ? "이미 있는 아이디입니다."
+                    : "계정을 저장하지 못했습니다. 다시 시도해 주세요.";
             return false;
         }
     }
@@ -123,7 +129,7 @@ public sealed class LocalAccountStore
     public bool Login(string loginID, string password, out string verifiedID, out string error)
     {
         verifiedID = null;
-        error = "Incorrect ID or password.";
+        error = "아이디 또는 비밀번호가 틀렸습니다.";
         if (
             !TryNormalizeID(loginID, out var canonical, out _)
             || string.IsNullOrEmpty(password)
@@ -161,7 +167,7 @@ public sealed class LocalAccountStore
         }
         catch (Exception)
         {
-            error = "Could not read this local account.";
+            error = "이 계정 정보를 읽을 수 없습니다.";
             return false;
         }
     }

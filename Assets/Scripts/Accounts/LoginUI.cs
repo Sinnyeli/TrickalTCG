@@ -64,7 +64,7 @@ public class LoginUI : MonoBehaviour
         }
         busy = true;
         SetButtons(false);
-        SetStatus(registration ? "Registering…" : "Logging in…");
+        SetStatus(registration ? "가입하는 중…" : "로그인하는 중…");
         string id = idInput.text,
             password = passwordInput.text;
         yield return null;
@@ -73,7 +73,7 @@ public class LoginUI : MonoBehaviour
             bool registered = LocalAccountSession.Store.Register(id, password, out var error);
             if (registered)
                 StarterDecks.InstallFor(LocalAccountSession.Store, id);
-            SetStatus(registered ? "Registered. Press Login to sign in." : error);
+            SetStatus(registered ? "가입했습니다. 로그인을 눌러 주세요." : error);
         }
         else
         {
